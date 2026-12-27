@@ -1,0 +1,71 @@
+{
+  "name": "englify",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal web app to learn English natively with study topics, pronunciation, word connectors, and practical references.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.18.0",
+  "homepage": "https://github.com/iangeldm/englify",
+  "keywords": [
+    "astro",
+    "typescript",
+    "tailwindcss",
+    "gsap",
+    "threejs",
+    "english-learning",
+    "web-development"
+  ],
+  "author": {
+    "name": "Angel De La Torre",
+    "email": "iangelmanueldm@gmail.com",
+    "url": "https://github.com/iangeldm"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iangeldm/englify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/iangeldm/englify/issues"
+  },
+  "engines": {
+    "node": ">=26.13.0",
+    "pnpm": ">=12.18.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "astro dev",
+    "astro": "astro",
+    "check": "astro check",
+    "sync": "astro sync",
+    "eslint": "eslint .",
+    "prettier": "prettier --write .",
+    "prettier:check": "prettier . --check"
+  },
+  "dependencies": {
+    "@lucide/astro": "^1.96.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "geist": "^1.10.0",
+    "gsap": "^3.15.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
