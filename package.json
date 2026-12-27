@@ -3,18 +3,21 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "Personal web app to learn English natively with study topics, pronunciation, word connectors, and practical references.",
+  "description": "Personal web app to learn English natively with A1-C2 modules, EN-ES translator, dictionary, US/UK audio, SRS flashcards, exams, and 3D spatial labs.",
   "license": "MIT",
   "packageManager": "pnpm@12.18.0",
   "homepage": "https://github.com/iangeldm/englify",
   "keywords": [
     "astro",
+    "preact",
     "typescript",
     "tailwindcss",
     "gsap",
     "threejs",
     "english-learning",
-    "web-development"
+    "cefr",
+    "flashcards",
+    "translator"
   ],
   "author": {
     "name": "Angel De La Torre",
@@ -45,11 +48,15 @@
     "prettier:check": "prettier . --check"
   },
   "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/onest": "^6.0.0",
     "@lucide/astro": "^1.96.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
-    "geist": "^1.10.0",
     "gsap": "^3.15.1",
+    "lucide-preact": "^1.96.0",
+    "preact": "^11.3.0",
     "tailwindcss": "^4.3.5",
     "three": "^0.188.0"
   },
