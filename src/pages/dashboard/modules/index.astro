@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content"
+import ModuleCatalog from "@/components/modules/ModuleCatalog"
+import DashboardLayout from "@/layouts/DashboardLayout.astro"
+
+const modules = (await getCollection("modules"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((m) => ({
+    slug: m.id,
+    title: m.data.title,
+    shortTitle: m.data.shortTitle,
+    summary: m.data.summary,
+    level: m.data.level,
+    order: m.data.order,
+    category: m.data.category,
+    featured: m.data.featured,
+    estimatedMinutes: m.data.estimatedMinutes,
+    labType: m.data.labType
+  }))
+---
+
+<DashboardLayout
+  title="Ruta A1–C2"
+  description="Módulos progresivos de inglés nativo desde A1 hasta C2, con audio real, casos de uso, práctica paso a paso y rutinas diarias."
+  activePath="/dashboard/modules"
+  sectionLabel="1 · Aprender"
+>
+  <ModuleCatalog
+    client:load
+    modules={modules}
+  />
+</DashboardLayout>
