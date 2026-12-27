@@ -1,23 +1,450 @@
 ---
+import {
+  ArrowRight,
+  BookOpen,
+  Box,
+  Gamepad2,
+  GitBranch,
+  GraduationCap,
+  Languages,
+  Layers,
+  MessageSquareQuote,
+  Search,
+  Sparkles,
+  Zap
+} from "@lucide/astro"
+import { getCollection } from "astro:content"
+import SpeechStatusBanner from "@/components/dashboard/SpeechStatusBanner"
+import TopbarControls from "@/components/dashboard/TopbarControls"
+import CommandDictionary from "@/components/dictionary/CommandDictionary"
 import { SITE } from "@/config/site"
 import Layout from "@/layouts/Layout.astro"
+import { getUnifiedDictionary } from "@/libs/catalog"
+import { CATEGORY_LABELS, CEFR_COLOR_VAR, CEFR_LEVELS } from "@/libs/cefr"
+
+const [modules, exams, dictionary] = await Promise.all([
+  getCollection("modules"),
+  getCollection("exams"),
+  getUnifiedDictionary()
+])
+
+const sortedModules = [...modules].sort((a, b) => a.data.order - b.data.order)
+const studyModules = sortedModules.filter((m) => m.id !== "how-to-never-forget")
+
+// Un módulo representativo de cada nivel A1 → C2 para mostrar todo el recorrido.
+const showcaseModules = CEFR_LEVELS.map((meta) => {
+  const candidates = studyModules.filter((m) => m.data.level === meta.level)
+  return candidates.find((m) => m.data.featured) ?? candidates[0]
+}).filter((m): m is (typeof studyModules)[number] => Boolean(m))
+
+const practiceTracks = [
+  {
+    href: "/dashboard/modules",
+    title: "Ruta estructurada A1 → C2",
+    line: "Lecciones claras en 3 pasos con audio real US/UK, trampas del español, casos de uso y práctica inmediata.",
+    detail: `${studyModules.length} módulos`,
+    icon: BookOpen
+  },
+  {
+    href: "/dashboard/translator",
+    title: "Traductor EN ↔ ES con detección nativa",
+    line: "Traduce frases completas, escucha en inglés real y detecta modismos, reducciones y phrasal verbs al vuelo.",
+    detail: "Online + frases locales",
+    icon: Languages
+  },
+  {
+    href: "/dashboard/prepositions",
+    title: "Preposiciones 3D y Phrasal Verbs",
+    line: "Visualiza la lógica espacial de up, down, in, on, at y off en lugar de memorizar listas interminables.",
+    detail: "Escena 3D + Particle Rush",
+    icon: Box
+  },
+  {
+    href: "/dashboard/reductions",
+    title: "Reducciones y Coloquiales",
+    line: "Alterna entre inglés de libro e inglés hablado real (gonna, wanna, shoulda) y 3 registros de tono.",
+    detail: "Formal · Diario · Street",
+    icon: Zap
+  },
+  {
+    href: "/dashboard/practice",
+    title: "Exámenes, Flashcards y Retos",
+    line: "Convierte lo leído en reflejo automático con repaso inteligente espaciado, construcción de frases y oído.",
+    detail: `${exams.length} exámenes + SRS`,
+    icon: GraduationCap
+  }
+]
 ---
 
 <Layout>
-  <main class="bg-surface text-ink dark:bg-surface-dark dark:text-ink-dark flex min-h-screen flex-col items-center justify-center px-6">
-    <div class="w-full max-w-xl text-center">
-      <img
-        src="/brand/logo.webp"
-        alt={SITE.info.name}
-        width="88"
-        height="88"
-        class="mx-auto mb-6 rounded-2xl"
-      />
-      <h1 class="text-4xl tracking-tight sm:text-5xl">{SITE.info.name}</h1>
-      <p class="text-muted dark:text-muted-dark mt-4 text-base leading-relaxed">
-        {SITE.info.description}
-      </p>
-      <div class="bg-brand mx-auto mt-6 h-1 w-16 rounded-full"></div>
-    </div>
-  </main>
+  <div class="flex min-h-screen flex-col bg-bg text-body">
+    <header
+      style="view-transition-name: cabecera;"
+      class="sticky top-0 z-20 border-b border-line bg-bg"
+    >
+      <div class="mx-auto flex h-[3.75rem] w-full max-w-[76rem] items-center justify-between gap-4 px-4 sm:px-6">
+        <div class="flex items-center gap-6">
+          <a
+            href="/"
+            class="flex items-center gap-2.5 text-strong no-underline"
+          >
+            <img
+              src="/brand/logo-mark.webp"
+              alt={SITE.info.name}
+              width="26"
+              height="26"
+              class="rounded-md"
+            />
+            <span class="text-[0.95rem] font-semibold tracking-tight">
+              Englify
+            </span>
+          </a>
+
+          <nav
+            aria-label="Navegación rápida"
+            class="hidden items-center gap-1 md:flex"
+          >
+            <a
+              href="/dashboard"
+              class="rounded-md px-2.5 py-1.5 text-[0.875rem] font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
+            >
+              Dashboard
+            </a>
+            <a
+              href="/dashboard/modules"
+              class="rounded-md px-2.5 py-1.5 text-[0.875rem] font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
+            >
+              Ruta A1–C2
+            </a>
+            <a
+              href="/dashboard/dictionary"
+              class="rounded-md px-2.5 py-1.5 text-[0.875rem] font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
+            >
+              Diccionario
+            </a>
+            <a
+              href="/dashboard/translator"
+              class="rounded-md px-2.5 py-1.5 text-[0.875rem] font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
+            >
+              Traductor
+            </a>
+          </nav>
+        </div>
+
+        <TopbarControls
+          client:load
+          showAccentToggle={false}
+        />
+      </div>
+    </header>
+
+    <main class="flex-1">
+      {/* Hero en 2 columnas */}
+      <section class="mx-auto flex min-h-[calc(100svh-3.75rem)] w-full max-w-[76rem] flex-col justify-center px-4 py-12 sm:px-6 lg:py-16">
+        <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-14">
+          <div class="flex flex-col items-start">
+            <h1 class="text-[clamp(2.4rem,5.2vw,4.25rem)] leading-[1.03] font-semibold tracking-[-0.032em] text-strong">
+              <span class="block">Inglés real,</span>
+              <span class="block text-accent">ordenado para dominar.</span>
+            </h1>
+
+            <p class="mt-5 max-w-[46ch] text-[1.0625rem] leading-[1.68] text-muted">
+              Tu estudio personal de inglés nativo: {studyModules.length}{" "}
+              módulos de A1 a C2, traductor con detección de modismos,
+              diccionario con audio US/UK y repaso inteligente sin relleno.
+            </p>
+
+            <button
+              type="button"
+              id="landing-command-trigger"
+              class="mt-7 flex min-h-[3.35rem] w-full max-w-[33rem] items-center gap-3 rounded-xl border border-control-border bg-panel pr-3 pl-4 text-left transition-colors hover:border-accent-line hover:bg-raised"
+            >
+              <Search class="h-4 w-4 shrink-0 text-accent" />
+              <span class="flex-1 truncate text-[0.95rem] text-faint">
+                Buscar phrasal verb, reducción o expresión...
+              </span>
+              <kbd class="kbd">Ctrl K</kbd>
+            </button>
+
+            <div class="mt-5 flex flex-wrap items-center gap-2.5">
+              <a
+                href="/dashboard"
+                class="btn btn-primary btn-lg"
+              >
+                <span>Abrir Dashboard</span>
+                <ArrowRight class="h-4 w-4" />
+              </a>
+              <a
+                href="/dashboard/translator"
+                class="btn btn-outline btn-lg"
+              >
+                <Languages class="h-4 w-4 text-accent" />
+                <span>Traductor EN ↔ ES</span>
+              </a>
+              <a
+                href="/dashboard/practice"
+                class="btn btn-ghost btn-lg"
+              >
+                <Gamepad2 class="h-4 w-4" />
+                <span>Practicar</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Panel derecho: Un vistazo de A1 a C2 */}
+          <aside class="panel-xl overflow-hidden">
+            <div class="panel-chrome">
+              <span class="panel-chrome-title">Recorrido A1 → C2</span>
+              <a
+                href="/dashboard/modules"
+                class="font-mono text-xs text-accent hover:underline"
+              >
+                Ver {studyModules.length} →
+              </a>
+            </div>
+
+            <ul class="p-1.5">
+              {showcaseModules.map((mod) => (
+                <li>
+                  <a
+                    href={`/dashboard/modules/${mod.id}`}
+                    class="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-md px-3 py-2.5 text-body transition-colors hover:bg-raised hover:text-strong"
+                  >
+                    <span
+                      class="cefr-badge justify-center"
+                      style={`--level-color: ${CEFR_COLOR_VAR[mod.data.level]}`}
+                    >
+                      {mod.data.level}
+                    </span>
+                    <span class="min-w-0">
+                      <span class="block truncate text-[0.9rem] font-medium text-strong">
+                        {mod.data.shortTitle}
+                      </span>
+                      <span class="block truncate text-xs text-faint">
+                        {CATEGORY_LABELS[mod.data.category]}
+                      </span>
+                    </span>
+                    <span class="font-mono text-xs text-faint">
+                      {mod.data.estimatedMinutes}m
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+
+        {/* Barra de estado limpia */}
+        <div class="mt-12 grid divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div class="py-5 sm:pr-6">
+            <p class="font-mono text-[clamp(1.6rem,2.6vw,2.1rem)] leading-none font-medium text-strong">
+              {studyModules.length}
+            </p>
+            <p class="mt-2 text-[0.84rem] font-medium text-muted">
+              Módulos prácticos A1 → C2
+            </p>
+          </div>
+          <div class="py-5 sm:px-6">
+            <p class="font-mono text-[clamp(1.6rem,2.6vw,2.1rem)] leading-none font-medium text-strong">
+              {dictionary.length}
+            </p>
+            <p class="mt-2 text-[0.84rem] font-medium text-muted">
+              Entradas con IPA, ejemplos y audio US / UK
+            </p>
+          </div>
+          <div class="py-5 sm:pl-6">
+            <p class="font-mono text-[clamp(1.6rem,2.6vw,2.1rem)] leading-none font-medium text-strong">
+              {exams.length} + 7
+            </p>
+            <p class="mt-2 text-[0.84rem] font-medium text-muted">
+              Exámenes, traductor y laboratorios interactivos
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Mapa CEFR abierto sin saturación de cuadros */}
+      <section class="border-t border-line py-16 lg:py-20">
+        <div class="mx-auto w-full max-w-[76rem] px-4 sm:px-6">
+          <div class="section-head">
+            <h2 class="text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.03em] text-strong">
+              Mapa CEFR A1 → C2
+            </h2>
+            <span class="section-head-rule"></span>
+            <span class="section-head-meta">6 niveles progresivos</span>
+          </div>
+
+          <ol class="strip-list mt-6">
+            {CEFR_LEVELS.map((item) => {
+              const count = studyModules.filter(
+                (m) => m.data.level === item.level
+              ).length
+              return (
+                <li class="strip-row">
+                  <a
+                    href={`/dashboard/modules?level=${item.level}`}
+                    class="group grid grid-cols-1 items-baseline gap-2 rounded-lg px-3 py-2 transition-colors hover:bg-panel sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:gap-6"
+                  >
+                    <div class="flex items-center gap-2.5">
+                      <span
+                        class="cefr-badge"
+                        style={`--level-color: ${CEFR_COLOR_VAR[item.level]}`}
+                      >
+                        {item.level}
+                      </span>
+                      <span class="text-[0.96rem] font-semibold text-strong group-hover:text-accent">
+                        {item.name}
+                      </span>
+                    </div>
+                    <p class="text-[0.9rem] leading-relaxed text-muted">
+                      {item.focus}
+                    </p>
+                    <span class="inline-flex items-center gap-2 font-mono text-xs text-faint">
+                      <span>{count} módulos</span>
+                      <ArrowRight class="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      </section>
+
+      {/* Recorrido de herramientas */}
+      <section class="border-t border-line py-16 lg:py-20">
+        <div class="mx-auto grid w-full max-w-[76rem] gap-8 px-4 sm:px-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-14">
+          <div>
+            <h2 class="text-[clamp(1.5rem,2.8vw,2rem)] leading-tight font-semibold tracking-[-0.03em] text-strong">
+              Todo en un mismo escritorio
+            </h2>
+            <p class="mt-3 text-[0.95rem] leading-[1.7] text-muted">
+              Pasa de leer una regla a traducirla, escucharla en inglés real,
+              visualizarla en 3D y guardarla en tu memoria espaciada.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <a
+                href="/dashboard/flashcards"
+                class="chip"
+              >
+                <Layers class="h-3.5 w-3.5 text-accent" />
+                Flashcards SRS
+              </a>
+              <a
+                href="/dashboard/colloquial"
+                class="chip"
+              >
+                <MessageSquareQuote class="h-3.5 w-3.5 text-nuance" />
+                Coloquiales
+              </a>
+              <a
+                href="/dashboard/verbs"
+                class="chip"
+              >
+                <Sparkles class="h-3.5 w-3.5 text-ok" />
+                Verbos
+              </a>
+              <a
+                href="/dashboard/phrasal-verbs"
+                class="chip"
+              >
+                <GitBranch class="h-3.5 w-3.5 text-accent" />
+                Phrasal Verbs
+              </a>
+            </div>
+          </div>
+
+          <ol class="strip-list">
+            {practiceTracks.map((track) => {
+              const Icon = track.icon
+              return (
+                <li class="strip-row">
+                  <a
+                    href={track.href}
+                    class="group grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-x-3.5 gap-y-1.5 rounded-lg px-3 py-2 transition-colors hover:bg-panel sm:grid-cols-[1.75rem_minmax(0,1fr)_11.5rem]"
+                  >
+                    <Icon
+                      class="mt-1 h-4 w-4 shrink-0 text-accent"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p class="text-[1rem] font-semibold text-strong group-hover:text-accent">
+                        {track.title}
+                      </p>
+                      <p class="mt-1 text-[0.875rem] leading-relaxed text-muted">
+                        {track.line}
+                      </p>
+                    </div>
+                    <span class="col-start-2 font-mono text-xs text-faint sm:col-start-3 sm:text-right">
+                      {track.detail}
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line bg-panel">
+      <div class="mx-auto flex w-full max-w-[76rem] flex-wrap items-center justify-between gap-4 px-4 py-7 text-sm sm:px-6">
+        <div>
+          <p class="font-semibold text-strong">Englify</p>
+          <p class="mt-0.5 text-xs text-faint">
+            Escritorio personal de inglés nativo · Progreso 100% local sin
+            cuentas.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-[0.85rem] text-muted">
+          <a
+            href="/dashboard"
+            class="hover:text-strong"
+          >
+            Dashboard
+          </a>
+          <a
+            href="/dashboard/modules"
+            class="hover:text-strong"
+          >
+            Ruta A1–C2
+          </a>
+          <a
+            href="/dashboard/translator"
+            class="hover:text-strong"
+          >
+            Traductor
+          </a>
+          <a
+            href="/dashboard/dictionary"
+            class="hover:text-strong"
+          >
+            Diccionario
+          </a>
+          <a
+            href="/dashboard/flashcards"
+            class="hover:text-strong"
+          >
+            Flashcards
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <CommandDictionary
+    client:idle
+    entries={dictionary}
+  />
+  <SpeechStatusBanner client:idle />
+
+  <script is:inline>
+    ;(() => {
+      const btn = document.getElementById("landing-command-trigger")
+      if (!btn) return
+      btn.addEventListener("click", () => {
+        window.dispatchEvent(new CustomEvent("englify:open-dictionary"))
+      })
+    })()
+  </script>
 </Layout>
