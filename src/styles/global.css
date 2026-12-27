@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "geist/css/sans.css";
+@import "geist/css/pixel.css";
+
+@theme {
+  --color-brand: #b49cff;
+  --color-surface: #ffffff;
+  --color-surface-dark: #000000;
+  --color-ink: #000000;
+  --color-ink-dark: #ffffff;
+  --color-muted: #71717a;
+  --color-muted-dark: #a1a1aa;
+
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-geist-pixel);
+  --font-pixel: var(--font-geist-pixel);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
