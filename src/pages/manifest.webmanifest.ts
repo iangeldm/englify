@@ -1,0 +1,34 @@
+import type { APIRoute } from "astro"
+import { SITE } from "@/config/site"
+
+export const GET: APIRoute = () => {
+  const manifest = {
+    name: SITE.info.legalName,
+    short_name: SITE.info.name,
+    description: SITE.seo.description,
+    start_url: "/",
+    display: "standalone",
+    background_color: SITE.seo.themeColor.dark,
+    theme_color: SITE.seo.themeColor.dark,
+    lang: SITE.seo.locale,
+    categories: SITE.seo.manifestCategories,
+    icons: [
+      {
+        src: "/brand/logo.webp",
+        sizes: "512x512",
+        type: "image/webp",
+        purpose: "any"
+      },
+      {
+        src: "/brand/logo.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any"
+      }
+    ]
+  }
+
+  return new Response(JSON.stringify(manifest, null, 2), {
+    headers: { "Content-Type": "application/manifest+json; charset=utf-8" }
+  })
+}
