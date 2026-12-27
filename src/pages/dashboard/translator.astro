@@ -1,0 +1,20 @@
+---
+import NativeTranslator from "@/components/translator/NativeTranslator"
+import DashboardLayout from "@/layouts/DashboardLayout.astro"
+import { getUnifiedDictionary } from "@/libs/catalog"
+
+const entries = await getUnifiedDictionary()
+---
+
+<DashboardLayout
+  title="Traductor EN ↔ ES"
+  description="Traductor inglés-español con pronunciación nativa US/UK, guardado en Flashcards SRS y detección automática de phrasal verbs y modismos."
+  activePath="/dashboard/translator"
+  sectionLabel="Estudio"
+  wide={true}
+>
+  <NativeTranslator
+    client:load
+    entries={entries}
+  />
+</DashboardLayout>

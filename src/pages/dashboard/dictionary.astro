@@ -1,0 +1,20 @@
+---
+import DictionaryExplorer from "@/components/dictionary/DictionaryExplorer"
+import DashboardLayout from "@/layouts/DashboardLayout.astro"
+import { getUnifiedDictionary } from "@/libs/catalog"
+
+const entries = await getUnifiedDictionary()
+---
+
+<DashboardLayout
+  title="Diccionario Rápido"
+  description="Busca al instante phrasal verbs, reducciones, expresiones coloquiales, preposiciones, conectores y falsos amigos con audio US/UK."
+  activePath="/dashboard/dictionary"
+  sectionLabel="Estudio"
+  wide={true}
+>
+  <DictionaryExplorer
+    client:load
+    entries={entries}
+  />
+</DashboardLayout>
