@@ -1,0 +1,294 @@
+/* Base: lienzo, tipografía legible, scrollbars, foco accesible y prosa editorial. */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--scrollbar) transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    font-synthesis: none;
+    caret-color: var(--accent);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+    font-weight: 650;
+    letter-spacing: -0.022em;
+    color: var(--text-strong);
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  table,
+  time,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--selection);
+    color: inherit;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--accent);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Contraste de foco dedicado sobre el sidebar morado en modo claro. */
+  .app-sidebar a:focus-visible,
+  .app-sidebar button:focus-visible,
+  .app-sidebar summary:focus-visible {
+    outline-color: var(--sidebar-ring);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-hover);
+  }
+}
+
+/* Prosa editorial de lecciones — limpia, aireada, sin jaulas de cuadros. */
+.englify-prose {
+  font-size: 1.0125rem;
+  line-height: 1.78;
+  color: var(--text);
+  font-feature-settings: "ss01";
+}
+
+.englify-prose > * {
+  max-width: var(--reading-measure);
+}
+
+.englify-prose > table,
+.englify-prose > pre {
+  max-width: 100%;
+}
+
+.englify-prose h2 {
+  font-size: 1.32rem;
+  font-weight: 650;
+  letter-spacing: -0.024em;
+  line-height: 1.25;
+  color: var(--text-strong);
+  margin-top: 2.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.englify-prose h2:first-child {
+  margin-top: 0;
+}
+
+.englify-prose h3 {
+  font-size: 1.0625rem;
+  font-weight: 620;
+  letter-spacing: -0.014em;
+  color: var(--text-strong);
+  margin-top: 1.85rem;
+  margin-bottom: 0.55rem;
+}
+
+.englify-prose p {
+  margin-bottom: 1.05rem;
+}
+
+.englify-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.englify-prose ul,
+.englify-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.3rem;
+}
+
+.englify-prose ul {
+  list-style-type: disc;
+}
+
+.englify-prose ol {
+  list-style-type: decimal;
+}
+
+.englify-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.englify-prose li::marker {
+  color: var(--accent);
+}
+
+.englify-prose strong {
+  font-weight: 620;
+  color: var(--text-strong);
+}
+
+.englify-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent) 42%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.englify-prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.englify-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.4em;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-raised);
+  color: var(--syn-green);
+}
+
+.englify-prose pre {
+  margin: 1.4rem 0;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-code);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.englify-prose pre code {
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+/* Tablas editoriales con scroll horizontal seguro en cualquier ancho de pantalla. */
+.englify-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6rem 0;
+  font-size: 0.9375rem;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.englify-prose thead,
+.englify-prose tbody {
+  width: 100%;
+}
+
+.englify-prose thead th {
+  font-size: 0.78rem;
+  font-weight: 620;
+  letter-spacing: 0.02em;
+  color: var(--text-faint);
+  text-align: left;
+  padding: 0.65rem 1.15rem 0.65rem 0;
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+.englify-prose tbody td {
+  padding: 0.85rem 1.15rem 0.85rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+
+.englify-prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.englify-prose tbody td:first-child {
+  font-weight: 560;
+  color: var(--text-strong);
+}
+
+.englify-prose blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background-color: color-mix(in oklab, var(--accent) 8%, var(--bg));
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.englify-prose blockquote strong {
+  color: var(--accent-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

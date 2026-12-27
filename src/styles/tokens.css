@@ -1,0 +1,190 @@
+/* Tokens de diseño de Englify — «Estudio de idioma».
+   Oscuro carbón violáceo por defecto; en modo claro el lienzo pasa a papel frío
+   y el sidebar conserva el morado editorial profundo (#2e205e) con foco blanco
+   y contrastes WCAG AA verificados en todas las superficies. */
+
+:root {
+  color-scheme: dark;
+
+  /* Superficies en escalones de luz (nunca negro puro). */
+  --bg: #131318;
+  --bg-panel: #17171e;
+  --bg-raised: #1e1e27;
+  --bg-active: #272238;
+  --bg-code: #18181f;
+  --bg-code-chrome: #1f1f29;
+
+  /* Líneas y bordes de controles interactivos (control-border ≥ 3:1). */
+  --line-soft: #1f1f28;
+  --line: #2a2a35;
+  --line-strong: #3b3b49;
+  --control-border: #59596e;
+
+  /* Jerarquía de texto (--text-faint ≥ 4.9:1 incluso sobre --bg-active y --bg-chrome). */
+  --text-strong: #f2f2f7;
+  --text: #cfcfdb;
+  --text-muted: #a9a9bc;
+  --text-faint: #9292a6;
+
+  /* Roles semánticos (todos ≥ 5.5:1 sobre --bg). */
+  --syn-violet: #b49cff;
+  --syn-green: #7fdcb4;
+  --syn-amber: #f2c97d;
+  --syn-coral: #ff9090;
+  --syn-cyan: #80d0e6;
+  --syn-pink: #f0a7d8;
+
+  /* Acento principal: morado. */
+  --accent: var(--syn-violet);
+  --accent-strong: #d6c9ff;
+  --accent-hover: #c7b5ff;
+  --accent-contrast: #16121f;
+
+  /* Sidebar en oscuro: carbón violáceo calmo. */
+  --sidebar-bg: #131318;
+  --sidebar-panel: #191922;
+  --sidebar-raised: #20202b;
+  --sidebar-active: #272238;
+  --sidebar-line: #272733;
+  --sidebar-text-strong: #f2f2f7;
+  --sidebar-text: #cfcfdb;
+  --sidebar-text-muted: #a9a9bc;
+  --sidebar-text-faint: #9292a6;
+  --sidebar-accent: #b49cff;
+  --sidebar-accent-strong: #e0d6ff;
+  --sidebar-ring: #b49cff;
+
+  /* Colores CEFR en sidebar. */
+  --sidebar-cefr-a1: #80d0e6;
+  --sidebar-cefr-a2: #7fdcb4;
+  --sidebar-cefr-b1: #b49cff;
+  --sidebar-cefr-b2: #f2c97d;
+  --sidebar-cefr-c1: #f0a7d8;
+  --sidebar-cefr-c2: #ff9090;
+
+  /* Sombras solo para objetos flotantes (modales/toast). */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 14px 32px -14px rgb(0 0 0 / 0.65);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.45), 0 32px 72px -24px rgb(0 0 0 / 0.75);
+  --backdrop: rgb(8 8 12 / 0.74);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Papel frío en escalones (nunca blanco puro). */
+  --bg: #fbfbfd;
+  --bg-panel: #f4f4f9;
+  --bg-raised: #ececf4;
+  --bg-active: #ece6ff;
+  --bg-code: #f3f2f9;
+  --bg-code-chrome: #eae8f3;
+
+  --line-soft: #ececf2;
+  --line: #dfdfe9;
+  --line-strong: #c8c7d8;
+  --control-border: #82829a;
+
+  /* Texto con contraste AA ≥ 5.1:1 incluso sobre --bg-code-chrome y --bg-active. */
+  --text-strong: #15151d;
+  --text: #34343f;
+  --text-muted: #505062;
+  --text-faint: #5c5c70;
+
+  /* Roles semánticos ajustados a claro (≥ 5.5:1 sobre --bg). */
+  --syn-violet: #5b3fd1;
+  --syn-green: #16714f;
+  --syn-amber: #8a5600;
+  --syn-coral: #b8283f;
+  --syn-cyan: #0a6f8c;
+  --syn-pink: #a3317a;
+
+  --accent-strong: #3d27a3;
+  --accent-hover: #4a30bd;
+  --accent-contrast: #ffffff;
+
+  /* Sidebar en modo claro: morado editorial profundo con anillo de foco blanco. */
+  --sidebar-bg: #2e205e;
+  --sidebar-panel: #382870;
+  --sidebar-raised: #412f80;
+  --sidebar-active: #513b9e;
+  --sidebar-line: #443382;
+  --sidebar-text-strong: #f8f6ff;
+  --sidebar-text: #ebe6ff;
+  --sidebar-text-muted: #d5ccf7;
+  --sidebar-text-faint: #c0b6ec;
+  --sidebar-accent: #dfd2ff;
+  --sidebar-accent-strong: #ffffff;
+  --sidebar-ring: #f8f6ff;
+
+  /* Colores CEFR adaptados al fondo morado del sidebar claro. */
+  --sidebar-cefr-a1: #9be4f8;
+  --sidebar-cefr-a2: #98ebc7;
+  --sidebar-cefr-b1: #dfd3ff;
+  --sidebar-cefr-b2: #f9db98;
+  --sidebar-cefr-c1: #f8c0e4;
+  --sidebar-cefr-c2: #ffb0b0;
+
+  --shadow-sm: 0 1px 2px rgb(24 22 48 / 0.06);
+  --shadow-md:
+    0 1px 2px rgb(24 22 48 / 0.06), 0 14px 32px -16px rgb(24 22 48 / 0.16);
+  --shadow-lg:
+    0 2px 6px rgb(24 22 48 / 0.08), 0 32px 72px -28px rgb(24 22 48 / 0.24);
+  --backdrop: rgb(36 34 56 / 0.45);
+}
+
+:root {
+  /* Tintes derivados en oklab — se resuelven solos en oscuro y claro. */
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, var(--bg));
+  --accent-line: color-mix(in oklab, var(--accent) 44%, var(--bg));
+  --selection: color-mix(in oklab, var(--accent) 32%, transparent);
+
+  --ok-soft: color-mix(in oklab, var(--syn-green) 11%, var(--bg));
+  --ok-line: color-mix(in oklab, var(--syn-green) 38%, var(--bg));
+
+  --warn-soft: color-mix(in oklab, var(--syn-amber) 10%, var(--bg));
+  --warn-line: color-mix(in oklab, var(--syn-amber) 36%, var(--bg));
+
+  --err-soft: color-mix(in oklab, var(--syn-coral) 10%, var(--bg));
+  --err-line: color-mix(in oklab, var(--syn-coral) 36%, var(--bg));
+
+  --info-soft: color-mix(in oklab, var(--syn-cyan) 11%, var(--bg));
+  --info-line: color-mix(in oklab, var(--syn-cyan) 36%, var(--bg));
+
+  --nuance-soft: color-mix(in oklab, var(--syn-pink) 11%, var(--bg));
+  --nuance-line: color-mix(in oklab, var(--syn-pink) 36%, var(--bg));
+
+  /* Colores por nivel CEFR (solo como letra o tinte sutil). */
+  --cefr-a1: var(--syn-cyan);
+  --cefr-a2: var(--syn-green);
+  --cefr-b1: var(--syn-violet);
+  --cefr-b2: var(--syn-amber);
+  --cefr-c1: var(--syn-pink);
+  --cefr-c2: var(--syn-coral);
+
+  --ring: var(--accent);
+  --scrollbar: var(--line-strong);
+  --scrollbar-hover: var(--text-faint);
+
+  /* Lectura. */
+  --reading-measure: 68ch;
+
+  /* Escala de radios. */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* Movimiento: una curva y dos duraciones. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-slow: 280ms;
+
+  /* Tipografía: Onest para leer e interfaz; JetBrains Mono para fonética y cifras. */
+  --font-sans:
+    "Onest Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas,
+    monospace;
+}

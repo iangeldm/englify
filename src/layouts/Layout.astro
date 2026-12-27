@@ -21,6 +21,24 @@ const { title, description, image, canonical, keywords, ogType, noindex } =
 
 <html lang={SITE.seo.locale}>
   <head>
+    <script is:inline>
+      ;(() => {
+        try {
+          const saved = localStorage.getItem("englify:theme")
+          const isLight = saved === "light"
+          const root = document.documentElement
+          if (isLight) {
+            root.setAttribute("data-theme", "light")
+            root.classList.remove("dark")
+          } else {
+            root.removeAttribute("data-theme")
+            root.classList.add("dark")
+          }
+        } catch {
+          document.documentElement.classList.add("dark")
+        }
+      })()
+    </script>
     <BaseHead
       title={title}
       description={description}
@@ -41,7 +59,7 @@ const { title, description, image, canonical, keywords, ogType, noindex } =
     />
   </head>
 
-  <body class="antialiased">
+  <body class="bg-bg text-body antialiased">
     <slot />
   </body>
 </html>

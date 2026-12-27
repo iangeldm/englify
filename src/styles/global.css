@@ -1,32 +1,62 @@
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
-@import "geist/css/sans.css";
-@import "geist/css/pixel.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./primitives.css";
+
+@custom-variant dark (&:where(:not([data-theme="light"]), :not([data-theme="light"]) *));
 
 @theme {
-  --color-brand: #b49cff;
-  --color-surface: #ffffff;
-  --color-surface-dark: #000000;
-  --color-ink: #000000;
-  --color-ink-dark: #ffffff;
-  --color-muted: #71717a;
-  --color-muted-dark: #a1a1aa;
+  /* Superficies semánticas (se adaptan automáticamente a oscuro y claro). */
+  --color-bg: var(--bg);
+  --color-panel: var(--bg-panel);
+  --color-raised: var(--bg-raised);
+  --color-active: var(--bg-active);
+  --color-code: var(--bg-code);
+  --color-chrome: var(--bg-code-chrome);
 
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-geist-pixel);
-  --font-pixel: var(--font-geist-pixel);
-}
+  /* Líneas y bordes de controles (WCAG 1.4.11). */
+  --color-line-soft: var(--line-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-control-border: var(--control-border);
 
-@layer base {
-  html {
-    font-family: var(--font-sans);
-  }
+  /* Texto. */
+  --color-strong: var(--text-strong);
+  --color-body: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-display);
-  }
+  /* Acento principal (morado) y roles semánticos completos (incluye soft/line). */
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+
+  --color-ok: var(--syn-green);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-line: var(--ok-line);
+
+  --color-warn: var(--syn-amber);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-line: var(--warn-line);
+
+  --color-err: var(--syn-coral);
+  --color-err-soft: var(--err-soft);
+  --color-err-line: var(--err-line);
+
+  --color-info: var(--syn-cyan);
+  --color-info-soft: var(--info-soft);
+  --color-info-line: var(--info-line);
+
+  --color-nuance: var(--syn-pink);
+  --color-nuance-soft: var(--nuance-soft);
+  --color-nuance-line: var(--nuance-line);
+
+  /* Tipografía. */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
