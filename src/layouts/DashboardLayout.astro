@@ -1,0 +1,476 @@
+---
+import {
+  BookOpen,
+  ChevronRight,
+  Compass,
+  FlaskConical,
+  GraduationCap,
+  Languages,
+  Layers,
+  LayoutDashboard,
+  Menu,
+  Search,
+  X
+} from "@lucide/astro"
+import { getCollection } from "astro:content"
+import SpeechStatusBanner from "@/components/dashboard/SpeechStatusBanner"
+import TopbarControls from "@/components/dashboard/TopbarControls"
+import CommandDictionary from "@/components/dictionary/CommandDictionary"
+import Layout from "@/layouts/Layout.astro"
+import { getUnifiedDictionary } from "@/libs/catalog"
+import { CEFR_LEVELS, type CefrLevel } from "@/libs/cefr"
+
+interface Props {
+  title: string
+  description?: string
+  activePath: string
+  sectionLabel?: string
+  wide?: boolean
+}
+
+const {
+  title,
+  description,
+  activePath,
+  sectionLabel,
+  wide = false
+} = Astro.props
+
+const [dictionaryEntries, allModulesRaw] = await Promise.all([
+  getUnifiedDictionary(),
+  getCollection("modules")
+])
+
+const sortedModules = [...allModulesRaw].sort(
+  (a, b) => a.data.order - b.data.order
+)
+
+const SIDEBAR_CEFR_VAR: Record<CefrLevel, string> = {
+  A1: "var(--sidebar-cefr-a1)",
+  A2: "var(--sidebar-cefr-a2)",
+  B1: "var(--sidebar-cefr-b1)",
+  B2: "var(--sidebar-cefr-b2)",
+  C1: "var(--sidebar-cefr-c1)",
+  C2: "var(--sidebar-cefr-c2)"
+}
+
+const modulesByLevel = CEFR_LEVELS.map((meta) => {
+  const items = sortedModules
+    .filter(
+      (m) => m.data.level === meta.level && m.id !== "how-to-never-forget"
+    )
+    .map((m) => ({
+      slug: m.id,
+      href: `/dashboard/modules/${m.id}`,
+      shortTitle: m.data.shortTitle,
+      order: m.data.order
+    }))
+  const hasActive = items.some((item) => activePath === item.href)
+  return {
+    ...meta,
+    colorVar: SIDEBAR_CEFR_VAR[meta.level],
+    items,
+    hasActive
+  }
+}).filter((group) => group.items.length > 0)
+
+const levelModuleCount = modulesByLevel.reduce(
+  (acc, g) => acc + g.items.length,
+  0
+)
+
+const learnNav = [
+  { href: "/dashboard", label: "Inicio", icon: LayoutDashboard },
+  { href: "/dashboard/modules", label: "Ruta A1–C2", icon: BookOpen }
+]
+
+const practiceNav = [
+  {
+    href: "/dashboard/practice",
+    label: "Exámenes y Drills",
+    icon: GraduationCap
+  },
+  { href: "/dashboard/flashcards", label: "Flashcards SRS", icon: Layers },
+  {
+    href: "/dashboard/games",
+    label: "Laboratorios y Retos",
+    icon: FlaskConical
+  }
+]
+
+const labLinks = [
+  { href: "/dashboard/phrasal-verbs", label: "Phrasal Verbs" },
+  { href: "/dashboard/prepositions", label: "Preposiciones 3D" },
+  { href: "/dashboard/reductions", label: "Reducciones" },
+  { href: "/dashboard/colloquial", label: "Coloquiales" },
+  { href: "/dashboard/verbs", label: "Verbos Reg / Irreg" }
+]
+
+const referenceNav = [
+  { href: "/dashboard/dictionary", label: "Diccionario", icon: Search },
+  { href: "/dashboard/translator", label: "Traductor EN ↔ ES", icon: Languages }
+]
+
+const isExactOrChild = (href: string) => {
+  if (href === "/dashboard") return activePath === "/dashboard"
+  if (href === "/dashboard/modules") return activePath === "/dashboard/modules"
+  return activePath.startsWith(href)
+}
+
+const isAnyLabActive = labLinks.some((item) => activePath.startsWith(item.href))
+const padNum = (n: number) => String(n).padStart(2, "0")
+---
+
+<Layout
+  title={title}
+  description={description}
+>
+  <div class="flex min-h-screen bg-bg text-body">
+    <div
+      id="sidebar-backdrop"
+      style="background-color: var(--backdrop);"
+      class="fixed inset-0 z-30 hidden lg:hidden"
+    ></div>
+
+    <aside
+      id="dashboard-sidebar"
+      style="view-transition-name: menu;"
+      class="app-sidebar fixed inset-y-0 left-0 z-40 flex w-[17rem] -translate-x-full flex-col transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
+    >
+      <div class="app-sidebar-border flex h-[3.75rem] shrink-0 items-center justify-between border-b px-4">
+        <a
+          href="/"
+          class="flex items-center gap-2.5 no-underline"
+          style="color: var(--sidebar-text-strong);"
+        >
+          <img
+            src="/brand/logo-mark.webp"
+            alt="Englify"
+            width="26"
+            height="26"
+            class="rounded-md"
+          />
+          <span class="text-[0.95rem] font-semibold tracking-tight">
+            Englify
+          </span>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <span
+            class="rounded border px-2 py-0.5 font-mono text-[11px] font-medium"
+            style="border-color: var(--sidebar-line); background-color: var(--sidebar-panel); color: var(--sidebar-text-faint);"
+          >
+            A1–C2
+          </span>
+          <button
+            type="button"
+            id="mobile-sidebar-close"
+            aria-label="Cerrar menú de navegación"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-md border lg:hidden"
+            style="border-color: var(--sidebar-line); background-color: var(--sidebar-panel); color: var(--sidebar-text-strong);"
+          >
+            <X class="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <nav
+        aria-label="Navegación principal"
+        class="flex-1 overflow-y-auto px-3 py-4"
+      >
+        {/* Pilar 1: Aprender */}
+        <div class="pb-4">
+          <div class="mb-2 flex items-center justify-between px-2">
+            <p class="sidebar-section-title">1 · Aprender</p>
+            <span
+              class="font-mono text-[11px]"
+              style="color: var(--sidebar-text-faint);"
+            >
+              {levelModuleCount}
+            </span>
+          </div>
+
+          <ul class="space-y-0.5">
+            {learnNav.map((item) => {
+              const Icon = item.icon
+              const active = isExactOrChild(item.href)
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    class="sidebar-nav-link"
+                  >
+                    <Icon
+                      class="h-4 w-4 shrink-0"
+                      style={`color: ${active ? "var(--sidebar-accent)" : "var(--sidebar-text-faint)"}`}
+                    />
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+
+          <div class="mt-2.5 space-y-0.5">
+            {modulesByLevel.map((group) => (
+              <details
+                name="cefr-explorer"
+                open={group.hasActive}
+                class="explorer-folder"
+              >
+                <summary>
+                  <span class="flex items-center gap-2">
+                    <ChevronRight class="explorer-chevron h-3.5 w-3.5 shrink-0" />
+                    <span
+                      class="font-mono text-[0.74rem] font-semibold"
+                      style={`color: ${group.colorVar}`}
+                    >
+                      {group.level}
+                    </span>
+                    <span class="truncate">{group.name}</span>
+                  </span>
+                  <span
+                    class="font-mono text-[11px]"
+                    style="color: var(--sidebar-text-faint);"
+                  >
+                    {group.items.length}
+                  </span>
+                </summary>
+
+                <div class="explorer-list">
+                  {group.items.map((mod, mIdx) => {
+                    const isCurrent = activePath === mod.href
+                    return (
+                      <a
+                        href={mod.href}
+                        aria-current={isCurrent ? "page" : undefined}
+                        class="explorer-entry"
+                      >
+                        <span class="explorer-entry-num">
+                          {padNum(mIdx + 1)}
+                        </span>
+                        <span class="truncate">{mod.shortTitle}</span>
+                      </a>
+                    )
+                  })}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+        {/* Pilar 2: Practicar (Exámenes, SRS y Hub unificado de Laboratorios) */}
+        <div class="app-sidebar-border border-t py-4">
+          <p class="sidebar-section-title mb-2 px-2">2 · Practicar</p>
+          <ul class="space-y-0.5">
+            {practiceNav.map((item) => {
+              const Icon = item.icon
+              const active = isExactOrChild(item.href)
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    class="sidebar-nav-link"
+                  >
+                    <Icon
+                      class="h-4 w-4 shrink-0"
+                      style={`color: ${active ? "var(--sidebar-accent)" : "var(--sidebar-text-faint)"}`}
+                    />
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+
+          <details
+            open={isAnyLabActive}
+            class="explorer-folder mt-1"
+          >
+            <summary>
+              <span class="flex items-center gap-2">
+                <ChevronRight class="explorer-chevron h-3.5 w-3.5 shrink-0" />
+                <span>Laboratorios por tema</span>
+              </span>
+              <span
+                class="font-mono text-[11px]"
+                style="color: var(--sidebar-text-faint);"
+              >
+                {labLinks.length}
+              </span>
+            </summary>
+            <div class="explorer-list">
+              {labLinks.map((item) => {
+                const active = isExactOrChild(item.href)
+                return (
+                  <a
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    class="sidebar-nav-link py-1.5 text-[0.82rem]"
+                  >
+                    <span>{item.label}</span>
+                  </a>
+                )
+              })}
+            </div>
+          </details>
+        </div>
+
+        {/* Pilar 3: Consultar */}
+        <div class="app-sidebar-border border-t pt-4">
+          <p class="sidebar-section-title mb-2 px-2">3 · Consultar</p>
+          <ul class="space-y-0.5">
+            {referenceNav.map((item) => {
+              const Icon = item.icon
+              const active = isExactOrChild(item.href)
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    class="sidebar-nav-link"
+                  >
+                    <Icon
+                      class="h-4 w-4 shrink-0"
+                      style={`color: ${active ? "var(--sidebar-accent)" : "var(--sidebar-text-faint)"}`}
+                    />
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </nav>
+
+      <div class="app-sidebar-border shrink-0 border-t p-3">
+        <a
+          href="/dashboard/modules/how-to-never-forget"
+          aria-current={
+            activePath === "/dashboard/modules/how-to-never-forget"
+              ? "page"
+              : undefined
+          }
+          class="flex items-center gap-2.5 rounded-md border px-3 py-2 text-[0.8rem] font-medium transition-colors"
+          style={
+            activePath === "/dashboard/modules/how-to-never-forget"
+              ? "border-color: var(--sidebar-accent); background-color: var(--sidebar-active); color: var(--sidebar-accent-strong);"
+              : "border-color: var(--sidebar-line); background-color: var(--sidebar-panel); color: var(--sidebar-text);"
+          }
+        >
+          <Compass
+            class="h-3.5 w-3.5 shrink-0"
+            style="color: var(--sidebar-accent);"
+          />
+          <span class="truncate">Guía: Cómo nunca olvidar</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header
+        style="view-transition-name: cabecera;"
+        class="sticky top-0 z-20 flex h-[3.75rem] items-center justify-between gap-3 border-b border-line bg-bg px-4 sm:px-6"
+      >
+        <div class="flex min-w-0 items-center gap-2.5 text-sm">
+          <button
+            type="button"
+            id="mobile-sidebar-open"
+            aria-label="Abrir menú de navegación"
+            aria-controls="dashboard-sidebar"
+            aria-expanded="false"
+            class="btn-icon h-9 w-9 shrink-0 lg:hidden"
+          >
+            <Menu class="h-4 w-4" />
+          </button>
+
+          {sectionLabel && (
+            <>
+              <span class="hidden text-faint sm:inline">{sectionLabel}</span>
+              <span class="hidden text-line-strong sm:inline">/</span>
+            </>
+          )}
+          <p class="truncate font-semibold text-strong">{title}</p>
+        </div>
+
+        <TopbarControls client:load />
+      </header>
+
+      <main
+        class={`mx-auto w-full flex-1 px-4 py-8 sm:px-7 lg:px-10 ${
+          wide ? "max-w-[74rem]" : "max-w-[62rem]"
+        }`}
+      >
+        <slot />
+      </main>
+    </div>
+  </div>
+
+  <CommandDictionary
+    client:idle
+    entries={dictionaryEntries}
+  />
+
+  <SpeechStatusBanner client:idle />
+
+  <script is:inline>
+    ;(() => {
+      const sidebar = document.getElementById("dashboard-sidebar")
+      const backdrop = document.getElementById("sidebar-backdrop")
+      const openBtn = document.getElementById("mobile-sidebar-open")
+      const closeBtn = document.getElementById("mobile-sidebar-close")
+      if (!sidebar || !backdrop || !openBtn) return
+
+      const mq = window.matchMedia("(min-width: 1024px)")
+      let isOpen = false
+
+      const syncInert = () => {
+        if (mq.matches) {
+          sidebar.removeAttribute("inert")
+          backdrop.classList.add("hidden")
+          document.body.style.overflow = ""
+          openBtn.setAttribute("aria-expanded", "false")
+          isOpen = false
+        } else if (!isOpen) {
+          sidebar.setAttribute("inert", "")
+        }
+      }
+
+      const openDrawer = () => {
+        if (mq.matches) return
+        isOpen = true
+        sidebar.removeAttribute("inert")
+        sidebar.classList.remove("-translate-x-full")
+        backdrop.classList.remove("hidden")
+        document.body.style.overflow = "hidden"
+        openBtn.setAttribute("aria-expanded", "true")
+        closeBtn?.focus()
+      }
+
+      const closeDrawer = (restoreFocus = true) => {
+        if (!isOpen) return
+        isOpen = false
+        sidebar.classList.add("-translate-x-full")
+        sidebar.setAttribute("inert", "")
+        backdrop.classList.add("hidden")
+        document.body.style.overflow = ""
+        openBtn.setAttribute("aria-expanded", "false")
+        if (restoreFocus) openBtn.focus()
+      }
+
+      syncInert()
+      mq.addEventListener("change", syncInert)
+      openBtn.addEventListener("click", openDrawer)
+      closeBtn?.addEventListener("click", () => closeDrawer(true))
+      backdrop.addEventListener("click", () => closeDrawer(true))
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isOpen) {
+          e.preventDefault()
+          closeDrawer(true)
+        }
+      })
+    })()
+  </script>
+</Layout>
