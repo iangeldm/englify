@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content"
+import GamesHub from "@/components/games/GamesHub"
+import DashboardLayout from "@/layouts/DashboardLayout.astro"
+
+const [phrasals, verbs, reductions] = await Promise.all([
+  getCollection("phrasalVerbs"),
+  getCollection("verbs"),
+  getCollection("reductions")
+])
+---
+
+<DashboardLayout
+  title="Laboratorios y Retos"
+  description="Arena de práctica interactiva: Particle Rush 60s, Quiz Espacial 3D, Speed Conjugator, Sonido -ed y Street Decoder."
+  activePath="/dashboard/games"
+  sectionLabel="Práctica activa"
+>
+  <GamesHub
+    client:load
+    phrasals={phrasals.map((p) => p.data)}
+    verbs={verbs.map((v) => v.data)}
+    reductions={reductions.map((r) => r.data)}
+  />
+</DashboardLayout>

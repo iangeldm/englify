@@ -1,0 +1,68 @@
+---
+import { getCollection } from "astro:content"
+import FlashcardEngine, {
+  type StarterCard
+} from "@/components/flashcards/FlashcardEngine"
+import DashboardLayout from "@/layouts/DashboardLayout.astro"
+
+const [phrasals, reductions, colloquials, verbs] = await Promise.all([
+  getCollection("phrasalVerbs"),
+  getCollection("reductions"),
+  getCollection("colloquialisms"),
+  getCollection("verbs")
+])
+
+const starterDecks: Record<string, StarterCard[]> = {
+  "Phrasal Verbs Clave": phrasals.slice(0, 18).map((p) => ({
+    id: `starter-${p.data.id}`,
+    front: p.data.es,
+    back: `${p.data.phrase} (${p.data.ipa}) — ${p.data.example}`,
+    hint: p.data.particleLogic,
+    audioText: p.data.example,
+    level: p.data.level,
+    deck: "Phrasal Verbs Clave"
+  })),
+  "Reducciones (Gonna/Wanna)": reductions.slice(0, 16).map((r) => ({
+    id: `starter-${r.data.id}`,
+    front: `${r.data.es} (${r.data.standard})`,
+    back: `${r.data.spoken} — ${r.data.spokenSentence}`,
+    hint: r.data.writingRule,
+    audioText: r.data.formalSentence,
+    level: r.data.level,
+    deck: "Reducciones (Gonna/Wanna)"
+  })),
+  "Coloquiales Nativos": colloquials.slice(0, 16).map((c) => ({
+    id: `starter-${c.data.id}`,
+    front: c.data.es,
+    back: `${c.data.expression} — ${c.data.example}`,
+    hint: `Formal: ${c.data.formalVersion}`,
+    audioText: c.data.example,
+    level: c.data.level,
+    deck: "Coloquiales Nativos"
+  })),
+  "Irregulares Esenciales": verbs
+    .filter((v) => v.data.kind === "irregular")
+    .slice(0, 18)
+    .map((v) => ({
+      id: `starter-${v.data.id}`,
+      front: `${v.data.es} (${v.data.base}) → pasado y participio`,
+      back: `${v.data.base} · ${v.data.past} · ${v.data.participle}`,
+      hint: v.data.group,
+      audioText: `${v.data.base}, ${v.data.past}, ${v.data.participle}`,
+      level: v.data.level,
+      deck: "Irregulares Esenciales"
+    }))
+}
+---
+
+<DashboardLayout
+  title="Flashcards SRS"
+  description="Repaso inteligente espaciado con audio US/UK para fijar vocabulario, phrasal verbs y reducciones sin olvidar."
+  activePath="/dashboard/flashcards"
+  sectionLabel="Práctica activa"
+>
+  <FlashcardEngine
+    client:load
+    starterDecks={starterDecks}
+  />
+</DashboardLayout>

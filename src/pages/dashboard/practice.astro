@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content"
+import PracticeArena from "@/components/practice/PracticeArena"
+import DashboardLayout from "@/layouts/DashboardLayout.astro"
+
+const exams = (await getCollection("exams")).map((e) => e.data)
+---
+
+<DashboardLayout
+  title="Exámenes y Práctica"
+  description="Sesiones prácticas estilo Duolingo segmentadas por nivel CEFR y tema con feedback inmediato."
+  activePath="/dashboard/practice"
+  sectionLabel="Práctica activa"
+>
+  <PracticeArena
+    client:load
+    exams={exams}
+  />
+</DashboardLayout>
