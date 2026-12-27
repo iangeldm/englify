@@ -7,8 +7,9 @@
 ### Personal web app for learning English natively, fast and effectively
 
 [![CI](https://github.com/iangeldm/englify/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/englify/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.1.0-10B981)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.0-10B981)](CHANGELOG.md)
 [![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
+[![Preact](https://img.shields.io/badge/Preact-673AB8?logo=preact&logoColor=white)](https://preactjs.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![GSAP](https://img.shields.io/badge/GSAP-88CE02?logo=greensock&logoColor=white)](https://gsap.com/)
 [![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)](https://threejs.org/)
@@ -31,17 +32,20 @@
 
 ## What it is
 
-Englify is a personal web application designed to learn English natively. It brings together study topics, pronunciation, word connectors, vocabulary, and grammar references in a fast, distraction-free workspace.
+Englify is a personal web application designed to learn English natively. It combines a structured A1–C2 curriculum, an EN ↔ ES translator with native expression detection, a unified dictionary with US/UK audio, spaced-repetition flashcards, exams, and interactive spatial/phonetic labs in one fast, distraction-free workspace.
 
-- **Static, fast foundation:** configured with Astro 7, Tailwind CSS 4, TypeScript strict mode, and full SEO metadata.
-- **Modular architecture:** organized by features and typed configurations to add study topics, pronunciation guides, and interactive practice cleanly.
+- **Structured A1 → C2 path:** 31 practical CEFR study modules plus a cognitive retention guide, each organized in a guided 3-step flow (_Understand → Practice → Lock in_) with real-life use cases and Spanish trap comparisons.
+- **Built-in EN ↔ ES Translator:** translates full phrases, plays native US/UK audio, highlights phrasal verbs, reductions, and colloquialisms on the fly, and works offline with curated local expressions.
+- **Unified Dictionary & `Ctrl+K` Command Search:** instant lookup with IPA notation, inline IPA pronunciation guide, examples, audio playback, and one-click saving to flashcards.
+- **Active Practice & Interactive Labs:** exams (sentence builder, listening, cloze, spot-the-error, pair matching), spaced-repetition flashcards with undo support, 3D spatial prepositions/particles visualizer, Particle Rush 60s, verb conjugator & `-ed` sound trainer, spoken reductions decoder, and 3-register colloquial explorer.
+- **100% local & accessible:** progress, daily habits, exam history, and flashcards persist in `localStorage` with JSON export/import—no accounts, ads, or tracking.
 
 ## Stack
 
-Built with [Astro](https://astro.build/) and
+Built with [Astro](https://astro.build/), [Preact](https://preactjs.com/), and
 [TypeScript](https://www.typescriptlang.org/), styled with
-[Tailwind CSS](https://tailwindcss.com/) 4, with
-[GSAP](https://gsap.com/) and [Three.js](https://threejs.org/) for motion and interactive visuals.
+[Tailwind CSS](https://tailwindcss.com/) 4 (`Onest Variable` and `JetBrains Mono Variable`), with
+[GSAP](https://gsap.com/) and [Three.js](https://threejs.org/) for motion and interactive 3D visuals.
 
 ## Getting started
 
@@ -82,8 +86,10 @@ The project runs at `http://localhost:4321`.
 ## Roadmap
 
 - [x] Project foundation: configuration, CI and documentation
-- [ ] First screen
-- [ ] Study topics, pronunciation, word connectors and practice modules
+- [x] Editorial design system (charcoal dark + cold paper light with purple sidebar)
+- [x] 31 CEFR A1–C2 study modules, unified dictionary, EN ↔ ES translator and US/UK audio engine
+- [x] Spaced-repetition flashcards, exams, and 5 interactive labs (3D spatial sandbox, phrasal particles, verbs, reductions, colloquialisms)
+- [ ] Preview screenshots and extended listening scenarios
 
 ## Support the project
 
