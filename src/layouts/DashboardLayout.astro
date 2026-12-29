@@ -19,87 +19,131 @@ const {
   sectionLabel,
   wide = false
 } = Astro.props
+
+const practicePaths = [
+  { href: "/dashboard/practice", label: "Exámenes" },
+  { href: "/dashboard/flashcards", label: "Flashcards SRS" },
+  { href: "/dashboard/games", label: "Retos" },
+  { href: "/dashboard/phrasal-verbs", label: "Phrasal Verbs" },
+  { href: "/dashboard/prepositions", label: "Preposiciones 3D" },
+  { href: "/dashboard/reductions", label: "Reducciones" },
+  { href: "/dashboard/colloquial", label: "Coloquiales" },
+  { href: "/dashboard/verbs", label: "Verbos" }
+]
+
+const referencePaths = [
+  { href: "/dashboard/dictionary", label: "Diccionario" },
+  { href: "/dashboard/translator", label: "Traductor EN ↔ ES" }
+]
+
+const isPracticeArea = practicePaths.some((p) => activePath.startsWith(p.href))
+const isReferenceArea = referencePaths.some((p) =>
+  activePath.startsWith(p.href)
+)
+const subNavItems = isPracticeArea
+  ? practicePaths
+  : isReferenceArea
+    ? referencePaths
+    : []
 ---
 
 <Layout
   title={title}
   description={description}
 >
-  <div class="flex min-h-screen bg-bg text-body">
+  <div class="flex min-h-screen flex-col bg-bg text-body">
     <div
       id="sidebar-backdrop"
       style="background-color: var(--backdrop);"
-      class="fixed inset-0 z-30 hidden lg:hidden"
+      class="fixed inset-0 z-40 hidden"
     ></div>
 
     <DashboardSidebarSection activePath={activePath} />
 
-    <div class="flex min-w-0 flex-1 flex-col">
-      <DashboardTopbarSection
-        title={title}
-        sectionLabel={sectionLabel}
-      />
+    <DashboardTopbarSection
+      title={title}
+      activePath={activePath}
+      sectionLabel={sectionLabel}
+    />
 
-      <main
-        class={`mx-auto w-full flex-1 px-4 py-8 sm:px-7 lg:px-10 ${
-          wide ? "max-w-[74rem]" : "max-w-[62rem]"
-        }`}
-      >
-        <slot />
-      </main>
-    </div>
+    {subNavItems.length > 0 && (
+      <div class="border-b border-line-soft bg-panel/80">
+        <nav
+          aria-label={
+            isPracticeArea
+              ? "Herramientas de práctica"
+              : "Herramientas de consulta"
+          }
+          class="mx-auto flex w-full max-w-[68rem] items-center gap-1 overflow-x-auto px-4 py-2 sm:px-6"
+        >
+          {subNavItems.map((item) => {
+            const active = activePath.startsWith(item.href)
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                class="sub-nav-pill"
+              >
+                {item.label}
+              </a>
+            )
+          })}
+        </nav>
+      </div>
+    )}
+
+    <main
+      class={`mx-auto w-full flex-1 px-4 py-8 sm:px-6 sm:py-10 ${
+        wide ? "max-w-[68rem]" : "max-w-[50rem]"
+      }`}
+    >
+      <slot />
+    </main>
   </div>
 
   <DashboardGlobalToolsSection />
 
   <script is:inline>
     ;(() => {
-      const sidebar = document.getElementById("dashboard-sidebar")
+      const drawer = document.getElementById("dashboard-sidebar")
       const backdrop = document.getElementById("sidebar-backdrop")
-      const openBtn = document.getElementById("mobile-sidebar-open")
       const closeBtn = document.getElementById("mobile-sidebar-close")
-      if (!sidebar || !backdrop || !openBtn) return
+      const triggers = Array.from(
+        document.querySelectorAll("[data-drawer-trigger]")
+      )
+      if (!drawer || !backdrop || triggers.length === 0) return
 
-      const mq = window.matchMedia("(min-width: 1024px)")
       let isOpen = false
+      let lastTrigger = null
 
-      const syncInert = () => {
-        if (mq.matches) {
-          sidebar.removeAttribute("inert")
-          backdrop.classList.add("hidden")
-          document.body.style.overflow = ""
-          openBtn.setAttribute("aria-expanded", "false")
-          isOpen = false
-        } else if (!isOpen) {
-          sidebar.setAttribute("inert", "")
-        }
-      }
+      drawer.setAttribute("inert", "")
 
-      const openDrawer = () => {
-        if (mq.matches) return
+      const openDrawer = (trigger) => {
+        if (isOpen) return
         isOpen = true
-        sidebar.removeAttribute("inert")
-        sidebar.classList.remove("-translate-x-full")
+        lastTrigger = trigger || null
+        drawer.removeAttribute("inert")
+        drawer.classList.remove("-translate-x-full")
         backdrop.classList.remove("hidden")
         document.body.style.overflow = "hidden"
-        openBtn.setAttribute("aria-expanded", "true")
+        triggers.forEach((btn) => btn.setAttribute("aria-expanded", "true"))
         closeBtn?.focus()
       }
 
       const closeDrawer = (restoreFocus = true) => {
         if (!isOpen) return
         isOpen = false
-        sidebar.classList.add("-translate-x-full")
-        sidebar.setAttribute("inert", "")
+        drawer.classList.add("-translate-x-full")
+        drawer.setAttribute("inert", "")
         backdrop.classList.add("hidden")
         document.body.style.overflow = ""
-        openBtn.setAttribute("aria-expanded", "false")
-        if (restoreFocus) openBtn.focus()
+        triggers.forEach((btn) => btn.setAttribute("aria-expanded", "false"))
+        if (restoreFocus && lastTrigger) lastTrigger.focus()
       }
 
-      syncInert()
-      mq.addEventListener("change", syncInert)
-      openBtn.addEventListener("click", openDrawer)
+      triggers.forEach((btn) => {
+        btn.addEventListener("click", () => openDrawer(btn))
+      })
       closeBtn?.addEventListener("click", () => closeDrawer(true))
       backdrop.addEventListener("click", () => closeDrawer(true))
       window.addEventListener("keydown", (e) => {

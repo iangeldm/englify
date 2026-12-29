@@ -32,7 +32,7 @@ export default function SpeechStatusBanner() {
       class="fixed right-4 bottom-4 z-40 max-w-sm"
     >
       <div
-        class={`flex items-center gap-3 rounded-xl px-4 py-3 text-xs ${
+        class={`flex items-center gap-3 rounded-2xl px-4 py-3 text-xs ${
           isError ? "callout-err" : "border border-accent-line bg-panel"
         }`}
         style={{ boxShadow: "var(--shadow-md)" }}
@@ -42,7 +42,9 @@ export default function SpeechStatusBanner() {
         ) : isLoading ? (
           <Loader2 class="h-4 w-4 shrink-0 animate-spin text-accent" />
         ) : (
-          <Volume2 class="h-4 w-4 shrink-0 text-accent" />
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-brand-ink">
+            <Volume2 class="h-3.5 w-3.5" />
+          </span>
         )}
 
         <div class="min-w-0 flex-1">
@@ -52,7 +54,7 @@ export default function SpeechStatusBanner() {
             </p>
           ) : (
             <>
-              <p class="font-mono text-[11px] text-accent">
+              <p class="font-mono text-[11px] font-medium text-accent">
                 {isLoading ? "Cargando audio" : "Escuchando"} ·{" "}
                 {state.accent === "en-GB" ? "UK" : "US"} ({state.rate}x)
               </p>
