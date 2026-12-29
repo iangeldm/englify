@@ -2,7 +2,7 @@ import gsap from "gsap"
 import { Box, CheckCircle2, RotateCw, Volume2, XCircle } from "lucide-preact"
 import { useEffect, useMemo, useRef, useState } from "preact/hooks"
 import * as THREE from "three"
-import { THEME_CHANGE_EVENT } from "@/components/dashboard/TopbarControls"
+import { THEME_CHANGE_EVENT } from "@/libs/events"
 import { type SpeechAccent, speakEnglish } from "@/libs/speech"
 import { loadProgress, subscribeProgress } from "@/libs/storage"
 
@@ -304,9 +304,9 @@ export default function SpatialSandbox3D({
 
     const sphereGeo = new THREE.SphereGeometry(0.28, 32, 32)
     const sphereMat = new THREE.MeshStandardMaterial({
-      color: isLight ? 0x5b3fd1 : 0xb49cff,
-      emissive: isLight ? 0x3d27a3 : 0x6d4aff,
-      emissiveIntensity: isLight ? 0.25 : 0.38,
+      color: 0xb49cff,
+      emissive: 0x6d4aff,
+      emissiveIntensity: isLight ? 0.22 : 0.38,
       roughness: 0.25,
       metalness: 0.1
     })
@@ -319,7 +319,7 @@ export default function SpatialSandbox3D({
       new THREE.Vector3(0, 0, 0)
     ])
     const lineMat = new THREE.LineDashedMaterial({
-      color: isLight ? 0x5b3fd1 : 0xb49cff,
+      color: 0xb49cff,
       dashSize: 0.14,
       gapSize: 0.08
     })

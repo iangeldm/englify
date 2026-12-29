@@ -1,0 +1,398 @@
+---
+import { ArrowLeft, ArrowRight, Clock, FlaskConical } from "@lucide/astro"
+import type { ModuleEntry } from "@/features/modules/types"
+import ColloquialExplorer from "@/features/labs/components/ColloquialExplorer"
+import ReductionDecoder from "@/features/labs/components/ReductionDecoder"
+import SpatialSandbox3D from "@/features/labs/components/SpatialSandbox3D"
+import TenseTimelineLab from "@/features/labs/components/TenseTimelineLab"
+import { COLLOQUIALISMS, REDUCTIONS } from "@/features/labs/data"
+import ModuleInteractive from "@/features/modules/components/ModuleInteractive"
+import { LESSON_COMPONENTS } from "@/features/modules/components/lessons"
+import { CATEGORY_LABELS, CEFR_COLOR_VAR } from "@/libs/cefr"
+
+interface Props {
+  entry: ModuleEntry
+  prevModule: ModuleEntry | null
+  nextModule: ModuleEntry | null
+}
+
+const { entry, prevModule, nextModule } = Astro.props
+const LessonContent = LESSON_COMPONENTS[entry.slug]
+const hasLab = entry.labType !== "none"
+---
+
+<article
+  id="lesson-top"
+  data-module-slug={entry.slug}
+  class="mx-auto max-w-[48rem] space-y-8"
+>
+  <header class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a
+        href={`/dashboard/modules?level=${entry.level}`}
+        class="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-accent"
+      >
+        <ArrowLeft class="h-3.5 w-3.5" />
+        <span>Módulos {entry.level}</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span
+          class="cefr-badge"
+          style={`--level-color: ${CEFR_COLOR_VAR[entry.level]}`}
+        >
+          {entry.level}
+        </span>
+        <span class="text-muted">{CATEGORY_LABELS[entry.category]}</span>
+        <span class="text-line-strong">·</span>
+        <span class="inline-flex items-center gap-1 font-mono text-faint">
+          <Clock class="h-3.5 w-3.5" />
+          {entry.estimatedMinutes} min
+        </span>
+        {hasLab && (
+          <>
+            <span class="text-line-strong">·</span>
+            <span class="inline-flex items-center gap-1 font-mono text-info">
+              <FlaskConical class="h-3.5 w-3.5" />
+              Lab incluido
+            </span>
+          </>
+        )}
+      </div>
+    </div>
+
+    <div>
+      <h1 class="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.03em] text-strong sm:text-[2.15rem]">
+        {entry.title}
+      </h1>
+      <p class="mt-2.5 max-w-[60ch] text-[0.98rem] leading-[1.68] text-muted">
+        {entry.summary}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 border-y border-line py-2.5">
+      <div
+        role="tablist"
+        aria-label="Fases de la lección"
+        class="flex flex-wrap items-center gap-1.5"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-understand"
+          aria-controls="panel-understand"
+          data-phase-btn="understand"
+          aria-selected="true"
+          tabindex="0"
+          class="chip chip-active"
+        >
+          <span class="font-mono text-xs">1</span>
+          <span>Entender</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-practice"
+          aria-controls="panel-practice"
+          data-phase-btn="practice"
+          aria-selected="false"
+          tabindex="-1"
+          class="chip"
+        >
+          <span class="font-mono text-xs">2</span>
+          <span>Practicar ({entry.quickDrills.length})</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-retain"
+          aria-controls="panel-retain"
+          data-phase-btn="retain"
+          aria-selected="false"
+          tabindex="-1"
+          class="chip"
+        >
+          <span class="font-mono text-xs">3</span>
+          <span>Retener</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="toggle-show-all"
+        aria-pressed="false"
+        class="btn btn-ghost btn-sm text-xs"
+      >
+        Ver todo
+      </button>
+    </div>
+  </header>
+
+  <div
+    id="panel-understand"
+    role="tabpanel"
+    aria-labelledby="tab-understand"
+    data-lesson-phase="understand"
+    class="space-y-12"
+  >
+    <section aria-label="La regla esencial">
+      <div class="englify-prose">{LessonContent && <LessonContent />}</div>
+    </section>
+
+    <ModuleInteractive
+      client:load
+      section="understand"
+      slug={entry.slug}
+      level={entry.level}
+      shortTitle={entry.shortTitle}
+      realHooks={entry.realHooks}
+      spanishTraps={entry.spanishTraps}
+      useCases={entry.useCases}
+      quickDrills={entry.quickDrills}
+      neverForget={entry.neverForget}
+      dailyPractice={entry.dailyPractice}
+    />
+  </div>
+
+  <div
+    id="panel-practice"
+    role="tabpanel"
+    aria-labelledby="tab-practice"
+    data-lesson-phase="practice"
+    class="hidden space-y-10"
+  >
+    {hasLab && (
+      <section aria-label="Laboratorio interactivo">
+        {entry.labType === "prepositions-3d" && (
+          <SpatialSandbox3D
+            client:visible
+            initialMode="preposition"
+            compact={true}
+          />
+        )}
+
+        {entry.labType === "particles-3d" && (
+          <SpatialSandbox3D
+            client:visible
+            initialMode="particle"
+            compact={true}
+          />
+        )}
+
+        {entry.labType === "tense-timeline" && (
+          <TenseTimelineLab
+            client:visible
+            preset={entry.labPreset}
+          />
+        )}
+
+        {entry.labType === "reduction-morph" && (
+          <ReductionDecoder
+            client:visible
+            items={REDUCTIONS}
+            compact={true}
+          />
+        )}
+
+        {entry.labType === "register-compare" && (
+          <ColloquialExplorer
+            client:visible
+            items={COLLOQUIALISMS}
+            compact={true}
+            initialSituation={entry.labPreset ?? "daily"}
+          />
+        )}
+      </section>
+    )}
+
+    <ModuleInteractive
+      client:load
+      section="practice"
+      slug={entry.slug}
+      level={entry.level}
+      shortTitle={entry.shortTitle}
+      realHooks={entry.realHooks}
+      spanishTraps={entry.spanishTraps}
+      useCases={entry.useCases}
+      quickDrills={entry.quickDrills}
+      neverForget={entry.neverForget}
+      dailyPractice={entry.dailyPractice}
+    />
+  </div>
+
+  <div
+    id="panel-retain"
+    role="tabpanel"
+    aria-labelledby="tab-retain"
+    data-lesson-phase="retain"
+    class="hidden space-y-10"
+  >
+    <ModuleInteractive
+      client:load
+      section="retain"
+      slug={entry.slug}
+      level={entry.level}
+      shortTitle={entry.shortTitle}
+      realHooks={entry.realHooks}
+      spanishTraps={entry.spanishTraps}
+      useCases={entry.useCases}
+      quickDrills={entry.quickDrills}
+      neverForget={entry.neverForget}
+      dailyPractice={entry.dailyPractice}
+    />
+  </div>
+
+  <nav
+    aria-label="Navegación entre módulos"
+    class="grid gap-3 border-t border-line pt-7 sm:grid-cols-2"
+  >
+    {prevModule ? (
+      <a
+        href={`/dashboard/modules/${prevModule.slug}`}
+        class="group flex flex-col justify-between rounded-lg px-4 py-3 transition-colors hover:bg-panel"
+      >
+        <span class="inline-flex items-center gap-1.5 font-mono text-xs text-faint">
+          <ArrowLeft class="h-3.5 w-3.5" />
+          Anterior
+        </span>
+        <span class="mt-1 text-sm font-semibold text-strong group-hover:text-accent">
+          <span
+            class="mr-1.5 font-mono text-xs"
+            style={`color: ${CEFR_COLOR_VAR[prevModule.level]}`}
+          >
+            {prevModule.level}
+          </span>
+          {prevModule.shortTitle}
+        </span>
+      </a>
+    ) : (
+      <div />
+    )}
+
+    {nextModule && (
+      <a
+        href={`/dashboard/modules/${nextModule.slug}`}
+        class="group flex flex-col justify-between rounded-lg border border-accent-line bg-active px-4 py-3 text-right transition-colors hover:border-accent"
+      >
+        <span class="inline-flex items-center justify-end gap-1.5 font-mono text-xs text-accent">
+          Siguiente lección
+          <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </span>
+        <span class="mt-1 text-sm font-semibold text-strong">
+          <span
+            class="mr-1.5 font-mono text-xs"
+            style={`color: ${CEFR_COLOR_VAR[nextModule.level]}`}
+          >
+            {nextModule.level}
+          </span>
+          {nextModule.shortTitle}
+        </span>
+      </a>
+    )}
+  </nav>
+</article>
+
+<script is:inline>
+  ;(() => {
+    const article = document.getElementById("lesson-top")
+    const slug = article?.getAttribute("data-module-slug") || "default"
+    const storageKey = `englify:phase:${slug}`
+    const tabButtons = Array.from(document.querySelectorAll("[data-phase-btn]"))
+    const showAllBtn = document.getElementById("toggle-show-all")
+    const panels = Array.from(document.querySelectorAll("[data-lesson-phase]"))
+    if (tabButtons.length === 0 || panels.length === 0) return
+
+    const validPhases = new Set(["understand", "practice", "retain", "all"])
+    let currentPhase = "understand"
+
+    const applyPhase = (phase, scrollTop = false, persist = true) => {
+      if (!validPhases.has(phase)) return
+      currentPhase = phase
+      const isAll = phase === "all"
+
+      tabButtons.forEach((btn) => {
+        const val = btn.getAttribute("data-phase-btn")
+        const active = !isAll && val === phase
+        btn.setAttribute("aria-selected", active ? "true" : "false")
+        btn.setAttribute(
+          "tabindex",
+          active || (isAll && val === "understand") ? "0" : "-1"
+        )
+        btn.classList.toggle("chip-active", active)
+      })
+
+      if (showAllBtn) {
+        showAllBtn.setAttribute("aria-pressed", isAll ? "true" : "false")
+        showAllBtn.classList.toggle("text-accent", isAll)
+        showAllBtn.classList.toggle("font-semibold", isAll)
+      }
+
+      panels.forEach((panel) => {
+        const val = panel.getAttribute("data-lesson-phase")
+        const visible = isAll || val === phase
+        panel.classList.toggle("hidden", !visible)
+      })
+
+      document.querySelectorAll("[data-phase-jump]").forEach((el) => {
+        el.classList.toggle("hidden", isAll)
+      })
+
+      if (persist) {
+        try {
+          sessionStorage.setItem(storageKey, phase)
+        } catch {
+          // ignore
+        }
+      }
+
+      if (scrollTop) {
+        article?.scrollIntoView({ behavior: "smooth", block: "start" })
+      }
+    }
+
+    const urlPhase = new URLSearchParams(window.location.search).get("phase")
+    let initialPhase = "understand"
+    if (urlPhase && validPhases.has(urlPhase)) {
+      initialPhase = urlPhase
+    } else {
+      try {
+        const saved = sessionStorage.getItem(storageKey)
+        if (saved && validPhases.has(saved)) initialPhase = saved
+      } catch {
+        // ignore
+      }
+    }
+    applyPhase(initialPhase, false, false)
+
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        const phase = btn.getAttribute("data-phase-btn") || "understand"
+        applyPhase(phase, false)
+      })
+
+      btn.addEventListener("keydown", (e) => {
+        let nextIdx
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length
+        else if (e.key === "ArrowLeft")
+          nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length
+        else if (e.key === "Home") nextIdx = 0
+        else if (e.key === "End") nextIdx = tabButtons.length - 1
+        else return
+
+        e.preventDefault()
+        const target = tabButtons[nextIdx]
+        target.focus()
+        applyPhase(target.getAttribute("data-phase-btn") || "understand", false)
+      })
+    })
+
+    showAllBtn?.addEventListener("click", () => {
+      applyPhase(currentPhase === "all" ? "understand" : "all", false)
+    })
+
+    window.addEventListener("englify:set-phase", (e) => {
+      const phase = e.detail?.phase
+      if (phase) applyPhase(phase, true)
+    })
+  })()
+</script>

@@ -1,0 +1,62 @@
+---
+import { SITE } from "@/config/site"
+import TopbarControls from "@/features/dashboard/components/TopbarControls"
+---
+
+<header
+  style="view-transition-name: cabecera;"
+  class="sticky top-0 z-20 border-b border-line bg-bg"
+>
+  <div class="mx-auto flex h-[3.75rem] w-full max-w-[76rem] items-center justify-between gap-4 px-4 sm:px-6">
+    <div class="flex items-center gap-6">
+      <a
+        href="/"
+        class="flex items-center gap-2.5 text-strong no-underline"
+      >
+        <img
+          src="/brand/logo-mark.webp"
+          alt={SITE.info.name}
+          width="26"
+          height="26"
+          class="rounded-md"
+        />
+        <span class="text-[0.95rem] font-semibold tracking-tight">Englify</span>
+      </a>
+
+      <nav
+        aria-label="Navegación rápida"
+        class="hidden items-center gap-1 md:flex"
+      >
+        <a
+          href="/dashboard"
+          class="rounded-md px-2.5 py-1.5 text-[0.875rem] font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
+        >
+          Dashboard
+        </a>
+        <a
+          href="/dashboard/modules"
+          class="rounded-md px-2.5 py-1.5 text-[0.875rem] font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
+        >
+          Ruta A1–C2
+        </a>
+        <a
+          href="/dashboard/dictionary"
+          class="rounded-md px-2.5 py-1.5 text-[0.875rem] font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
+        >
+          Diccionario
+        </a>
+        <a
+          href="/dashboard/translator"
+          class="rounded-md px-2.5 py-1.5 text-[0.875rem] font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
+        >
+          Traductor
+        </a>
+      </nav>
+    </div>
+
+    <TopbarControls
+      client:load
+      showAccentToggle={false}
+    />
+  </div>
+</header>

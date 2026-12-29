@@ -1,5 +1,6 @@
 import { Moon, Search, Sun, Volume2 } from "lucide-preact"
 import { useEffect, useState } from "preact/hooks"
+import { OPEN_DICTIONARY_EVENT, THEME_CHANGE_EVENT } from "@/libs/events"
 import { type SpeechAccent, getSpeechEngineLabel } from "@/libs/speech"
 import {
   loadProgress,
@@ -7,8 +8,7 @@ import {
   updatePreferences
 } from "@/libs/storage"
 
-export const OPEN_DICTIONARY_EVENT = "englify:open-dictionary"
-export const THEME_CHANGE_EVENT = "englify:theme-change"
+export { OPEN_DICTIONARY_EVENT, THEME_CHANGE_EVENT }
 
 interface Props {
   showAccentToggle?: boolean

@@ -1,0 +1,127 @@
+---
+import {
+  BookOpen,
+  Box,
+  GitBranch,
+  GraduationCap,
+  Languages,
+  Layers,
+  MessageSquareQuote,
+  Sparkles,
+  Zap
+} from "@lucide/astro"
+import { STUDY_MODULES } from "@/features/modules/data"
+import { EXAMS } from "@/features/practice/data"
+
+const practiceTracks = [
+  {
+    href: "/dashboard/modules",
+    title: "Ruta estructurada A1 → C2",
+    line: "Lecciones claras en 3 pasos con audio real US/UK, trampas del español, casos de uso y práctica inmediata.",
+    detail: `${STUDY_MODULES.length} módulos`,
+    icon: BookOpen
+  },
+  {
+    href: "/dashboard/translator",
+    title: "Traductor EN ↔ ES con detección nativa",
+    line: "Traduce frases completas, escucha en inglés real y detecta modismos, reducciones y phrasal verbs al vuelo.",
+    detail: "Online + frases locales",
+    icon: Languages
+  },
+  {
+    href: "/dashboard/prepositions",
+    title: "Preposiciones 3D y Phrasal Verbs",
+    line: "Visualiza la lógica espacial de up, down, in, on, at y off en lugar de memorizar listas interminables.",
+    detail: "Escena 3D + Particle Rush",
+    icon: Box
+  },
+  {
+    href: "/dashboard/reductions",
+    title: "Reducciones y Coloquiales",
+    line: "Alterna entre inglés de libro e inglés hablado real (gonna, wanna, shoulda) y 3 registros de tono.",
+    detail: "Formal · Diario · Street",
+    icon: Zap
+  },
+  {
+    href: "/dashboard/practice",
+    title: "Exámenes, Flashcards y Retos",
+    line: "Convierte lo leído en reflejo automático con repaso inteligente espaciado, construcción de frases y oído.",
+    detail: `${EXAMS.length} exámenes + SRS`,
+    icon: GraduationCap
+  }
+]
+---
+
+<section class="border-t border-line py-16 lg:py-20">
+  <div class="mx-auto grid w-full max-w-[76rem] gap-8 px-4 sm:px-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-14">
+    <div>
+      <h2 class="text-[clamp(1.5rem,2.8vw,2rem)] leading-tight font-semibold tracking-[-0.03em] text-strong">
+        Todo en un mismo escritorio
+      </h2>
+      <p class="mt-3 text-[0.95rem] leading-[1.7] text-muted">
+        Pasa de leer una regla a traducirla, escucharla en inglés real,
+        visualizarla en 3D y guardarla en tu memoria espaciada.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a
+          href="/dashboard/flashcards"
+          class="chip"
+        >
+          <Layers class="h-3.5 w-3.5 text-accent" />
+          Flashcards SRS
+        </a>
+        <a
+          href="/dashboard/colloquial"
+          class="chip"
+        >
+          <MessageSquareQuote class="h-3.5 w-3.5 text-nuance" />
+          Coloquiales
+        </a>
+        <a
+          href="/dashboard/verbs"
+          class="chip"
+        >
+          <Sparkles class="h-3.5 w-3.5 text-ok" />
+          Verbos
+        </a>
+        <a
+          href="/dashboard/phrasal-verbs"
+          class="chip"
+        >
+          <GitBranch class="h-3.5 w-3.5 text-accent" />
+          Phrasal Verbs
+        </a>
+      </div>
+    </div>
+
+    <ol class="strip-list">
+      {practiceTracks.map((track) => {
+        const Icon = track.icon
+        return (
+          <li class="strip-row">
+            <a
+              href={track.href}
+              class="group grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-x-3.5 gap-y-1.5 rounded-lg px-3 py-2 transition-colors hover:bg-panel sm:grid-cols-[1.75rem_minmax(0,1fr)_11.5rem]"
+            >
+              <Icon
+                class="mt-1 h-4 w-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
+              <div>
+                <p class="text-[1rem] font-semibold text-strong group-hover:text-accent">
+                  {track.title}
+                </p>
+                <p class="mt-1 text-[0.875rem] leading-relaxed text-muted">
+                  {track.line}
+                </p>
+              </div>
+              <span class="col-start-2 font-mono text-xs text-faint sm:col-start-3 sm:text-right">
+                {track.detail}
+              </span>
+            </a>
+          </li>
+        )
+      })}
+    </ol>
+  </div>
+</section>

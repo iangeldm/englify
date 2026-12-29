@@ -1,0 +1,11 @@
+---
+import FlashcardEngine from "@/features/flashcards/components/FlashcardEngine"
+import { getStarterDecks } from "@/features/flashcards/data/starter-decks"
+
+const starterDecks = getStarterDecks()
+---
+
+<FlashcardEngine
+  client:load
+  starterDecks={starterDecks}
+/>

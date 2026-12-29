@@ -1,0 +1,136 @@
+---
+import { ArrowRight, Gamepad2, Languages, Search } from "@lucide/astro"
+import type { ModuleEntry } from "@/features/modules/types"
+import { STUDY_MODULES } from "@/features/modules/data"
+import { EXAMS } from "@/features/practice/data"
+import { getUnifiedDictionary } from "@/libs/catalog"
+import { CATEGORY_LABELS, CEFR_COLOR_VAR, CEFR_LEVELS } from "@/libs/cefr"
+
+const dictionary = getUnifiedDictionary()
+
+const showcaseModules = CEFR_LEVELS.map((meta) => {
+  const candidates = STUDY_MODULES.filter((m) => m.level === meta.level)
+  return candidates.find((m) => m.featured) ?? candidates[0]
+}).filter((m): m is ModuleEntry => Boolean(m))
+---
+
+<section class="mx-auto flex min-h-[calc(100svh-3.75rem)] w-full max-w-[76rem] flex-col justify-center px-4 py-12 sm:px-6 lg:py-16">
+  <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-14">
+    <div class="flex flex-col items-start">
+      <h1 class="text-[clamp(2.4rem,5.2vw,4.25rem)] leading-[1.03] font-semibold tracking-[-0.032em] text-strong">
+        <span class="block">Inglés real,</span>
+        <span class="block text-accent">ordenado para dominar.</span>
+      </h1>
+
+      <p class="mt-5 max-w-[46ch] text-[1.0625rem] leading-[1.68] text-muted">
+        Tu estudio personal de inglés nativo: {STUDY_MODULES.length} módulos de
+        A1 a C2, traductor con detección de modismos, diccionario con audio
+        US/UK y repaso inteligente sin relleno.
+      </p>
+
+      <button
+        type="button"
+        id="landing-command-trigger"
+        class="mt-7 flex min-h-[3.35rem] w-full max-w-[33rem] items-center gap-3 rounded-xl border border-control-border bg-panel pr-3 pl-4 text-left transition-colors hover:border-accent-line hover:bg-raised"
+      >
+        <Search class="h-4 w-4 shrink-0 text-accent" />
+        <span class="flex-1 truncate text-[0.95rem] text-faint">
+          Buscar phrasal verb, reducción o expresión...
+        </span>
+        <kbd class="kbd">Ctrl K</kbd>
+      </button>
+
+      <div class="mt-5 flex flex-wrap items-center gap-2.5">
+        <a
+          href="/dashboard"
+          class="btn btn-primary btn-lg"
+        >
+          <span>Abrir Dashboard</span>
+          <ArrowRight class="h-4 w-4" />
+        </a>
+        <a
+          href="/dashboard/translator"
+          class="btn btn-outline btn-lg"
+        >
+          <Languages class="h-4 w-4 text-accent" />
+          <span>Traductor EN ↔ ES</span>
+        </a>
+        <a
+          href="/dashboard/practice"
+          class="btn btn-ghost btn-lg"
+        >
+          <Gamepad2 class="h-4 w-4" />
+          <span>Practicar</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="panel-xl overflow-hidden">
+      <div class="panel-chrome">
+        <span class="panel-chrome-title">Recorrido A1 → C2</span>
+        <a
+          href="/dashboard/modules"
+          class="font-mono text-xs text-accent hover:underline"
+        >
+          Ver {STUDY_MODULES.length} →
+        </a>
+      </div>
+
+      <ul class="p-1.5">
+        {showcaseModules.map((mod) => (
+          <li>
+            <a
+              href={`/dashboard/modules/${mod.slug}`}
+              class="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-md px-3 py-2.5 text-body transition-colors hover:bg-raised hover:text-strong"
+            >
+              <span
+                class="cefr-badge justify-center"
+                style={`--level-color: ${CEFR_COLOR_VAR[mod.level]}`}
+              >
+                {mod.level}
+              </span>
+              <span class="min-w-0">
+                <span class="block truncate text-[0.9rem] font-medium text-strong">
+                  {mod.shortTitle}
+                </span>
+                <span class="block truncate text-xs text-faint">
+                  {CATEGORY_LABELS[mod.category]}
+                </span>
+              </span>
+              <span class="font-mono text-xs text-faint">
+                {mod.estimatedMinutes}m
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+
+  <div class="mt-12 grid divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+    <div class="py-5 sm:pr-6">
+      <p class="font-mono text-[clamp(1.6rem,2.6vw,2.1rem)] leading-none font-medium text-strong">
+        {STUDY_MODULES.length}
+      </p>
+      <p class="mt-2 text-[0.84rem] font-medium text-muted">
+        Módulos prácticos A1 → C2
+      </p>
+    </div>
+    <div class="py-5 sm:px-6">
+      <p class="font-mono text-[clamp(1.6rem,2.6vw,2.1rem)] leading-none font-medium text-strong">
+        {dictionary.length}
+      </p>
+      <p class="mt-2 text-[0.84rem] font-medium text-muted">
+        Entradas con IPA, ejemplos y audio US / UK
+      </p>
+    </div>
+    <div class="py-5 sm:pl-6">
+      <p class="font-mono text-[clamp(1.6rem,2.6vw,2.1rem)] leading-none font-medium text-strong">
+        {EXAMS.length} + 7
+      </p>
+      <p class="mt-2 text-[0.84rem] font-medium text-muted">
+        Exámenes, traductor y laboratorios interactivos
+      </p>
+    </div>
+  </div>
+</section>

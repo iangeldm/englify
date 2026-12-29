@@ -1,11 +1,14 @@
 import { Box, Gamepad2, GitBranch, Sparkles, Zap } from "lucide-preact"
 import { useState } from "preact/hooks"
-import ParticleLab, { type PhrasalItem } from "@/components/labs/ParticleLab"
-import ReductionDecoder, {
-  type ReductionItem
-} from "@/components/labs/ReductionDecoder"
-import SpatialSandbox3D from "@/components/labs/SpatialSandbox3D"
-import VerbTrainer, { type VerbItem } from "@/components/labs/VerbTrainer"
+import type {
+  PhrasalItem,
+  ReductionItem,
+  VerbItem
+} from "@/features/labs/types"
+import ParticleLab from "@/features/labs/components/ParticleLab"
+import ReductionDecoder from "@/features/labs/components/ReductionDecoder"
+import SpatialSandbox3D from "@/features/labs/components/SpatialSandbox3D"
+import VerbTrainer from "@/features/labs/components/VerbTrainer"
 
 interface Props {
   phrasals: PhrasalItem[]

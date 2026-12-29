@@ -1,0 +1,11 @@
+---
+import DictionaryExplorer from "@/features/dictionary/components/DictionaryExplorer"
+import { getUnifiedDictionary } from "@/libs/catalog"
+
+const entries = getUnifiedDictionary()
+---
+
+<DictionaryExplorer
+  client:load
+  entries={entries}
+/>

@@ -1,0 +1,113 @@
+---
+import { ArrowRight } from "@lucide/astro"
+import SpatialSandbox3D from "@/features/labs/components/SpatialSandbox3D"
+---
+
+<div class="space-y-9">
+  <header class="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
+    <div>
+      <h1 class="text-[1.7rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2rem]">
+        Preposiciones en 3D: IN, ON, AT, INTO, ONTO
+      </h1>
+      <p class="mt-2 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">
+        Visualiza la geometría real del inglés:{" "}
+        <strong class="text-strong">IN</strong> (volumen 3D),{" "}
+        <strong class="text-strong">ON</strong> (superficie 2D y plataformas),{" "}
+        <strong class="text-strong">AT</strong> (punto exacto 0D) y las
+        trayectorias de movimiento.
+      </p>
+    </div>
+    <a
+      href="/dashboard/practice?exam=exam-prepositions"
+      class="btn btn-primary btn-sm shrink-0"
+    >
+      <span>Examen de Preposiciones</span>
+      <ArrowRight class="h-3.5 w-3.5" />
+    </a>
+  </header>
+
+  <SpatialSandbox3D
+    client:load
+    initialMode="preposition"
+  />
+
+  <section class="grid gap-4 md:grid-cols-3">
+    <div class="panel p-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-mono text-base font-semibold text-info">IN</h2>
+        <span class="font-mono text-xs text-faint">Volumen 3D</span>
+      </div>
+      <ul class="mt-3.5 space-y-2 text-[0.84rem] leading-relaxed text-muted">
+        <li>
+          <strong class="text-strong">Espacio:</strong> in a room, in a box, in
+          Colombia, in a car, in a taxi.
+        </li>
+        <li>
+          <strong class="text-strong">Tiempo amplio:</strong> in 2026, in July,
+          in summer, in the morning.
+        </li>
+        <li>
+          <strong class="text-strong">Pares fijos:</strong> interested in,
+          believe in, succeed in.
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel p-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-mono text-base font-semibold text-accent">ON</h2>
+        <span class="font-mono text-xs text-faint">Superficie 2D</span>
+      </div>
+      <ul class="mt-3.5 space-y-2 text-[0.84rem] leading-relaxed text-muted">
+        <li>
+          <strong class="text-strong">Espacio:</strong> on the desk, on the
+          wall, on the bus/train/plane.
+        </li>
+        <li>
+          <strong class="text-strong">Días y pantallas:</strong> on Monday, on
+          May 4th, on TV, on Instagram.
+        </li>
+        <li>
+          <strong class="text-strong">Pares fijos:</strong> depend on, focus on,
+          count on, insist on.
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel p-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-mono text-base font-semibold text-ok">AT</h2>
+        <span class="font-mono text-xs text-faint">Punto 0D</span>
+      </div>
+      <ul class="mt-3.5 space-y-2 text-[0.84rem] leading-relaxed text-muted">
+        <li>
+          <strong class="text-strong">Espacio:</strong> at the door, at the
+          corner, at home, at work.
+        </li>
+        <li>
+          <strong class="text-strong">Horas exactas:</strong> at 7:30 AM, at
+          noon, at night, at midnight.
+        </li>
+        <li>
+          <strong class="text-strong">Pares fijos:</strong> good at, bad at,
+          laugh at, look at.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="flex flex-wrap gap-2.5">
+    <a
+      href="/dashboard/modules/a1-prepositions-core"
+      class="btn btn-outline btn-sm"
+    >
+      Ir al Módulo A1: IN / ON / AT →
+    </a>
+    <a
+      href="/dashboard/modules/b1-prepositions-advanced"
+      class="btn btn-outline btn-sm"
+    >
+      Ir al Módulo B1: OF / TO / FOR / INTO / ONTO →
+    </a>
+  </div>
+</div>

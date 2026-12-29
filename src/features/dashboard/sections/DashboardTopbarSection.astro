@@ -1,0 +1,39 @@
+---
+import { Menu } from "@lucide/astro"
+import TopbarControls from "@/features/dashboard/components/TopbarControls"
+
+interface Props {
+  title: string
+  sectionLabel?: string
+}
+
+const { title, sectionLabel } = Astro.props
+---
+
+<header
+  style="view-transition-name: cabecera;"
+  class="sticky top-0 z-20 flex h-[3.75rem] items-center justify-between gap-3 border-b border-line bg-bg px-4 sm:px-6"
+>
+  <div class="flex min-w-0 items-center gap-2.5 text-sm">
+    <button
+      type="button"
+      id="mobile-sidebar-open"
+      aria-label="Abrir menú de navegación"
+      aria-controls="dashboard-sidebar"
+      aria-expanded="false"
+      class="btn-icon h-9 w-9 shrink-0 lg:hidden"
+    >
+      <Menu class="h-4 w-4" />
+    </button>
+
+    {sectionLabel && (
+      <>
+        <span class="hidden text-faint sm:inline">{sectionLabel}</span>
+        <span class="hidden text-line-strong sm:inline">/</span>
+      </>
+    )}
+    <p class="truncate font-semibold text-strong">{title}</p>
+  </div>
+
+  <TopbarControls client:load />
+</header>

@@ -7,12 +7,12 @@ import {
   X
 } from "lucide-preact"
 import { useEffect, useMemo, useRef, useState } from "preact/hooks"
-import { OPEN_DICTIONARY_EVENT } from "@/components/dashboard/TopbarControls"
 import {
   CEFR_COLOR_VAR,
   DICT_CATEGORY_LABELS,
   type UnifiedDictEntry
 } from "@/libs/cefr"
+import { OPEN_DICTIONARY_EVENT } from "@/libs/events"
 import { type SpeechAccent, speakEnglish } from "@/libs/speech"
 import {
   loadProgress,
