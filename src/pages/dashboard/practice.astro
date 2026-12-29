@@ -1,9 +1,6 @@
 ---
-import { getCollection } from "astro:content"
-import PracticeArena from "@/components/practice/PracticeArena"
+import PracticeArenaSection from "@/features/practice/sections/PracticeArenaSection.astro"
 import DashboardLayout from "@/layouts/DashboardLayout.astro"
-
-const exams = (await getCollection("exams")).map((e) => e.data)
 ---
 
 <DashboardLayout
@@ -12,8 +9,5 @@ const exams = (await getCollection("exams")).map((e) => e.data)
   activePath="/dashboard/practice"
   sectionLabel="Práctica activa"
 >
-  <PracticeArena
-    client:load
-    exams={exams}
-  />
+  <PracticeArenaSection />
 </DashboardLayout>

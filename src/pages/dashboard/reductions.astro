@@ -1,10 +1,6 @@
 ---
-import { ArrowRight } from "@lucide/astro"
-import { getCollection } from "astro:content"
-import ReductionDecoder from "@/components/labs/ReductionDecoder"
+import ReductionsSection from "@/features/labs/sections/ReductionsSection.astro"
 import DashboardLayout from "@/layouts/DashboardLayout.astro"
-
-const reductions = (await getCollection("reductions")).map((r) => r.data)
 ---
 
 <DashboardLayout
@@ -13,30 +9,5 @@ const reductions = (await getCollection("reductions")).map((r) => r.data)
   activePath="/dashboard/reductions"
   sectionLabel="Laboratorios"
 >
-  <div class="space-y-9">
-    <header class="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
-      <div>
-        <h1 class="text-[1.7rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2rem]">
-          Reducciones y Connected Speech
-        </h1>
-        <p class="mt-2 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">
-          Alterna entre inglés de libro de texto e inglés hablado real, escucha
-          la pronunciación y pon a prueba tu oído en el{" "}
-          <strong class="text-strong">Street Decoder</strong>.
-        </p>
-      </div>
-      <a
-        href="/dashboard/practice?exam=exam-reductions"
-        class="btn btn-primary btn-sm shrink-0"
-      >
-        <span>Examen de Reducciones</span>
-        <ArrowRight class="h-3.5 w-3.5" />
-      </a>
-    </header>
-
-    <ReductionDecoder
-      client:load
-      items={reductions}
-    />
-  </div>
+  <ReductionsSection />
 </DashboardLayout>

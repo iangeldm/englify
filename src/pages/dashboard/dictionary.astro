@@ -1,9 +1,6 @@
 ---
-import DictionaryExplorer from "@/components/dictionary/DictionaryExplorer"
+import DictionaryExplorerSection from "@/features/dictionary/sections/DictionaryExplorerSection.astro"
 import DashboardLayout from "@/layouts/DashboardLayout.astro"
-import { getUnifiedDictionary } from "@/libs/catalog"
-
-const entries = await getUnifiedDictionary()
 ---
 
 <DashboardLayout
@@ -13,8 +10,5 @@ const entries = await getUnifiedDictionary()
   sectionLabel="Estudio"
   wide={true}
 >
-  <DictionaryExplorer
-    client:load
-    entries={entries}
-  />
+  <DictionaryExplorerSection />
 </DashboardLayout>

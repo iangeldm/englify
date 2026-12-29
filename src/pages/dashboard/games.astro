@@ -1,13 +1,6 @@
 ---
-import { getCollection } from "astro:content"
-import GamesHub from "@/components/games/GamesHub"
+import GamesHubSection from "@/features/games/sections/GamesHubSection.astro"
 import DashboardLayout from "@/layouts/DashboardLayout.astro"
-
-const [phrasals, verbs, reductions] = await Promise.all([
-  getCollection("phrasalVerbs"),
-  getCollection("verbs"),
-  getCollection("reductions")
-])
 ---
 
 <DashboardLayout
@@ -16,10 +9,5 @@ const [phrasals, verbs, reductions] = await Promise.all([
   activePath="/dashboard/games"
   sectionLabel="Práctica activa"
 >
-  <GamesHub
-    client:load
-    phrasals={phrasals.map((p) => p.data)}
-    verbs={verbs.map((v) => v.data)}
-    reductions={reductions.map((r) => r.data)}
-  />
+  <GamesHubSection />
 </DashboardLayout>

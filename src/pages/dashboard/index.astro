@@ -1,31 +1,6 @@
 ---
-import { getCollection } from "astro:content"
-import DashboardOverview from "@/components/dashboard/DashboardOverview"
+import DashboardOverviewSection from "@/features/dashboard/sections/DashboardOverviewSection.astro"
 import DashboardLayout from "@/layouts/DashboardLayout.astro"
-import { getUnifiedDictionary } from "@/libs/catalog"
-
-const [modules, phrasals, verbs, reductions, colloquials, exams, dictionary] =
-  await Promise.all([
-    getCollection("modules"),
-    getCollection("phrasalVerbs"),
-    getCollection("verbs"),
-    getCollection("reductions"),
-    getCollection("colloquialisms"),
-    getCollection("exams"),
-    getUnifiedDictionary()
-  ])
-
-const sortedModules = modules
-  .sort((a, b) => a.data.order - b.data.order)
-  .map((m) => ({
-    slug: m.id,
-    title: m.data.title,
-    shortTitle: m.data.shortTitle,
-    level: m.data.level,
-    category: m.data.category,
-    estimatedMinutes: m.data.estimatedMinutes,
-    featured: m.data.featured
-  }))
 ---
 
 <DashboardLayout
@@ -34,16 +9,5 @@ const sortedModules = modules
   activePath="/dashboard"
   sectionLabel="Estudio"
 >
-  <DashboardOverview
-    client:load
-    modules={sortedModules}
-    stats={{
-      dictionaryCount: dictionary.length,
-      phrasalCount: phrasals.length,
-      verbCount: verbs.length,
-      reductionCount: reductions.length,
-      colloquialCount: colloquials.length,
-      examCount: exams.length
-    }}
-  />
+  <DashboardOverviewSection />
 </DashboardLayout>

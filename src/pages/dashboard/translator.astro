@@ -1,9 +1,6 @@
 ---
-import NativeTranslator from "@/components/translator/NativeTranslator"
+import NativeTranslatorSection from "@/features/translator/sections/NativeTranslatorSection.astro"
 import DashboardLayout from "@/layouts/DashboardLayout.astro"
-import { getUnifiedDictionary } from "@/libs/catalog"
-
-const entries = await getUnifiedDictionary()
 ---
 
 <DashboardLayout
@@ -13,8 +10,5 @@ const entries = await getUnifiedDictionary()
   sectionLabel="Estudio"
   wide={true}
 >
-  <NativeTranslator
-    client:load
-    entries={entries}
-  />
+  <NativeTranslatorSection />
 </DashboardLayout>
