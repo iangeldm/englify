@@ -4,7 +4,7 @@
 
 **Creative North Star: "Estudio de editor"** — sistema hermano de Angel Library adaptado al aprendizaje diario de inglés nativo.
 
-La interfaz prioriza lectura cómoda, estructura clara de módulos A1–C2 y cero saturación de cuadros o tablas pesadas. El tema oscuro carbón violáceo (`#131318`) es el predeterminado para sesiones largas sin fatiga visual; al cambiar a modo claro (`data-theme="light"`), el lienzo pasa a papel frío (`#fbfbfd`) mientras el sidebar mantiene una presencia morada editorial (`#2e205e`) que separa navegación de lectura al instante.
+La interfaz prioriza lectura cómoda, estructura clara de módulos A1–C2 y cero saturación de cuadros o tablas pesadas. El tema oscuro carbón violáceo (`#131318`) es el predeterminado para sesiones largas sin fatiga visual; al cambiar a modo claro (`data-theme="light"`), el lienzo pasa a papel frío (`#fbfbfd`) mientras el sidebar mantiene un carbón violáceo oscuro (`#161221`) con acentos en `#b49cff`.
 
 ## Colors
 
@@ -20,14 +20,14 @@ Todos los tokens viven en `src/styles/tokens.css` y se mapean semánticamente en
 | `--text-strong` / `--text`      | `#f2f2f7` / `#cfcfdb` | `#15151d` / `#34343f`        | Títulos y lectura principal                                   |
 | `--text-muted` / `--text-faint` | `#a3a3b4` / `#9292a6` | `#555566` / `#5c5c70`        | Descripciones y metadatos (WCAG AA ≥ 4.5:1 en panel y active) |
 | `--control-border`              | `#3d3d4e`             | `#9292a6`                    | Bordes de controles interactivos (≥ 3:1 contraste no textual) |
-| `--accent` (`--syn-violet`)     | `#b49cff`             | `#5b3fd1`                    | Morado principal: acciones primarias, foco, navegación        |
+| `--accent` (`--syn-violet`)     | `#b49cff`             | `#b49cff`                    | Morado principal: acciones primarias, foco, navegación        |
 | `--syn-green` (`ok`)            | `#7fdcb4`             | `#16714f`                    | Forma correcta ("Di:"), aciertos, patrones literales          |
 | `--syn-amber` (`warn`)          | `#f2c97d`             | `#8a5600`                    | Trampas del español, advertencias, reducciones                |
 | `--syn-coral` (`err`)           | `#ff9090`             | `#b8283f`                    | Errores ("Evita:"), respuestas incorrectas                    |
 | `--syn-cyan` (`info`)           | `#80d0e6`             | `#0a6f8c`                    | IPA, fonética, laboratorio espacial 3D, nivel A1              |
 | `--syn-pink` (`nuance`)         | `#f0a7d8`             | `#a3317a`                    | Expresiones coloquiales, matices, nivel C1                    |
-| `--sidebar-bg`                  | `#131318`             | `#2e205e`                    | Fondo del sidebar (morado editorial en modo claro)            |
-| `--sidebar-ring`                | `#b49cff`             | `#f8f6ff`                    | Anillo de foco accesible sobre el sidebar                     |
+| `--sidebar-bg`                  | `#131318`             | `#161221`                    | Fondo del sidebar (carbón violáceo oscuro en modo claro)      |
+| `--sidebar-ring`                | `#b49cff`             | `#b49cff`                    | Anillo de foco accesible sobre el sidebar                     |
 
 Todos los tintes semánticos (`--ok-soft`, `--ok-line`, `--warn-soft`, `--warn-line`, `--err-soft`, `--err-line`, `--info-soft`, `--info-line`, `--nuance-soft`, `--nuance-line`) están registrados como `--color-*` en `@theme` de `src/styles/global.css`.
 

@@ -1,7 +1,7 @@
 /* Tokens de diseño de Englify — «Estudio de idioma».
    Oscuro carbón violáceo por defecto; en modo claro el lienzo pasa a papel frío
-   y el sidebar conserva el morado editorial profundo (#2e205e) con foco blanco
-   y contrastes WCAG AA verificados en todas las superficies. */
+   y el sidebar usa carbón violáceo oscuro (#161221, al nivel del fondo oscuro)
+   con acentos en el morado principal (#b49cff). */
 
 :root {
   color-scheme: dark;
@@ -91,39 +91,39 @@
   --text-muted: #505062;
   --text-faint: #5c5c70;
 
-  /* Roles semánticos ajustados a claro (≥ 5.5:1 sobre --bg). */
-  --syn-violet: #5b3fd1;
+  /* Roles semánticos ajustados a claro; el acento conserva el morado principal (#b49cff). */
+  --syn-violet: #b49cff;
   --syn-green: #16714f;
   --syn-amber: #8a5600;
   --syn-coral: #b8283f;
   --syn-cyan: #0a6f8c;
   --syn-pink: #a3317a;
 
-  --accent-strong: #3d27a3;
-  --accent-hover: #4a30bd;
-  --accent-contrast: #ffffff;
+  --accent-strong: #6c55b8;
+  --accent-hover: #a387ff;
+  --accent-contrast: #16121f;
 
-  /* Sidebar en modo claro: morado editorial profundo con anillo de foco blanco. */
-  --sidebar-bg: #2e205e;
-  --sidebar-panel: #382870;
-  --sidebar-raised: #412f80;
-  --sidebar-active: #513b9e;
-  --sidebar-line: #443382;
-  --sidebar-text-strong: #f8f6ff;
-  --sidebar-text: #ebe6ff;
-  --sidebar-text-muted: #d5ccf7;
-  --sidebar-text-faint: #c0b6ec;
-  --sidebar-accent: #dfd2ff;
-  --sidebar-accent-strong: #ffffff;
-  --sidebar-ring: #f8f6ff;
+  /* Sidebar en modo claro: carbón violáceo oscuro (como --bg oscuro) con acentos #b49cff. */
+  --sidebar-bg: #161221;
+  --sidebar-panel: #1d182b;
+  --sidebar-raised: #241e36;
+  --sidebar-active: #2e2647;
+  --sidebar-line: #2a243d;
+  --sidebar-text-strong: #f2f2f7;
+  --sidebar-text: #d4d0e3;
+  --sidebar-text-muted: #b0abc2;
+  --sidebar-text-faint: #9690ab;
+  --sidebar-accent: #b49cff;
+  --sidebar-accent-strong: #e0d6ff;
+  --sidebar-ring: #b49cff;
 
-  /* Colores CEFR adaptados al fondo morado del sidebar claro. */
-  --sidebar-cefr-a1: #9be4f8;
-  --sidebar-cefr-a2: #98ebc7;
-  --sidebar-cefr-b1: #dfd3ff;
-  --sidebar-cefr-b2: #f9db98;
-  --sidebar-cefr-c1: #f8c0e4;
-  --sidebar-cefr-c2: #ffb0b0;
+  /* Colores CEFR en sidebar oscuro. */
+  --sidebar-cefr-a1: #80d0e6;
+  --sidebar-cefr-a2: #7fdcb4;
+  --sidebar-cefr-b1: #b49cff;
+  --sidebar-cefr-b2: #f2c97d;
+  --sidebar-cefr-c1: #f0a7d8;
+  --sidebar-cefr-c2: #ff9090;
 
   --shadow-sm: 0 1px 2px rgb(24 22 48 / 0.06);
   --shadow-md:
