@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-28
+
+### Changed
+
+- **Complete Visual Redesign ("Cuaderno de Estudio"):** replaced the dark code-editor UI and fixed file-tree sidebar with a minimalist, daylight-first study workbook (`#f7f6fb` mineral paper, `#ffffff` elevated study sheets, `#171326` deep plum ink) plus a redesigned dark mode (`#12101a`), preserving `#b49cff` as the primary brand color across CTAs, active tabs, progress bars, and tactile audio-play discs.
+- **Typography:** migrated display and reading typography to self-hosted `Bricolage Grotesque Variable` and `Schibsted Grotesk Variable` with preloaded WOFF2 assets, reserving `JetBrains Mono Variable` strictly for `/IPA/` phonetics and keyboard shortcuts.
+- **Navigation Shell:** replaced the permanent left explorer sidebar with a whisper-quiet 4-destination top bar (`Hoy`, `Ruta`, `Practicar`, `Consultar`), contextual secondary pills for practice/reference tools, and an on-demand slide-over study index drawer (`Índice`).
+- **Landing Page (`/`):** introduced a live playable spoken-English comparator (`LandingPhraseDemo`) in the first viewport (_Evita el calco → Di natural_ with US/UK `1.0x`/`0.75x` audio and IPA), inline 3-step learning flow, and cleaner CEFR and tools indices.
+- **Study & Tool Surfaces:** redesigned the dashboard overview into a single-focus daily sheet with a symmetrical 6-level `A1–C2` pill bar, simplified the module catalog and 3-step lesson reader into a distraction-free single column with side-by-side `Evita / Di natural` contrast strips, and harmonized the `Ctrl+K` dictionary, full dictionary explorer, translator, practice arena, games hub, and interactive labs.
+- **Design Documentation:** updated `DESIGN.md` to document the new Cuaderno de Estudio tokens, typography, and component patterns.
+
 ## [1.1.0] — 2026-12-28
 
 ### Changed

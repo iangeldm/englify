@@ -2,48 +2,47 @@
 
 ## Overview
 
-**Creative North Star: "Estudio de editor"** — sistema hermano de Angel Library adaptado al aprendizaje diario de inglés nativo.
+**Creative North Star: "Cuaderno de Estudio"** — un cuaderno personal de inglés nativo inspirado en manuales de estudio suizo-japoneses y guías de audio de museo: calma diurna, foco en un solo paso a la vez y cero ruido de editor técnico.
 
-La interfaz prioriza lectura cómoda, estructura clara de módulos A1–C2 y cero saturación de cuadros o tablas pesadas. El tema oscuro carbón violáceo (`#131318`) es el predeterminado para sesiones largas sin fatiga visual; al cambiar a modo claro (`data-theme="light"`), el lienzo pasa a papel frío (`#fbfbfd`) mientras el sidebar mantiene un carbón violáceo oscuro (`#161221`) con acentos en `#b49cff`.
+El modo claro de papel mineral (`#f7f6fb`) con hojas limpias (`#ffffff`) es el predeterminado para estudiar de día sin fatiga; al cambiar a modo oscuro (`data-theme="dark"`), el lienzo pasa a tinta nocturna violácea (`#12101a`). El color principal de marca **`#b49cff`** se conserva íntegro como protagonista de acciones primarias, discos de audio US/UK, pasos activos y selecciones con texto e iconos en blanco puro (`#ffffff`).
 
 ## Colors
 
-Todos los tokens viven en `src/styles/tokens.css` y se mapean semánticamente en `src/styles/global.css` (`@theme`), evitando clases `dark:` duplicadas en componentes.
+Todos los tokens viven en `src/styles/tokens.css` y se mapean semánticamente en `src/styles/global.css` (`@theme`).
 
-| Token                           | Oscuro (`:root`)      | Claro (`data-theme="light"`) | Uso                                                           |
-| :------------------------------ | :-------------------- | :--------------------------- | :------------------------------------------------------------ |
-| `--bg`                          | `#131318`             | `#fbfbfd`                    | Lienzo principal (nunca `#000` ni `#fff`)                     |
-| `--bg-panel`                    | `#17171e`             | `#f4f4f9`                    | Superficies secundarias y bloques enfocados                   |
-| `--bg-raised`                   | `#1e1e27`             | `#ececf4`                    | Hover de filas, botones secundarios, código en línea          |
-| `--bg-active`                   | `#272238`             | `#ece6ff`                    | Estado seleccionado y fila activa                             |
-| `--line` / `--line-soft`        | `#2a2a35` / `#1f1f28` | `#dfdfe9` / `#ececf2`        | Separadores horizontales de 1px                               |
-| `--text-strong` / `--text`      | `#f2f2f7` / `#cfcfdb` | `#15151d` / `#34343f`        | Títulos y lectura principal                                   |
-| `--text-muted` / `--text-faint` | `#a3a3b4` / `#9292a6` | `#555566` / `#5c5c70`        | Descripciones y metadatos (WCAG AA ≥ 4.5:1 en panel y active) |
-| `--control-border`              | `#3d3d4e`             | `#9292a6`                    | Bordes de controles interactivos (≥ 3:1 contraste no textual) |
-| `--accent` (`--syn-violet`)     | `#b49cff`             | `#b49cff`                    | Morado principal: acciones primarias, foco, navegación        |
-| `--syn-green` (`ok`)            | `#7fdcb4`             | `#16714f`                    | Forma correcta ("Di:"), aciertos, patrones literales          |
-| `--syn-amber` (`warn`)          | `#f2c97d`             | `#8a5600`                    | Trampas del español, advertencias, reducciones                |
-| `--syn-coral` (`err`)           | `#ff9090`             | `#b8283f`                    | Errores ("Evita:"), respuestas incorrectas                    |
-| `--syn-cyan` (`info`)           | `#80d0e6`             | `#0a6f8c`                    | IPA, fonética, laboratorio espacial 3D, nivel A1              |
-| `--syn-pink` (`nuance`)         | `#f0a7d8`             | `#a3317a`                    | Expresiones coloquiales, matices, nivel C1                    |
-| `--sidebar-bg`                  | `#131318`             | `#161221`                    | Fondo del sidebar (carbón violáceo oscuro en modo claro)      |
-| `--sidebar-ring`                | `#b49cff`             | `#b49cff`                    | Anillo de foco accesible sobre el sidebar                     |
-
-Todos los tintes semánticos (`--ok-soft`, `--ok-line`, `--warn-soft`, `--warn-line`, `--err-soft`, `--err-line`, `--info-soft`, `--info-line`, `--nuance-soft`, `--nuance-line`) están registrados como `--color-*` en `@theme` de `src/styles/global.css`.
+| Token                           | Claro (`:root`, por defecto) | Oscuro (`data-theme="dark"`) | Uso                                                               |
+| :------------------------------ | :--------------------------- | :--------------------------- | :---------------------------------------------------------------- |
+| `--bg`                          | `#f7f6fb`                    | `#12101a`                    | Lienzo de papel mineral / tinta nocturna (nunca `#fff` ni `#000`) |
+| `--bg-panel`                    | `#ffffff`                    | `#191625`                    | Hojas de estudio (`.study-sheet`) y superficies elevadas          |
+| `--bg-raised`                   | `#f0edf8`                    | `#221e33`                    | Hover suave, pistas de barra de progreso, botones secundarios     |
+| `--bg-active`                   | `#ece5ff`                    | `#2e274a`                    | Lavado suave derivado de `#b49cff` para estados seleccionados     |
+| `--line-soft` / `--line`        | `#ece9f5` / `#e0dced`        | `#231f35` / `#2f2a45`        | Divisores finos y bordes de hojas                                 |
+| `--control-border`              | `#9f98b8`                    | `#625985`                    | Bordes de controles interactivos (WCAG 1.4.11 ≥ 3:1)              |
+| `--text-strong` / `--text`      | `#171326` / `#2e2942`        | `#f5f3fc` / `#d8d3ea`        | Tinta ciruela profunda para titulares y lectura prolongada        |
+| `--text-muted` / `--text-faint` | `#56506e` / `#676080`        | `#aaa3c4` / `#928ab0`        | Descripciones y metadatos (WCAG AA ≥ 5:1 sobre papel y hojas)     |
+| `--brand`                       | `#b49cff`                    | `#b49cff`                    | Morado principal: CTAs, discos de audio, pestaña activa, progreso |
+| `--brand-ink`                   | `#ffffff`                    | `#ffffff`                    | Texto e iconos en blanco puro sobre `#b49cff`                     |
+| `--accent` (`--syn-violet`)     | `#583eb5`                    | `#b49cff`                    | Enlaces, iconos y acentos de texto legibles sobre el lienzo       |
+| `--syn-green` (`ok`)            | `#126b4a`                    | `#7fdcb4`                    | Forma natural («Di natural»), aciertos, lecciones completadas     |
+| `--syn-amber` (`warn`)          | `#8a5200`                    | `#f2c97d`                    | Trampas del español y advertencias                                |
+| `--syn-coral` (`err`)           | `#b5263e`                    | `#ff9494`                    | Calcos a evitar («Evita»), errores                                |
+| `--syn-cyan` (`info`)           | `#0b6b88`                    | `#82d2e8`                    | IPA, laboratorio espacial 3D, nivel A1                            |
+| `--syn-pink` (`nuance`)         | `#9e2c76`                    | `#f0a7d8`                    | Expresiones coloquiales, matices, nivel C1                        |
 
 ### Regla CEFR por color de letra
 
-Cada nivel usa un rol semántico como color de texto o tinte suave (nunca relleno pesado): `A1` cian, `A2` verde, `B1` violeta, `B2` ámbar, `C1` rosa, `C2` coral.
+Cada nivel usa un rol semántico sutil en su insignia (`.cefr-badge`): `A1` cian, `A2` verde, `B1` violeta, `B2` ámbar, `C1` rosa, `C2` coral. Al seleccionarse en píldora activa (`bg-brand`), adopta texto blanco `#ffffff` sobre `#b49cff`.
 
 ## Typography
 
-- **Lectura e interfaz:** `Onest Variable` (`@fontsource-variable/onest`) para titulares, navegación, prosa (`1rem`, `line-height: 1.78`, medida `68ch`) y citas habladas en inglés (`.voice-quote`, nunca `bg-code`).
-- **Datos medidos y fonética:** `JetBrains Mono Variable` (`@fontsource-variable/jetbrains-mono`) exclusivamente para IPA, fórmulas, códigos CEFR, atajos (`Ctrl K`), numeración (`01`, `02`...) y métricas con `tabular-nums`.
+- **Titulares (`--font-display`):** `Bricolage Grotesque Variable` (`@fontsource-variable/bricolage-grotesque`) para `h1`, `h2` y encabezados de hoja con personalidad editorial cálida.
+- **Lectura e interfaz (`--font-sans`):** `Schibsted Grotesk Variable` (`@fontsource-variable/schibsted-grotesk`) para prosa de lecciones (`1.035rem`, `line-height: 1.82`, medida `64ch`), controles, navegación y ejemplos en inglés.
+- **Fonética y atajos (`--font-mono`):** `JetBrains Mono Variable` exclusivamente para transcripciones `/IPA/`, atajos (`Ctrl K`) y contadores con `tabular-nums`.
 
 ## Architecture & Patterns
 
-- **Tokens y estilos:** `src/styles/tokens.css`, `src/styles/base.css`, `src/styles/primitives.css`, `src/styles/global.css`.
-- **Menos cajas, más flujo visual:** listas editoriales abiertas (`.strip-list` / `.strip-row`), comparaciones `Evita → Di`, bloques de `Casos de uso reales`, diccionario maestro-detalle con paginación y guía IPA integrada, familias fonéticas visuales para verbos y tablas editoriales con scroll horizontal seguro.
-- **Arquitectura de 3 pilares y flujo de 3 pasos:** el sidebar agrupa `1 · Aprender`, `2 · Practicar` (con `Laboratorios y Retos` unificado + desplegable por tema) y `3 · Consultar`. Cada módulo se organiza en `Paso 1 · Entender`, `Paso 2 · Practicar` y `Paso 3 · Fijar` con persistencia de fase y atajos de teclado.
-- **Accesibilidad:** objetivos táctiles ≥ 44×44px en `@media (pointer: coarse)`, cajón móvil a la izquierda con `inert`, cierre por `Escape` y restauración de foco, modal `Ctrl+K` con focus trap real, `tablist`/`tabpanel` con flechas y anuncios `aria-live="polite"`.
-- **Audio nativo observable:** `src/libs/speech.ts` prioriza audio inglés real US/UK (`translate.googleapis.com` con `no-referrer`) con respaldo estricto de voces locales `en-*`, toggle de pausa/detener y banner de estado/error en `SpeechStatusBanner.tsx`.
+- **Navegación superior minimalista + índice bajo demanda:** Se eliminó el sidebar fijo tipo árbol de archivos. La barra superior (`64px`) ofrece 4 destinos (`Hoy`, `Ruta`, `Practicar`, `Consultar`), `Ctrl K`, selector `US/UK`, cambio de tema y un botón `Índice` que abre el cajón lateral completo solo cuando el usuario lo pide. Las vistas de `Practicar` y `Consultar` muestran una franja horizontal secundaria con sus sub-herramientas.
+- **Portada demostrativa (`/`):** Abre con un comparador interactivo en vivo (`LandingPhraseDemo.tsx`) que permite escuchar pronunciación US/UK (`1.0x` y `0.75x`) comparando un calco del español contra el inglés real, seguido del método en 3 pasos, el mapa A1–C2 y el índice de herramientas.
+- **Dashboard de foco único (`/dashboard`):** Una sola hoja central (`Tu sesión de hoy`) destaca únicamente la siguiente lección recomendada con su barra de avance en `#b49cff`, accesos rápidos discretos y un selector horizontal de 6 píldoras `A1 → C2` en una sola fila.
+- **Hojas de lección sin distracciones (`/dashboard/modules/[slug]`):** Columna centrada (`max-w-[44rem]`), selector en píldoras (`1 Entender`, `2 Practicar`, `3 Retener`, `Ver todo`), discos de audio circulares `.audio-disc` en `#b49cff` y comparaciones `Evita / Di natural` en dos columnas limpias.
+- **Accesibilidad:** Objetivos táctiles ≥ 44×44px en `@media (pointer: coarse)`, cajón con `inert`, cierre por `Escape` y restauración de foco, modal `Ctrl+K` con focus trap, `tablist`/`tabpanel` con flechas de teclado y anuncios `aria-live="polite"`.
