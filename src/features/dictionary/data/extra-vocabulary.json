@@ -1,0 +1,1751 @@
+[
+  {
+    "id": "dict-a1-miss",
+    "term": "miss",
+    "ipa": "/mɪs/",
+    "level": "A1",
+    "category": "verb",
+    "register": "neutral",
+    "es": "extrañar / perder (un bus, vuelo, oportunidad)",
+    "enDefinition": "To feel sad because someone is away, or to fail to catch/reach something on time.",
+    "examples": [
+      { "en": "I miss you so much.", "es": "Te extraño muchísimo." },
+      {
+        "en": "Hurry up or we'll miss the bus!",
+        "es": "¡Apúrate o perderemos el bus!"
+      }
+    ],
+    "tip": "Sirve tanto para 'te extraño' ('I miss you') como para 'perder el transporte' ('miss the train'). Nunca uses 'lose' para un vuelo o bus.",
+    "related": ["lose", "catch up"]
+  },
+  {
+    "id": "dict-a1-hungry",
+    "term": "hungry",
+    "ipa": "/ˈhʌŋɡri/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "hambriento / tener hambre (con To Be)",
+    "enDefinition": "Wanting or needing food.",
+    "examples": [
+      {
+        "en": "I'm really hungry—let's grab lunch.",
+        "es": "Tengo mucha hambre, vayamos a almorzar."
+      },
+      { "en": "Are you hungry yet?", "es": "¿Ya tienes hambre?" }
+    ],
+    "tip": "Siempre con To Be: 'I'm hungry' (nunca 'I have hungry'). Para hambre extrema usa 'starving'.",
+    "related": ["thirsty", "starving", "sleepy"]
+  },
+  {
+    "id": "dict-a1-thirsty",
+    "term": "thirsty",
+    "ipa": "/ˈθɜːrsti/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "sediento / tener sed (con To Be)",
+    "enDefinition": "Needing or wanting something to drink.",
+    "examples": [
+      {
+        "en": "I'm so thirsty after that walk.",
+        "es": "Tengo mucha sed después de esa caminata."
+      }
+    ],
+    "tip": "Usa To Be ('I'm thirsty') y coloca la lengua suavemente entre los dientes para /θ/.",
+    "related": ["hungry", "sleepy"]
+  },
+  {
+    "id": "dict-a1-sleepy",
+    "term": "sleepy",
+    "ipa": "/ˈsliːpi/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "con sueño / soñoliento (con To Be)",
+    "enDefinition": "Feeling ready to fall asleep.",
+    "examples": [
+      {
+        "en": "I'm getting sleepy—I think I'll head to bed.",
+        "es": "Me está dando sueño, creo que me iré a dormir."
+      }
+    ],
+    "tip": "No digas 'I have sleep'; siempre es 'I'm sleepy' o 'I'm getting sleepy'.",
+    "related": ["tired", "exhausted", "hungry"]
+  },
+  {
+    "id": "dict-a1-busy",
+    "term": "busy",
+    "ipa": "/ˈbɪzi/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "ocupado / concurrido (un lugar)",
+    "enDefinition": "Having a lot to do, or full of people and activity.",
+    "examples": [
+      {
+        "en": "I've been super busy all morning.",
+        "es": "He estado súper ocupado toda la mañana."
+      },
+      {
+        "en": "The restaurant gets really busy on Fridays.",
+        "es": "El restaurante se llena mucho los viernes."
+      }
+    ],
+    "tip": "Se pronuncia /ˈbɪzi/ (con sonido de 'i' corta, nunca /buːsi/).",
+    "related": ["available", "overwhelmed"]
+  },
+  {
+    "id": "dict-a1-ready",
+    "term": "ready",
+    "ipa": "/ˈredi/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "listo / preparado",
+    "enDefinition": "Prepared to do something right away.",
+    "examples": [
+      { "en": "Are you ready to order?", "es": "¿Estás listo para pedir?" },
+      {
+        "en": "I'm ready whenever you are.",
+        "es": "Estoy listo cuando tú lo estés."
+      }
+    ],
+    "tip": "Se combina con 'to + verbo' ('ready to go') o 'for + sustantivo' ('ready for lunch').",
+    "related": ["prepared", "available"]
+  },
+  {
+    "id": "dict-a1-early",
+    "term": "early",
+    "ipa": "/ˈɜːrli/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "temprano / adelantado",
+    "enDefinition": "Before the usual or expected time.",
+    "examples": [
+      {
+        "en": "I woke up early to study English.",
+        "es": "Me desperté temprano para estudiar inglés."
+      },
+      {
+        "en": "We arrived ten minutes early.",
+        "es": "Llegamos diez minutos antes."
+      }
+    ],
+    "tip": "Funciona igual como adjetivo y adverbio ('an early flight' / 'arrive early').",
+    "related": ["late", "on time"]
+  },
+  {
+    "id": "dict-a1-late",
+    "term": "late",
+    "ipa": "/leɪt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "tarde / atrasado",
+    "enDefinition": "After the expected or agreed time.",
+    "examples": [
+      {
+        "en": "Sorry I'm late—traffic was crazy.",
+        "es": "Perdón por llegar tarde, el tráfico estaba loco."
+      }
+    ],
+    "tip": "Usa 'be late for + evento' ('late for work'). No confundas 'late' (tarde) con 'lately' (últimamente).",
+    "related": ["early", "lately", "on time"]
+  },
+  {
+    "id": "dict-a1-nearby",
+    "term": "nearby",
+    "ipa": "/ˌnɪrˈbaɪ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "cerca / cercano",
+    "enDefinition": "Not far away; close in distance.",
+    "examples": [
+      { "en": "Is there a pharmacy nearby?", "es": "¿Hay una farmacia cerca?" }
+    ],
+    "tip": "Muy natural al final de la frase ('nearby') sin necesidad de decir 'near here'.",
+    "related": ["around the corner", "close"]
+  },
+  {
+    "id": "dict-a1-weather",
+    "term": "weather",
+    "ipa": "/ˈweðər/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "clima / tiempo atmosférico (incontable)",
+    "enDefinition": "The state of the air outside (sun, rain, wind, temperature).",
+    "examples": [
+      {
+        "en": "What's the weather like today?",
+        "es": "¿Cómo está el clima hoy?"
+      }
+    ],
+    "tip": "Es incontable: nunca digas 'a good weather'; di 'nice weather'.",
+    "related": ["chilly", "forecast"]
+  },
+  {
+    "id": "dict-a1-breakfast",
+    "term": "breakfast",
+    "ipa": "/ˈbrekfəst/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "desayuno",
+    "enDefinition": "The first meal of the day.",
+    "examples": [
+      {
+        "en": "I usually have breakfast around 7:30.",
+        "es": "Normalmente desayuno alrededor de las 7:30."
+      }
+    ],
+    "tip": "Se dice 'have breakfast' (no 'take breakfast'). Ojo a la pronunciación: /ˈbrekfəst/, no /breɪk-fast/.",
+    "related": ["lunch", "dinner", "meal"]
+  },
+  {
+    "id": "dict-a1-schedule",
+    "term": "schedule",
+    "ipa": "/ˈskedʒuːl/ (UK /ˈʃedjuːl/)",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "horario / agenda / programar (verbo)",
+    "enDefinition": "A plan of times for tasks, classes, or meetings; to arrange a time for an event.",
+    "examples": [
+      {
+        "en": "My schedule is pretty packed this week.",
+        "es": "Mi agenda está bastante llena esta semana."
+      },
+      {
+        "en": "Let's schedule a quick call for Thursday.",
+        "es": "Programemos una llamada rápida para el jueves."
+      }
+    ],
+    "tip": "'On schedule' = según lo previsto; 'behind schedule' = atrasado.",
+    "related": ["appointment", "deadline"]
+  },
+  {
+    "id": "dict-a1-neighbor",
+    "term": "neighbor",
+    "ipa": "/ˈneɪbər/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "vecino / vecina (UK: neighbour)",
+    "enDefinition": "A person who lives next to or very near you.",
+    "examples": [
+      {
+        "en": "Our new neighbors are really friendly.",
+        "es": "Nuestros nuevos vecinos son muy amables."
+      }
+    ],
+    "tip": "La 'gh' es completamente muda: pronuncia /ˈneɪbər/.",
+    "related": ["neighborhood", "nearby"]
+  },
+  {
+    "id": "dict-a1-neighborhood",
+    "term": "neighborhood",
+    "ipa": "/ˈneɪbərhʊd/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "barrio / vecindario",
+    "enDefinition": "A local area of a town or city where people live.",
+    "examples": [
+      {
+        "en": "It's a quiet, walkable neighborhood.",
+        "es": "Es un barrio tranquilo y fácil de recorrer a pie."
+      }
+    ],
+    "tip": "Para 'en mi barrio' usa la preposición IN ('in my neighborhood').",
+    "related": ["neighbor", "in"]
+  },
+  {
+    "id": "dict-a1-groceries",
+    "term": "groceries",
+    "ipa": "/ˈɡroʊsəriz/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "mercado / compras del supermercado",
+    "enDefinition": "Food and everyday household items bought at a supermarket.",
+    "examples": [
+      {
+        "en": "I need to pick up some groceries on my way home.",
+        "es": "Necesito comprar algo de mercado camino a casa."
+      }
+    ],
+    "tip": "Casi siempre en plural ('groceries'). El supermercado de barrio es 'grocery store'.",
+    "related": ["errand", "receipt"]
+  },
+  {
+    "id": "dict-a1-receipt",
+    "term": "receipt",
+    "ipa": "/rɪˈsiːt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "recibo / comprobante de compra",
+    "enDefinition": "A printed or digital record showing you paid for something.",
+    "examples": [
+      {
+        "en": "Would you like your receipt in the bag?",
+        "es": "¿Quiere su recibo dentro de la bolsa?"
+      }
+    ],
+    "tip": "La 'p' es 100% muda (/rɪˈsiːt/). No confundas con 'recipe' (/ˈresəpi/, receta de cocina).",
+    "related": ["recipe", "bill"]
+  },
+  {
+    "id": "dict-a1-recipe",
+    "term": "recipe",
+    "ipa": "/ˈresəpi/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "receta de cocina",
+    "enDefinition": "A set of instructions and ingredients for cooking a dish.",
+    "examples": [
+      {
+        "en": "Can you share the recipe for that pasta?",
+        "es": "¿Me compartes la receta de esa pasta?"
+      }
+    ],
+    "tip": "Para receta médica se usa 'prescription', nunca 'recipe'.",
+    "related": ["receipt", "ingredient"]
+  },
+  {
+    "id": "dict-a1-cheap",
+    "term": "cheap",
+    "ipa": "/tʃiːp/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "barato / económico (o tacaño/de baja calidad)",
+    "enDefinition": "Low in price; can also imply low quality or unwillingness to spend money.",
+    "examples": [
+      {
+        "en": "We found a really cheap flight to Lima.",
+        "es": "Encontramos un vuelo súper barato a Lima."
+      }
+    ],
+    "tip": "Si quieres elogiar el precio sin sugerir mala calidad, usa 'affordable' o 'reasonably priced'.",
+    "related": ["affordable", "expensive"]
+  },
+  {
+    "id": "dict-a1-expensive",
+    "term": "expensive",
+    "ipa": "/ɪkˈspensɪv/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "caro / costoso",
+    "enDefinition": "Costing a lot of money.",
+    "examples": [
+      {
+        "en": "Rent has gotten pretty expensive downtown.",
+        "es": "El alquiler se ha vuelto bastante caro en el centro."
+      }
+    ],
+    "tip": "En conversación casual también escucharás 'pricey' (/ˈpraɪsi/).",
+    "related": ["pricey", "affordable", "cheap"]
+  },
+  {
+    "id": "dict-a1-quiet",
+    "term": "quiet",
+    "ipa": "/ˈkwaɪət/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "silencioso / tranquilo",
+    "enDefinition": "Making little or no noise; calm and peaceful.",
+    "examples": [
+      {
+        "en": "I love studying in a quiet room.",
+        "es": "Me encanta estudiar en una habitación tranquila."
+      }
+    ],
+    "tip": "Tiene 2 sílabas (/ˈkwaɪ-ət/). No lo confundas con 'quite' (/kwaɪt/, bastante).",
+    "related": ["quite", "calm", "noisy"]
+  },
+  {
+    "id": "dict-a2-quite",
+    "term": "quite",
+    "ipa": "/kwaɪt/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "bastante / completamente (según el adjetivo)",
+    "enDefinition": "To a noticeable degree ('fairly') or completely before strong adjectives.",
+    "examples": [
+      { "en": "It's quite warm today.", "es": "Hace bastante calor hoy." },
+      { "en": "You're quite right.", "es": "Tienes toda la razón." }
+    ],
+    "tip": "Una sola sílaba (/kwaɪt/). En inglés británico 'quite good' suele sonar más moderado que en US.",
+    "related": ["quiet", "pretty", "fairly"]
+  },
+  {
+    "id": "dict-a2-chilly",
+    "term": "chilly",
+    "ipa": "/ˈtʃɪli/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "casual",
+    "es": "fresco / con algo de frío",
+    "enDefinition": "Noticeably cold enough to need a light jacket.",
+    "examples": [
+      {
+        "en": "Bring a sweater—it gets chilly at night.",
+        "es": "Trae un suéter, se pone frío por la noche."
+      }
+    ],
+    "tip": "Escala real del frío: cool (agradable) → chilly (fresco) → cold (frío) → freezing (helado).",
+    "related": ["freezing", "weather"]
+  },
+  {
+    "id": "dict-a2-cozy",
+    "term": "cozy",
+    "ipa": "/ˈkoʊzi/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "acogedor / cálido y cómodo (UK: cosy)",
+    "enDefinition": "Warm, comfortable, and inviting.",
+    "examples": [
+      {
+        "en": "We found a cozy little café with great lighting.",
+        "es": "Encontramos una cafetería pequeña y acogedora con buena luz."
+      }
+    ],
+    "tip": "Muy usada para espacios, ropa cómoda o ambientes tranquilos.",
+    "related": ["comfortable", "quiet"]
+  },
+  {
+    "id": "dict-a2-crowded",
+    "term": "crowded",
+    "ipa": "/ˈkraʊdɪd/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "lleno de gente / abarrotado",
+    "enDefinition": "Full of too many people.",
+    "examples": [
+      {
+        "en": "The subway is super crowded during rush hour.",
+        "es": "El metro va llenísimo en hora pico."
+      }
+    ],
+    "tip": "Para decir 'el lugar estaba lleno' usa 'crowded' o 'packed' (casual), no solo 'full'.",
+    "related": ["busy", "rush hour"]
+  },
+  {
+    "id": "dict-a2-affordable",
+    "term": "affordable",
+    "ipa": "/əˈfɔːrdəbl/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "asequible / de precio razonable",
+    "enDefinition": "Inexpensive enough that most people can pay for it.",
+    "examples": [
+      {
+        "en": "They serve fresh, affordable lunches.",
+        "es": "Sirven almuerzos frescos y a buen precio."
+      }
+    ],
+    "tip": "Viene del verbo 'afford' ('I can't afford it' = no me alcanza para comprarlo).",
+    "related": ["cheap", "expensive", "afford"]
+  },
+  {
+    "id": "dict-a2-afford",
+    "term": "afford",
+    "ipa": "/əˈfɔːrd/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "permitirse (económicamente o en tiempo)",
+    "enDefinition": "To have enough money or time to pay for or do something.",
+    "examples": [
+      {
+        "en": "I can't afford to waste two hours in traffic.",
+        "es": "No puedo darme el lujo de perder dos horas en el tráfico."
+      }
+    ],
+    "tip": "Casi siempre va con 'can / can't / couldn't' + 'afford (to + verbo)'.",
+    "related": ["affordable", "worth it"]
+  },
+  {
+    "id": "dict-a2-remind",
+    "term": "remind",
+    "ipa": "/rɪˈmaɪnd/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "recordar a alguien / hacer recordar",
+    "enDefinition": "To make someone remember something or someone.",
+    "examples": [
+      {
+        "en": "Remind me to call the dentist tomorrow.",
+        "es": "Recuérdame llamar al dentista mañana."
+      },
+      { "en": "You remind me of my cousin.", "es": "Me recuerdas a mi primo." }
+    ],
+    "tip": "'Remember' es acordarte tú; 'remind + persona' es hacer que alguien recuerde.",
+    "related": ["remember", "forget"]
+  },
+  {
+    "id": "dict-a2-promise",
+    "term": "promise",
+    "ipa": "/ˈprɑːmɪs/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "prometer / promesa",
+    "enDefinition": "To tell someone that you will definitely do something.",
+    "examples": [
+      {
+        "en": "I promise I'll send you the notes tonight.",
+        "es": "Te prometo que te envío las notas esta noche."
+      }
+    ],
+    "tip": "Se usa con 'promise to + verbo' o 'promise (that) + frase con will'.",
+    "related": ["keep a promise", "commit"]
+  },
+  {
+    "id": "dict-a2-improve",
+    "term": "improve",
+    "ipa": "/ɪmˈpruːv/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "mejorar",
+    "enDefinition": "To become better or make something better.",
+    "examples": [
+      {
+        "en": "Listening for 10 minutes a day will quickly improve your ear.",
+        "es": "Escuchar 10 minutos al día mejorará rápido tu oído."
+      }
+    ],
+    "tip": "No necesita preposición después cuando es transitivo ('improve my English', no 'improve in').",
+    "related": ["progress", "overhaul"]
+  },
+  {
+    "id": "dict-a2-explain",
+    "term": "explain",
+    "ipa": "/ɪkˈspleɪn/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "explicar",
+    "enDefinition": "To make something clear or easy to understand.",
+    "examples": [
+      {
+        "en": "Can you explain that rule to me again?",
+        "es": "¿Me puedes explicar esa regla otra vez?"
+      }
+    ],
+    "tip": "Trampa clásica: NUNCA digas 'explain me'. Siempre es 'explain [algo] to me' o 'explain to me [cómo...]'.",
+    "related": ["clarify", "say vs. tell"]
+  },
+  {
+    "id": "dict-a2-suggest",
+    "term": "suggest",
+    "ipa": "/səɡˈdʒest/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "sugerir / proponer",
+    "enDefinition": "To put forward an idea or plan for someone to consider.",
+    "examples": [
+      {
+        "en": "I suggest taking a short break.",
+        "es": "Sugiero tomar un descanso corto."
+      },
+      {
+        "en": "She suggested that we start earlier.",
+        "es": "Ella sugirió que empezáramos más temprano."
+      }
+    ],
+    "tip": "Nunca digas 'suggest you to go'. Usa 'suggest + -ing' o 'suggest (that) + sujeto + verbo'.",
+    "related": ["recommend", "advise"]
+  },
+  {
+    "id": "dict-a2-recommend",
+    "term": "recommend",
+    "ipa": "/ˌrekəˈmend/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "recomendar",
+    "enDefinition": "To advise someone that something is good or worth trying.",
+    "examples": [
+      {
+        "en": "What dish do you recommend here?",
+        "es": "¿Qué plato recomiendas aquí?"
+      }
+    ],
+    "tip": "Igual que 'suggest': usa 'recommend + -ing' ('recommend watching it') o 'recommend that...'.",
+    "related": ["suggest", "worth it"]
+  },
+  {
+    "id": "dict-a2-avoid",
+    "term": "avoid",
+    "ipa": "/əˈvɔɪd/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "evitar",
+    "enDefinition": "To stay away from something or stop yourself from doing it.",
+    "examples": [
+      {
+        "en": "Try to avoid translating word for word.",
+        "es": "Intenta evitar traducir palabra por palabra."
+      }
+    ],
+    "tip": "Después de 'avoid' SIEMPRE va verbo en -ing ('avoid making mistakes'), nunca 'to + verbo'.",
+    "related": ["skip", "prevent"]
+  },
+  {
+    "id": "dict-a2-notice",
+    "term": "notice",
+    "ipa": "/ˈnoʊtɪs/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "notar / darse cuenta / aviso",
+    "enDefinition": "To see, hear, or become aware of something.",
+    "examples": [
+      {
+        "en": "Did you notice how fast natives link those words?",
+        "es": "¿Notaste qué rápido enlazan esas palabras los nativos?"
+      }
+    ],
+    "tip": "Falso amigo parcial: 'notice' NO significa 'noticias' (eso es 'news', siempre en singular).",
+    "falseFriendOf": "noticia (news)",
+    "related": ["realize", "spot"]
+  },
+  {
+    "id": "dict-a2-errand",
+    "term": "errand",
+    "ipa": "/ˈerənd/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "mandado / diligencia / recado",
+    "enDefinition": "A short trip to do everyday tasks like banking, shopping, or mailing a package.",
+    "examples": [
+      {
+        "en": "I have a few errands to run this afternoon.",
+        "es": "Tengo varias diligencias que hacer esta tarde."
+      }
+    ],
+    "tip": "Colocación fija: 'run errands' (hacer diligencias/mandados).",
+    "related": ["groceries", "chore"]
+  },
+  {
+    "id": "dict-a2-chore",
+    "term": "chore",
+    "ipa": "/tʃɔːr/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "oficio / tarea doméstica rutinaria",
+    "enDefinition": "A routine household task like doing the dishes or laundry.",
+    "examples": [
+      {
+        "en": "I put on an English podcast while doing chores.",
+        "es": "Pongo un pódcast en inglés mientras hago los oficios de la casa."
+      }
+    ],
+    "tip": "Se combina con 'do chores' (nunca 'make chores').",
+    "related": ["errand", "make vs. do"]
+  },
+  {
+    "id": "dict-a2-lately",
+    "term": "lately",
+    "ipa": "/ˈleɪtli/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "últimamente / recientemente",
+    "enDefinition": "Recently; during the past few days or weeks.",
+    "examples": [
+      {
+        "en": "I've been sleeping much better lately.",
+        "es": "He estado durmiendo mucho mejor últimamente."
+      }
+    ],
+    "tip": "Casi siempre dispara Present Perfect o Present Perfect Continuous.",
+    "related": ["recently", "late"]
+  },
+  {
+    "id": "dict-a2-hardly",
+    "term": "hardly",
+    "ipa": "/ˈhɑːrdli/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "apenas / casi nada",
+    "enDefinition": "Almost not; scarcely.",
+    "examples": [
+      {
+        "en": "I hardly ever watch TV anymore.",
+        "es": "Casi nunca veo televisión ya."
+      },
+      {
+        "en": "I could hardly hear him over the music.",
+        "es": "Apenas podía escucharlo por encima de la música."
+      }
+    ],
+    "tip": "Ya tiene sentido negativo: no lo mezcles con 'don't/didn't' ('I hardly know him').",
+    "related": ["barely", "rarely"]
+  },
+  {
+    "id": "dict-a2-appointment",
+    "term": "appointment",
+    "ipa": "/əˈpɔɪntmənt/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "cita (médica, profesional o formal)",
+    "enDefinition": "A scheduled meeting with a doctor, dentist, client, or professional.",
+    "examples": [
+      {
+        "en": "I have a dentist appointment at 4 PM.",
+        "es": "Tengo cita con el dentista a las 4 PM."
+      }
+    ],
+    "tip": "No uses 'date' para el médico (eso es cita romántica o fecha); usa 'appointment'.",
+    "related": ["schedule", "meeting"]
+  },
+  {
+    "id": "dict-a2-hang-out",
+    "term": "hang out",
+    "ipa": "/hæŋ aʊt/",
+    "level": "A2",
+    "category": "colloquial",
+    "register": "casual",
+    "es": "pasar el rato / salir a charlar con amigos",
+    "enDefinition": "To spend relaxed, informal time with someone.",
+    "examples": [
+      {
+        "en": "Do you want to hang out this weekend?",
+        "es": "¿Quieres que pasemos el rato este fin de semana?"
+      }
+    ],
+    "tip": "Mucho más natural que 'spend time together' entre amigos.",
+    "related": ["catch up", "chill"]
+  },
+  {
+    "id": "dict-a2-make-sure",
+    "term": "make sure",
+    "ipa": "/meɪk ʃʊr/",
+    "level": "A2",
+    "category": "collocation",
+    "register": "neutral",
+    "es": "asegurarse de",
+    "enDefinition": "To check or confirm that something happens or is true.",
+    "examples": [
+      {
+        "en": "Make sure you back up your progress.",
+        "es": "Asegúrate de respaldar tu progreso."
+      }
+    ],
+    "tip": "Va directo a 'sujeto + verbo' ('Make sure you save it'), sin 'of' después.",
+    "related": ["double-check", "make vs. do"]
+  },
+  {
+    "id": "dict-a2-on-time",
+    "term": "on time vs. in time",
+    "ipa": "/ɑːn taɪm/ · /ɪn taɪm/",
+    "level": "A2",
+    "category": "collocation",
+    "register": "neutral",
+    "es": "puntual (on time) vs. a tiempo antes de que sea tarde (in time)",
+    "enDefinition": "'On time' means punctual according to schedule; 'in time' means early enough to catch or prevent something.",
+    "examples": [
+      {
+        "en": "The train left right on time.",
+        "es": "El tren salió exactamente puntual."
+      },
+      {
+        "en": "We got to the gate just in time.",
+        "es": "Llegamos a la puerta justo a tiempo."
+      }
+    ],
+    "tip": "On time = reloj exacto. In time = alcanzaste a llegar antes del cierre.",
+    "related": ["early", "late", "schedule"]
+  },
+  {
+    "id": "dict-a2-rush-hour",
+    "term": "rush hour",
+    "ipa": "/ˈrʌʃ aʊər/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "hora pico / hora punta",
+    "enDefinition": "The busiest times of day when commuters travel to and from work.",
+    "examples": [
+      {
+        "en": "I try to avoid driving during rush hour.",
+        "es": "Intento evitar manejar durante la hora pico."
+      }
+    ],
+    "tip": "También usa 'in a rush' para 'tener prisa' ('I'm in a rush').",
+    "related": ["commute", "crowded"]
+  },
+  {
+    "id": "dict-a2-proud",
+    "term": "proud",
+    "ipa": "/praʊd/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "orgulloso / orgullosa",
+    "enDefinition": "Feeling pleased and satisfied about an achievement or someone you care about.",
+    "examples": [
+      {
+        "en": "You should be proud of how far you've come.",
+        "es": "Deberías estar orgulloso de lo lejos que has llegado."
+      }
+    ],
+    "tip": "Preposición fija: 'proud of + sustantivo/-ing' ('proud of you').",
+    "related": ["of", "grateful"]
+  },
+  {
+    "id": "dict-a2-grateful",
+    "term": "grateful",
+    "ipa": "/ˈɡreɪtfəl/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "agradecido / agradecida",
+    "enDefinition": "Feeling or showing appreciation for kindness or help.",
+    "examples": [
+      {
+        "en": "I'm really grateful for all your help.",
+        "es": "Estoy muy agradecido por toda tu ayuda."
+      }
+    ],
+    "tip": "Se escribe con 'a' ('grateful', nunca 'greatful'). Usa 'grateful for + cosa / to + persona'.",
+    "related": ["appreciate", "thankful"]
+  },
+  {
+    "id": "dict-b1-appreciate",
+    "term": "appreciate",
+    "ipa": "/əˈpriːʃieɪt/",
+    "level": "B1",
+    "category": "verb",
+    "register": "neutral",
+    "es": "agradecer / valorar mucho",
+    "enDefinition": "To recognize the value of something or thank someone warmly.",
+    "examples": [
+      {
+        "en": "I really appreciate you taking the time to explain it.",
+        "es": "De verdad agradezco que te tomes el tiempo de explicarlo."
+      }
+    ],
+    "tip": "Muy usada en trabajo y correos en lugar de repetir siempre 'thank you'.",
+    "related": ["grateful", "feedback"]
+  },
+  {
+    "id": "dict-b1-figure",
+    "term": "double-check",
+    "ipa": "/ˌdʌbl ˈtʃek/",
+    "level": "B1",
+    "category": "verb",
+    "register": "neutral",
+    "es": "verificar dos veces / confirmar bien",
+    "enDefinition": "To check something carefully a second time to be certain.",
+    "examples": [
+      {
+        "en": "Let me double-check the address before we leave.",
+        "es": "Déjame verificar bien la dirección antes de salir."
+      }
+    ],
+    "tip": "Suena mucho más natural que 'verify' en conversaciones cotidianas y de trabajo.",
+    "related": ["make sure", "confirm"]
+  },
+  {
+    "id": "dict-b1-struggle",
+    "term": "struggle",
+    "ipa": "/ˈstrʌɡəl/",
+    "level": "B1",
+    "category": "verb",
+    "register": "neutral",
+    "es": "costar trabajo / luchar con algo",
+    "enDefinition": "To experience difficulty doing something despite trying hard.",
+    "examples": [
+      {
+        "en": "I used to struggle with English prepositions.",
+        "es": "Antes me costaban mucho las preposiciones en inglés."
+      }
+    ],
+    "tip": "Preposición fija: 'struggle with + tema' o 'struggle to + verbo'.",
+    "related": ["challenge", "overcome"]
+  },
+  {
+    "id": "dict-b1-overcome",
+    "term": "overcome",
+    "ipa": "/ˌoʊvərˈkʌm/",
+    "level": "B1",
+    "category": "verb",
+    "register": "neutral",
+    "es": "superar (un miedo, obstáculo o reto)",
+    "enDefinition": "To successfully deal with and defeat a difficulty or fear.",
+    "examples": [
+      {
+        "en": "Daily practice helped me overcome my fear of speaking.",
+        "es": "La práctica diaria me ayudó a superar mi miedo a hablar."
+      }
+    ],
+    "tip": "Verbo irregular: overcome – overcame – overcome (igual que come).",
+    "related": ["struggle", "get over"]
+  },
+  {
+    "id": "dict-b1-reliable",
+    "term": "reliable",
+    "ipa": "/rɪˈlaɪəbl/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "confiable / fiable",
+    "enDefinition": "Consistently good in quality or performance; someone you can count on.",
+    "examples": [
+      {
+        "en": "She's the most reliable teammate I've worked with.",
+        "es": "Es la compañera más confiable con la que he trabajado."
+      }
+    ],
+    "tip": "Viene del phrasal verb 'rely on' (confiar en / depender de).",
+    "related": ["rely on", "trustworthy"]
+  },
+  {
+    "id": "dict-b1-convenient",
+    "term": "convenient",
+    "ipa": "/kənˈviːniənt/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "práctico / cómodo / que queda a mano",
+    "enDefinition": "Easy to use, well-located, or fitting smoothly into your schedule.",
+    "examples": [
+      {
+        "en": "Having the dictionary built in is super convenient.",
+        "es": "Tener el diccionario integrado es súper práctico."
+      }
+    ],
+    "tip": "Ojo: en español 'conveniente' a veces significa 'apropiado', pero en inglés 'convenient' casi siempre significa 'práctico y fácil'.",
+    "related": ["handy", "practical"]
+  },
+  {
+    "id": "dict-b1-handy",
+    "term": "handy",
+    "ipa": "/ˈhændi/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "casual",
+    "es": "útil / a la mano / habilidoso",
+    "enDefinition": "Useful and easy to reach or use.",
+    "examples": [
+      {
+        "en": "Those keyboard shortcuts really come in handy.",
+        "es": "Esos atajos de teclado son súper útiles."
+      }
+    ],
+    "tip": "Expresión de oro: 'come in handy' = venir muy bien / resultar útil.",
+    "related": ["convenient", "useful"]
+  },
+  {
+    "id": "dict-b1-accurate",
+    "term": "accurate",
+    "ipa": "/ˈækjərət/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "preciso / exacto / fiel",
+    "enDefinition": "Correct in all details; free from errors.",
+    "examples": [
+      {
+        "en": "This translation is much more accurate now.",
+        "es": "Esta traducción es mucho más precisa ahora."
+      }
+    ],
+    "tip": "Sustantivo: 'accuracy' (/ˈækjərəsi/, precisión). Antónimo: 'inaccurate'.",
+    "related": ["precise", "clear"]
+  },
+  {
+    "id": "dict-b1-fluent",
+    "term": "fluent",
+    "ipa": "/ˈfluːənt/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "fluido (en un idioma)",
+    "enDefinition": "Able to speak or write a language easily, smoothly, and naturally.",
+    "examples": [
+      {
+        "en": "Her goal is to become fluent in English within a year.",
+        "es": "Su meta es volverse fluida en inglés en un año."
+      }
+    ],
+    "tip": "Preposición fija: 'fluent in + idioma' ('fluent in English and Spanish').",
+    "related": ["fluency", "native"]
+  },
+  {
+    "id": "dict-b1-actually-wait-ff-carpet",
+    "term": "carpet",
+    "ipa": "/ˈkɑːrpɪt/",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "es": "alfombra / moqueta (NO carpeta)",
+    "enDefinition": "Thick woven fabric covering a floor.",
+    "examples": [
+      {
+        "en": "Please take off your shoes on the carpet.",
+        "es": "Por favor quítate los zapatos sobre la alfombra."
+      }
+    ],
+    "tip": "Falso amigo clásico: 'carpeta' de archivos o documentos se dice 'folder'.",
+    "falseFriendOf": "carpeta (folder)",
+    "related": ["folder", "rug"]
+  },
+  {
+    "id": "dict-b1-ff-exit",
+    "term": "success",
+    "ipa": "/səkˈses/",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "es": "éxito (NO suceso)",
+    "enDefinition": "The achievement of a desired goal or positive outcome.",
+    "examples": [
+      {
+        "en": "Consistency is the real secret to success.",
+        "es": "La constancia es el verdadero secreto del éxito."
+      }
+    ],
+    "tip": "'Éxito' es 'success' (nunca 'exit', que significa salida). 'Suceso' es 'event' o 'incident'.",
+    "falseFriendOf": "suceso (event) · exit = salida",
+    "related": ["achieve", "event"]
+  },
+  {
+    "id": "dict-b1-ff-argument",
+    "term": "argument",
+    "ipa": "/ˈɑːrɡjumənt/",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "es": "discusión / pelea verbal (o argumento lógico)",
+    "enDefinition": "An angry disagreement, or a set of reasons supporting a point of view.",
+    "examples": [
+      {
+        "en": "They had a silly argument over where to eat.",
+        "es": "Tuvieron una discusión tonta sobre dónde comer."
+      }
+    ],
+    "tip": "'Have an argument' casi siempre significa pelear verbalmente; el argumento de una película es 'plot'.",
+    "falseFriendOf": "argumento de película (plot)",
+    "related": ["plot", "debate"]
+  },
+  {
+    "id": "dict-b1-ff-resume",
+    "term": "resume",
+    "ipa": "/rɪˈzuːm/ (verbo) · /ˈrezəmeɪ/ (CV)",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "es": "reanudar (verbo) / hoja de vida (sustantivo) — NO resumir",
+    "enDefinition": "To start again after a pause (verb); a short document listing work history (noun).",
+    "examples": [
+      {
+        "en": "Let's resume the lesson after a five-minute break.",
+        "es": "Reanudemos la lección después de una pausa de cinco minutos."
+      },
+      {
+        "en": "I updated my résumé before applying.",
+        "es": "Actualicé mi currículum antes de postularme."
+      }
+    ],
+    "tip": "Para 'resumir' usa 'summarize' o 'sum up', nunca 'resume'.",
+    "falseFriendOf": "resumir (summarize)",
+    "related": ["summarize", "sum up"]
+  },
+  {
+    "id": "dict-b1-ff-career",
+    "term": "career",
+    "ipa": "/kəˈrɪr/",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "es": "trayectoria profesional (NO carrera universitaria ni de atletismo)",
+    "enDefinition": "The series of jobs and professional growth over a person's working life.",
+    "examples": [
+      {
+        "en": "She built an impressive career in product design.",
+        "es": "Construyó una trayectoria impresionante en diseño de producto."
+      }
+    ],
+    "tip": "Carrera universitaria = 'degree' o 'major'; carrera de correr = 'race'.",
+    "falseFriendOf": "carrera universitaria (degree / major)",
+    "related": ["degree", "race"]
+  },
+  {
+    "id": "dict-b1-ff-fabric",
+    "term": "fabric",
+    "ipa": "/ˈfæbrɪk/",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "es": "tela / tejido (NO fábrica)",
+    "enDefinition": "Cloth or woven material used for making clothes or furniture.",
+    "examples": [
+      {
+        "en": "This jacket is made of breathable fabric.",
+        "es": "Esta chaqueta está hecha de tela transpirable."
+      }
+    ],
+    "tip": "'Fábrica' siempre es 'factory', nunca 'fabric'.",
+    "falseFriendOf": "fábrica (factory)",
+    "related": ["factory", "material"]
+  },
+  {
+    "id": "dict-b1-ff-actually-record",
+    "term": "record",
+    "ipa": "/rɪˈkɔːrd/ (verbo) · /ˈrekərd/ (sust.)",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "es": "grabar / registro / récord (NO recordar)",
+    "enDefinition": "To capture audio, video, or data (verb); a written account or best achievement (noun).",
+    "examples": [
+      {
+        "en": "Try recording yourself speaking for one minute.",
+        "es": "Prueba grabarte hablando durante un minuto."
+      }
+    ],
+    "tip": "Para 'recordar' usa 'remember' o 'remind'. Observa el cambio de acento entre verbo (/rɪˈkɔːrd/) y sustantivo (/ˈrekərd/).",
+    "falseFriendOf": "recordar (remember)",
+    "related": ["remember", "remind"]
+  },
+  {
+    "id": "dict-b1-conn-meanwhile",
+    "term": "meanwhile",
+    "ipa": "/ˈmiːnwaɪl/",
+    "level": "B1",
+    "category": "connector",
+    "register": "neutral",
+    "es": "mientras tanto",
+    "enDefinition": "At the same time; during the period before something else happens.",
+    "examples": [
+      {
+        "en": "The build takes two minutes. Meanwhile, let's check the notes.",
+        "es": "La compilación tarda dos minutos. Mientras tanto, revisemos las notas."
+      }
+    ],
+    "tip": "Va al inicio de una nueva oración seguido de coma, igual que 'however'.",
+    "related": ["while", "in the meantime"]
+  },
+  {
+    "id": "dict-b1-conn-therefore",
+    "term": "therefore",
+    "ipa": "/ˈðerfɔːr/",
+    "level": "B1",
+    "category": "connector",
+    "register": "formal",
+    "es": "por lo tanto / por consiguiente",
+    "enDefinition": "For that reason; as a logical result.",
+    "examples": [
+      {
+        "en": "The evidence is clear; therefore, we can move forward.",
+        "es": "La evidencia es clara; por lo tanto, podemos avanzar."
+      }
+    ],
+    "tip": "Ideal en escritos y presentaciones; al hablar de forma casual los nativos usan 'so' o 'which means'.",
+    "related": ["so", "thus", "consequently"]
+  },
+  {
+    "id": "dict-b1-conn-instead",
+    "term": "instead (of)",
+    "ipa": "/ɪnˈsted/",
+    "level": "B1",
+    "category": "connector",
+    "register": "neutral",
+    "es": "en lugar de / en vez de",
+    "enDefinition": "As an alternative or replacement for something else.",
+    "examples": [
+      {
+        "en": "Let's walk instead of taking a taxi.",
+        "es": "Caminemos en lugar de tomar un taxi."
+      },
+      {
+        "en": "I didn't order coffee; I had tea instead.",
+        "es": "No pedí café; tomé té en su lugar."
+      }
+    ],
+    "tip": "'Instead of + sustantivo/-ing' cuando nombras lo descartado; 'instead' solo al final de la frase.",
+    "related": ["rather than", "otherwise"]
+  },
+  {
+    "id": "dict-b1-conn-as-long-as",
+    "term": "as long as",
+    "ipa": "/æz lɔːŋ æz/",
+    "level": "B1",
+    "category": "connector",
+    "register": "neutral",
+    "es": "siempre y cuando / con tal de que",
+    "enDefinition": "Only if a specific condition is met.",
+    "examples": [
+      {
+        "en": "You can borrow my notes as long as you bring them back Monday.",
+        "es": "Puedes tomar prestadas mis notas siempre y cuando las devuelvas el lunes."
+      }
+    ],
+    "tip": "Mucho más natural que 'provided that' en conversación diaria.",
+    "related": ["unless", "provided that"]
+  },
+  {
+    "id": "dict-b1-col-get-used-to",
+    "term": "get used to",
+    "ipa": "/ɡet ˈjuːst tuː/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "es": "acostumbrarse a",
+    "enDefinition": "To gradually become familiar and comfortable with something new.",
+    "examples": [
+      {
+        "en": "You'll quickly get used to hearing real accents.",
+        "es": "Te acostumbrarás rápido a escuchar acentos reales."
+      }
+    ],
+    "tip": "Aquí 'to' es preposición: después siempre va sustantivo o verbo en -ing ('get used to waking up early').",
+    "related": ["be used to", "used to"]
+  },
+  {
+    "id": "dict-b1-col-pay-attention",
+    "term": "pay attention",
+    "ipa": "/peɪ əˈtenʃən/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "es": "prestar atención",
+    "enDefinition": "To focus your mind carefully on what you are hearing, seeing, or doing.",
+    "examples": [
+      {
+        "en": "Pay attention to how the vowel softens in fast speech.",
+        "es": "Presta atención a cómo se suaviza la vocal al hablar rápido."
+      }
+    ],
+    "tip": "Siempre con 'pay' (nunca 'give attention' ni 'lend attention') y preposición 'to'.",
+    "related": ["focus on", "notice"]
+  },
+  {
+    "id": "dict-b1-col-take-advantage",
+    "term": "take advantage of",
+    "ipa": "/teɪk ədˈvæntɪdʒ ʌv/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "es": "aprovechar (una oportunidad) / aprovecharse de (alguien)",
+    "enDefinition": "To make good use of an opportunity, or unfairly exploit someone.",
+    "examples": [
+      {
+        "en": "Let's take advantage of the sunny weather and go out.",
+        "es": "Aprovechemos el clima soleado y salgamos."
+      }
+    ],
+    "tip": "Con cosas/oportunidades es positivo ('aprovechar'); con personas suele ser negativo ('aprovecharse').",
+    "related": ["make the most of", "worth it"]
+  },
+  {
+    "id": "dict-b1-col-no-wonder",
+    "term": "no wonder",
+    "ipa": "/noʊ ˈwʌndər/",
+    "level": "B1",
+    "category": "colloquial",
+    "register": "casual",
+    "es": "con razón / no me extraña",
+    "enDefinition": "Used to say something is not surprising once you know the reason.",
+    "examples": [
+      {
+        "en": "You only slept four hours? No wonder you're exhausted!",
+        "es": "¿Solo dormiste cuatro horas? ¡Con razón estás agotado!"
+      }
+    ],
+    "tip": "Reemplaza el calco 'with reason' que no existe en inglés.",
+    "related": ["make sense", "turns out"]
+  },
+  {
+    "id": "dict-b1-col-in-the-long-run",
+    "term": "in the long run",
+    "ipa": "/ɪn ðə lɔːŋ rʌn/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "es": "a largo plazo / a la larga",
+    "enDefinition": "Over a long period of time in the future.",
+    "examples": [
+      {
+        "en": "Studying 15 minutes every day pays off in the long run.",
+        "es": "Estudiar 15 minutos al día da frutos a largo plazo."
+      }
+    ],
+    "tip": "Suena mucho más natural que 'at the long term'.",
+    "related": ["pay off", "eventually"]
+  },
+  {
+    "id": "dict-b2-feasible",
+    "term": "feasible",
+    "ipa": "/ˈfiːzəbl/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "viable / factible",
+    "enDefinition": "Possible and practical to achieve smoothly.",
+    "examples": [
+      {
+        "en": "Is it feasible to launch the redesign by Friday?",
+        "es": "¿Es viable lanzar el rediseño para el viernes?"
+      }
+    ],
+    "tip": "Palabra clave en reuniones técnicas y de producto.",
+    "related": ["realistic", "practical", "trade-off"]
+  },
+  {
+    "id": "dict-b2-consistent",
+    "term": "consistent",
+    "ipa": "/kənˈsɪstənt/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "constante / coherente",
+    "enDefinition": "Acting or performing in the same reliable way over time.",
+    "examples": [
+      {
+        "en": "Being consistent beats cramming once a week.",
+        "es": "Ser constante le gana a estudiar todo de golpe una vez por semana."
+      }
+    ],
+    "tip": "Sustantivo: 'consistency' (constancia / coherencia visual).",
+    "related": ["reliable", "steady"]
+  },
+  {
+    "id": "dict-b2-thorough",
+    "term": "thorough",
+    "ipa": "/ˈθɜːroʊ/ (UK /ˈθʌrə/)",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "exhaustivo / minucioso / completo",
+    "enDefinition": "Done carefully with great attention to every detail.",
+    "examples": [
+      {
+        "en": "She did a thorough review before merging the code.",
+        "es": "Hizo una revisión minuciosa antes de fusionar el código."
+      }
+    ],
+    "tip": "Ojo con la escritura y pronunciación: 'thorough' (/ˈθɜːroʊ/) ≠ 'through' (/θruː/, a través) ≠ 'though' (/ðoʊ/, aunque).",
+    "related": ["through", "accurate"]
+  },
+  {
+    "id": "dict-b2-subtle",
+    "term": "subtle",
+    "ipa": "/ˈsʌtl/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "sutil / delicado",
+    "enDefinition": "So delicate or understated as to be noticeable only with close attention.",
+    "examples": [
+      {
+        "en": "There's a subtle difference between 'hear' and 'listen'.",
+        "es": "Hay una diferencia sutil entre 'hear' y 'listen'."
+      }
+    ],
+    "tip": "La 'b' es completamente muda: pronuncia /ˈsʌtl/.",
+    "related": ["nuance", "understatement"]
+  },
+  {
+    "id": "dict-b2-setback",
+    "term": "setback",
+    "ipa": "/ˈsetbæk/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "contratiempo / revés",
+    "enDefinition": "A problem that delays or slows down progress.",
+    "examples": [
+      {
+        "en": "It was a minor setback, not a failure.",
+        "es": "Fue un contratiempo menor, no un fracaso."
+      }
+    ],
+    "tip": "Muy natural con 'suffer a setback' o 'face a setback'.",
+    "related": ["obstacle", "overcome"]
+  },
+  {
+    "id": "dict-b2-outcome",
+    "term": "outcome",
+    "ipa": "/ˈaʊtkʌm/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "resultado final / desenlace",
+    "enDefinition": "The final result or effect of an action or process.",
+    "examples": [
+      {
+        "en": "Focus on the habits, and the outcome will take care of itself.",
+        "es": "Enfócate en los hábitos y el resultado llegará solo."
+      }
+    ],
+    "tip": "Alternativa más elegante que 'result' en trabajo y análisis.",
+    "related": ["result", "impact"]
+  },
+  {
+    "id": "dict-b2-approach",
+    "term": "approach",
+    "ipa": "/əˈproʊtʃ/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "enfoque / método / acercarse (verbo)",
+    "enDefinition": "A way of dealing with a problem or task; to move nearer to something.",
+    "examples": [
+      {
+        "en": "I prefer a minimalist approach to learning grammar.",
+        "es": "Prefiero un enfoque minimalista para aprender gramática."
+      }
+    ],
+    "tip": "Como sustantivo lleva 'to' ('approach to learning'); como verbo va sin preposición ('approach the station').",
+    "related": ["method", "strategy"]
+  },
+  {
+    "id": "dict-b2-clarify",
+    "term": "clarify",
+    "ipa": "/ˈklærəfaɪ/",
+    "level": "B2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "aclarar / precisar",
+    "enDefinition": "To make a statement or situation less confused and easier to understand.",
+    "examples": [
+      {
+        "en": "Just to clarify, are we meeting at 3 or 3:30?",
+        "es": "Solo para aclarar, ¿nos reunimos a las 3 o a las 3:30?"
+      }
+    ],
+    "tip": "Frase de oro en reuniones: 'Just to clarify, ...'.",
+    "related": ["explain", "confirm"]
+  },
+  {
+    "id": "dict-b2-hesitate",
+    "term": "hesitate",
+    "ipa": "/ˈhezɪteɪt/",
+    "level": "B2",
+    "category": "verb",
+    "register": "neutral",
+    "es": "dudar / vacilar",
+    "enDefinition": "To pause before saying or doing something because of uncertainty.",
+    "examples": [
+      {
+        "en": "Don't hesitate to reach out if you have any questions.",
+        "es": "No dudes en escribirme si tienes alguna pregunta."
+      }
+    ],
+    "tip": "Colocación cortés imprescindible en correos: 'Don't hesitate to...'.",
+    "related": ["reluctant", "reach out"]
+  },
+  {
+    "id": "dict-b2-col-on-the-same-page",
+    "term": "on the same page",
+    "ipa": "/ɑːn ðə seɪm peɪdʒ/",
+    "level": "B2",
+    "category": "collocation",
+    "register": "neutral",
+    "es": "estar alineados / de acuerdo en lo esencial",
+    "enDefinition": "Having the same understanding or agreement about a plan.",
+    "examples": [
+      {
+        "en": "Let's do a quick sync so we're all on the same page.",
+        "es": "Hagamos una sincronización rápida para estar todos alineados."
+      }
+    ],
+    "tip": "Estándar absoluto en equipos de trabajo de habla inglesa.",
+    "related": ["touch base", "catch up"]
+  },
+  {
+    "id": "dict-b2-col-out-of-the-blue",
+    "term": "out of the blue",
+    "ipa": "/aʊt əv ðə bluː/",
+    "level": "B2",
+    "category": "colloquial",
+    "register": "casual",
+    "es": "de la nada / completamente inesperado",
+    "enDefinition": "Suddenly and without any warning.",
+    "examples": [
+      {
+        "en": "An old college friend texted me out of the blue.",
+        "es": "Un viejo amigo de la universidad me escribió de la nada."
+      }
+    ],
+    "tip": "Alude a un rayo cayendo desde un cielo azul despejado.",
+    "related": ["unexpectedly", "suddenly"]
+  },
+  {
+    "id": "dict-b2-col-easier-said-than-done",
+    "term": "easier said than done",
+    "ipa": "/ˈiːziər sed ðæn dʌn/",
+    "level": "B2",
+    "category": "colloquial",
+    "register": "neutral",
+    "es": "del dicho al hecho hay mucho trecho / más fácil decirlo que hacerlo",
+    "enDefinition": "Sounds simple to talk about, but is much harder to actually do.",
+    "examples": [
+      {
+        "en": "Staying calm under pressure is easier said than done.",
+        "es": "Mantener la calma bajo presión es más fácil decirlo que hacerlo."
+      }
+    ],
+    "tip": "Expresión natural para reconocer dificultad con realismo.",
+    "related": ["challenging", "fair enough"]
+  },
+  {
+    "id": "dict-b2-conn-as-a-matter-of-fact",
+    "term": "as a matter of fact",
+    "ipa": "/æz ə ˈmætər əv fækt/",
+    "level": "B2",
+    "category": "connector",
+    "register": "neutral",
+    "es": "de hecho / la verdad es que",
+    "enDefinition": "Used to emphasize the truth or add a surprising confirming detail.",
+    "examples": [
+      {
+        "en": "As a matter of fact, I just finished that module today.",
+        "es": "De hecho, acabo de terminar ese módulo hoy."
+      }
+    ],
+    "tip": "Alternativa expresiva a 'actually' o 'in fact'.",
+    "related": ["actually", "turns out"]
+  },
+  {
+    "id": "dict-c1-compelling",
+    "term": "compelling",
+    "ipa": "/kəmˈpelɪŋ/",
+    "level": "C1",
+    "category": "vocabulary",
+    "register": "formal",
+    "es": "convincente / poderoso / cautivador",
+    "enDefinition": "So strong, clear, or interesting that it commands attention or agreement.",
+    "examples": [
+      {
+        "en": "She made a compelling case for simplifying the interface.",
+        "es": "Presentó un argumento muy convincente para simplificar la interfaz."
+      }
+    ],
+    "tip": "Colocación C1 clásica: 'a compelling argument / case / story'.",
+    "related": ["persuasive", "convincing"]
+  },
+  {
+    "id": "dict-c1-streamline",
+    "term": "streamline",
+    "ipa": "/ˈstriːmlaɪn/",
+    "level": "C1",
+    "category": "verb",
+    "register": "neutral",
+    "es": "agilizar / simplificar quitando fricción",
+    "enDefinition": "To make a system, workflow, or design simpler and more efficient.",
+    "examples": [
+      {
+        "en": "We streamlined the navigation into four clear sections.",
+        "es": "Agilizamos la navegación en cuatro secciones claras."
+      }
+    ],
+    "tip": "Verbo favorito en tecnología, diseño y operaciones.",
+    "related": ["simplify", "overhaul"]
+  },
+  {
+    "id": "dict-c1-overhaul",
+    "term": "overhaul",
+    "ipa": "/ˌoʊvərˈhɔːl/",
+    "level": "C1",
+    "category": "verb",
+    "register": "neutral",
+    "es": "renovar por completo / rediseñar a fondo",
+    "enDefinition": "To thoroughly examine and rebuild or modernize a system from top to bottom.",
+    "examples": [
+      {
+        "en": "They decided to overhaul the entire reading experience.",
+        "es": "Decidieron renovar por completo toda la experiencia de lectura."
+      }
+    ],
+    "tip": "Funciona como verbo ('overhaul the site') y como sustantivo ('a complete overhaul').",
+    "related": ["streamline", "improve"]
+  },
+  {
+    "id": "dict-c1-leverage",
+    "term": "leverage",
+    "ipa": "/ˈlevərɪdʒ/ (UK /ˈliːvərɪdʒ/)",
+    "level": "C1",
+    "category": "verb",
+    "register": "neutral",
+    "es": "aprovechar estratégicamente / apalancarse en",
+    "enDefinition": "To use an existing resource, skill, or advantage to maximum effect.",
+    "examples": [
+      {
+        "en": "You can leverage spaced repetition to retain vocabulary effortlessly.",
+        "es": "Puedes aprovechar la repetición espaciada para retener vocabulario sin esfuerzo."
+      }
+    ],
+    "tip": "Como sustantivo significa 'ventaja / palanca de negociación' ('have leverage').",
+    "related": ["take advantage of", "capitalize on"]
+  },
+  {
+    "id": "dict-c1-unprecedented",
+    "term": "unprecedented",
+    "ipa": "/ʌnˈpresɪdentɪd/",
+    "level": "C1",
+    "category": "vocabulary",
+    "register": "formal",
+    "es": "sin precedentes / inédito",
+    "enDefinition": "Never having happened or existed before.",
+    "examples": [
+      {
+        "en": "Remote work grew at an unprecedented pace.",
+        "es": "El trabajo remoto creció a un ritmo sin precedentes."
+      }
+    ],
+    "tip": "Se pronuncia /ʌnˈpresɪdentɪd/ (la 'c' suena como /s/).",
+    "related": ["remarkable", "extraordinary"]
+  },
+  {
+    "id": "dict-c1-conn-on-balance",
+    "term": "on balance",
+    "ipa": "/ɑːn ˈbæləns/",
+    "level": "C1",
+    "category": "connector",
+    "register": "formal",
+    "es": "haciendo balance / considerando todo",
+    "enDefinition": "After weighing all sides and factors fairly.",
+    "examples": [
+      {
+        "en": "On balance, the lighter layout makes studying much calmer.",
+        "es": "Haciendo balance, el diseño más limpio hace que estudiar sea mucho más tranquilo."
+      }
+    ],
+    "tip": "Marcador excelente para concluir análisis equilibrados en C1/C2.",
+    "related": ["all in all", "that said"]
+  },
+  {
+    "id": "dict-c1-col-move-the-needle",
+    "term": "move the needle",
+    "ipa": "/muːv ðə ˈniːdl/",
+    "level": "C1",
+    "category": "colloquial",
+    "register": "neutral",
+    "es": "generar un impacto real / marcar la diferencia",
+    "enDefinition": "To produce a noticeable, measurable change in results.",
+    "examples": [
+      {
+        "en": "Daily listening is what actually moves the needle.",
+        "es": "Escuchar todos los días es lo que realmente marca la diferencia."
+      }
+    ],
+    "tip": "Muy común en conversaciones profesionales modernas.",
+    "related": ["pay off", "make a difference"]
+  },
+  {
+    "id": "dict-c2-understatement",
+    "term": "understatement",
+    "ipa": "/ˈʌndərsteɪtmənt/",
+    "level": "C2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "es": "atenuación / quedarse corto a propósito",
+    "enDefinition": "Presenting something as much smaller or less intense than it really is, often for ironic or polite effect.",
+    "examples": [
+      {
+        "en": "Saying the exam was tricky is a huge understatement.",
+        "es": "Decir que el examen fue complicado es quedarse muy corto."
+      }
+    ],
+    "tip": "Frase fija muy común: 'That's the understatement of the year.'",
+    "related": ["subtle", "hedging", "nuance"]
+  },
+  {
+    "id": "dict-c2-concise",
+    "term": "concise",
+    "ipa": "/kənˈsaɪs/",
+    "level": "C2",
+    "category": "vocabulary",
+    "register": "formal",
+    "es": "conciso / breve y preciso",
+    "enDefinition": "Giving a lot of clear information in few words without filler.",
+    "examples": [
+      {
+        "en": "Great explanations are concise yet complete.",
+        "es": "Las grandes explicaciones son concisas pero completas."
+      }
+    ],
+    "tip": "El antónimo directo es 'wordy' o 'verbose'.",
+    "related": ["straightforward", "clear"]
+  },
+  {
+    "id": "dict-c2-double-edged-sword",
+    "term": "double-edged sword",
+    "ipa": "/ˌdʌbl edʒd ˈsɔːrd/",
+    "level": "C2",
+    "category": "collocation",
+    "register": "neutral",
+    "es": "arma de doble filo",
+    "enDefinition": "Something that brings both clear benefits and serious drawbacks.",
+    "examples": [
+      {
+        "en": "Instant translation is a double-edged sword if you stop thinking in English.",
+        "es": "La traducción instantánea es un arma de doble filo si dejas de pensar en inglés."
+      }
+    ],
+    "tip": "Metáfora exacta y muy usada en ensayos y debates avanzados.",
+    "related": ["trade-off", "silver lining"]
+  },
+  {
+    "id": "dict-c2-silver-lining",
+    "term": "silver lining",
+    "ipa": "/ˈsɪlvər ˈlaɪnɪŋ/",
+    "level": "C2",
+    "category": "collocation",
+    "register": "neutral",
+    "es": "lado positivo (en medio de algo difícil)",
+    "enDefinition": "A hopeful or positive aspect hidden inside a difficult situation.",
+    "examples": [
+      {
+        "en": "The delay gave us time to polish the details—that's the silver lining.",
+        "es": "El retraso nos dio tiempo de pulir los detalles; ese es el lado positivo."
+      }
+    ],
+    "tip": "Viene del refrán 'Every cloud has a silver lining'.",
+    "related": ["double-edged-sword", "setback"]
+  },
+  {
+    "id": "dict-c2-pragmatic",
+    "term": "pragmatic",
+    "ipa": "/præɡˈmætɪk/",
+    "level": "C2",
+    "category": "vocabulary",
+    "register": "formal",
+    "es": "pragmático / práctico y realista",
+    "enDefinition": "Dealing with things sensibly and realistically based on practical outcomes rather than theory.",
+    "examples": [
+      {
+        "en": "She took a pragmatic approach and shipped the essentials first.",
+        "es": "Adoptó un enfoque pragmático y entregó lo esencial primero."
+      }
+    ],
+    "tip": "Útil para describir decisiones inteligentes y realistas.",
+    "related": ["feasible", "approach"]
+  }
+]
