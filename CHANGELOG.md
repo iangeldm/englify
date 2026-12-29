@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-12-28
+
+### Added
+
+- **18 New CEFR Lessons (A1–C2, 31 → 49 total):** added dedicated modules for Verb To Be (`am/is/are`), Pronouns/Possessives/Demonstratives, `There is/There are` & Quantifiers, Present Continuous vs. Present Simple, `Can/Can't` & Time/Routines (A1); Past Continuous with `when/while`, Adverbs & Adjective Order, Indefinite/Reflexive Pronouns, Obligation/Advice Modals (A2); Relative Clauses, Question Tags & Short Answers, Confusing Verb Pairs (`make/do`, `say/tell`, `borrow/lend`) (B1); Future Continuous/Perfect, Participle Clauses (B2); Discourse Markers & Cohesion, Diplomatic Register/Subjunctive (C1); Irony/Understatement & Rhetoric/Idiomatic Mastery (C2).
+- **Expanded Core Dictionary (325 → 420 unified terms):** added 95 curated entries across A1–C2 covering everyday vocabulary, verbs, false friends, connectors, and high-frequency collocations with IPA, natural examples, and Spanish-speaker tips.
+
+### Fixed
+
+- **EN ↔ ES Translator Accuracy:** replaced MyMemory crowd-sourced responses as the primary online engine with neural translation (`translate.googleapis.com/translate_a/single`) plus clickable natural alternatives, hardened the MyMemory fallback with `MT!` filtering and word-ratio sanity checks, and expanded normalized local matching for common everyday Spanish expressions (such as _"Te extraño"_ → _"I miss you"_).
+
 ## [2.0.0] — 2026-12-28
 
 ### Changed
