@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-28
+
+### Changed
+
+- **Feature-Based Sections Architecture:** removed Astro Content Collections (`src/content.config.ts` and `src/content/`) and reorganized the codebase into domain features (`src/features/{landing,dashboard,modules,dictionary,translator,flashcards,practice,games,labs}`).
+- **Markdown Lessons to Astro Components:** converted all 32 CEFR modules and retention guide into native `.astro` lesson components (`src/features/modules/components/lessons/`) backed by typed TypeScript data modules.
+- **Strict Page-to-Section Boundary:** refactored `DashboardLayout.astro` and all `src/pages/**` routes to import exclusively feature `sections/`, with interactive Preact islands and Astro UI components mounted only inside `sections/`.
+
+### Removed
+
+- `astro:content` collection definitions, loaders, and raw Markdown/JSON collection directory.
+
+## [1.0.1] — 2026-12-28
+
+### Changed
+
+- **Font Loading:** added `<link rel="preload">` for `Onest Variable` and `JetBrains Mono Variable` WOFF2 assets and inlined `@font-face` rules with `font-display: fallback` to prevent reload font flashes.
+- **Light-Mode Design Tokens:** updated light-mode sidebar surface to dark charcoal-violet (`#161221`) with `#b49cff` primary accent tokens across `src/styles/tokens.css` and `DESIGN.md`.
+
 ## [1.0.0] — 2026-12-27
 
 ### Added
