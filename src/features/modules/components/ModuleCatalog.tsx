@@ -45,7 +45,6 @@ const LAB_LABELS: Record<string, string> = {
 const padNum = (n: number) => String(n).padStart(2, "0")
 
 export default function ModuleCatalog({ modules }: Props) {
-  // Excluir la guía metodológica del conteo CEFR para coincidir con sidebar y dashboard.
   const studyModules = useMemo(
     () => modules.filter((m) => m.slug !== "how-to-never-forget"),
     [modules]
@@ -127,28 +126,28 @@ export default function ModuleCatalog({ modules }: Props) {
   }, [filtered])
 
   return (
-    <div class="mx-auto max-w-[56rem] space-y-8">
-      <header class="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-end">
+    <div class="mx-auto max-w-[48rem] space-y-9">
+      <header class="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
         <div>
-          <h1 class="text-[1.75rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2rem]">
-            Ruta de Aprendizaje A1 → C2
+          <h1 class="font-display text-[1.9rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2.2rem]">
+            Ruta de aprendizaje A1 → C2
           </h1>
-          <p class="mt-1.5 text-sm text-muted">
-            {studyModules.length} módulos progresivos. Elige un nivel o busca
-            cualquier tema.
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            {studyModules.length} lecciones ordenadas paso a paso. Elige un
+            nivel o busca cualquier tema.
           </p>
         </div>
 
-        <div class="shrink-0 sm:min-w-[12rem]">
+        <div class="shrink-0 sm:min-w-[12.5rem]">
           <div class="flex items-center justify-between text-xs">
-            <span class="text-muted">Avance</span>
+            <span class="text-muted">Avance total</span>
             <span class="font-mono font-semibold text-strong">
               {completedCount}/{studyModules.length} ({pct}%)
             </span>
           </div>
-          <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-raised">
+          <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-raised">
             <div
-              class="h-full rounded-full bg-accent transition-all duration-300"
+              class="h-full rounded-full bg-brand transition-all duration-300"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -159,7 +158,7 @@ export default function ModuleCatalog({ modules }: Props) {
         aria-label="Selector de nivel y búsqueda"
         class="space-y-4"
       >
-        <div class="grid grid-cols-3 gap-2 sm:grid-cols-7">
+        <div class="flex flex-wrap items-center gap-1.5">
           {CEFR_LEVELS.map((l) => {
             const lvlMods = studyModules.filter((m) => m.level === l.level)
             const lvlDone = lvlMods.filter((m) =>
@@ -175,19 +174,25 @@ export default function ModuleCatalog({ modules }: Props) {
                   setQuery("")
                   setLevel(l.level)
                 }}
-                class={`flex flex-col items-start rounded-lg border px-3 py-2 text-left transition-colors ${
+                class={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs transition-colors ${
                   active
-                    ? "border-accent-line bg-active"
-                    : "border-line bg-panel hover:border-control-border hover:bg-raised"
+                    ? "border-transparent bg-brand font-semibold text-brand-ink"
+                    : "border-line bg-panel text-muted hover:border-line-strong hover:text-strong"
                 }`}
               >
                 <span
-                  class="font-mono text-sm font-semibold"
-                  style={{ color: CEFR_COLOR_VAR[l.level] }}
+                  class="font-mono font-bold"
+                  style={
+                    active ? undefined : { color: CEFR_COLOR_VAR[l.level] }
+                  }
                 >
                   {l.level}
                 </span>
-                <span class="font-mono text-[11px] text-faint">
+                <span
+                  class={`font-mono text-[11px] ${
+                    active ? "text-brand-ink/75" : "text-faint"
+                  }`}
+                >
                   {lvlDone}/{lvlMods.length}
                 </span>
               </button>
@@ -198,14 +203,18 @@ export default function ModuleCatalog({ modules }: Props) {
             type="button"
             aria-pressed={effectiveLevel === "ALL"}
             onClick={() => setLevel("ALL")}
-            class={`flex flex-col items-start justify-center rounded-lg border px-3 py-2 text-left transition-colors ${
+            class={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs transition-colors ${
               effectiveLevel === "ALL"
-                ? "border-accent-line bg-active"
-                : "border-line bg-panel hover:border-control-border hover:bg-raised"
+                ? "border-transparent bg-brand font-semibold text-brand-ink"
+                : "border-line bg-panel text-muted hover:border-line-strong hover:text-strong"
             }`}
           >
-            <span class="text-xs font-semibold text-strong">Todos</span>
-            <span class="font-mono text-[11px] text-faint">
+            <span>Todos</span>
+            <span
+              class={`font-mono text-[11px] ${
+                effectiveLevel === "ALL" ? "text-brand-ink/75" : "text-faint"
+              }`}
+            >
               {studyModules.length}
             </span>
           </button>
@@ -213,21 +222,21 @@ export default function ModuleCatalog({ modules }: Props) {
 
         <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <div class="relative flex-1">
-            <Search class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-accent" />
+            <Search class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-accent" />
             <input
               type="text"
               aria-label="Buscar módulo por tema"
               value={query}
               onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
-              placeholder={`Buscar en los ${studyModules.length} módulos (ej. reuniones, phrasal, preguntas, IPA)...`}
-              class="field pr-9 pl-9"
+              placeholder={`Buscar en las ${studyModules.length} lecciones (ej. reuniones, phrasal, IPA)...`}
+              class="field pr-9 pl-10"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Limpiar búsqueda"
-                class="absolute top-1/2 right-2.5 -translate-y-1/2 text-faint hover:text-strong"
+                class="absolute top-1/2 right-3 -translate-y-1/2 text-faint hover:text-strong"
               >
                 <X class="h-4 w-4" />
               </button>
@@ -251,16 +260,16 @@ export default function ModuleCatalog({ modules }: Props) {
             ))}
           </select>
 
-          <label class="flex shrink-0 cursor-pointer items-center gap-2 text-xs font-medium text-muted select-none">
+          <label class="flex shrink-0 cursor-pointer items-center gap-2 px-1 text-xs font-medium text-muted select-none">
             <input
               type="checkbox"
               checked={onlyPending}
               onChange={(e) =>
                 setOnlyPending((e.target as HTMLInputElement).checked)
               }
-              class="accent-accent"
+              class="accent-brand"
             />
-            Pendientes
+            Solo pendientes
           </label>
         </div>
       </section>
@@ -269,10 +278,10 @@ export default function ModuleCatalog({ modules }: Props) {
         <div
           role="status"
           aria-live="polite"
-          class="border-t border-line py-10 text-center"
+          class="border-t border-line py-12 text-center"
         >
           <p class="text-sm font-semibold text-strong">
-            No hay módulos con esos filtros.
+            No hay lecciones con esos filtros.
           </p>
           <button
             type="button"
@@ -284,34 +293,36 @@ export default function ModuleCatalog({ modules }: Props) {
             }}
             class="btn btn-secondary btn-sm mt-3"
           >
-            Mostrar todos
+            Mostrar todas
           </button>
         </div>
       ) : (
-        <div class="space-y-10">
+        <div class="space-y-12">
           {groupedByLevel.map((group) => {
             const groupDone = group.items.filter((m) =>
               completedSet.has(m.slug)
             ).length
             return (
               <section key={group.level}>
-                <div class="mb-1.5 flex flex-wrap items-center gap-2.5">
+                <div class="mb-2 flex flex-wrap items-center gap-2.5">
                   <span
                     class="cefr-badge"
                     style={`--level-color: ${CEFR_COLOR_VAR[group.level]}`}
                   >
                     {group.level}
                   </span>
-                  <h2 class="text-base font-semibold text-strong">
+                  <h2 class="font-display text-lg font-semibold text-strong">
                     {group.name}
                   </h2>
                   <span class="text-xs text-faint">· {group.stage}</span>
-                  <span class="hidden h-px flex-1 bg-line sm:block" />
+                  <span class="hidden h-px flex-1 bg-line-soft sm:block" />
                   <span class="font-mono text-xs text-faint">
                     {groupDone}/{group.items.length} listos
                   </span>
                 </div>
-                <p class="mb-4 text-sm text-muted">{group.focus}</p>
+                <p class="mb-4 text-sm leading-relaxed text-muted">
+                  {group.focus}
+                </p>
 
                 <ol class="strip-list">
                   {group.items.map((mod, idx) => {
@@ -320,11 +331,11 @@ export default function ModuleCatalog({ modules }: Props) {
                     return (
                       <li
                         key={mod.slug}
-                        class="strip-row"
+                        class="strip-row py-2"
                       >
                         <a
                           href={`/dashboard/modules/${mod.slug}`}
-                          class="group grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1.5 rounded-lg px-2.5 py-2 transition-colors hover:bg-panel sm:grid-cols-[1.5rem_2rem_minmax(0,1fr)_auto] sm:items-center"
+                          class="group grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-panel sm:grid-cols-[1.5rem_2rem_minmax(0,1fr)_auto] sm:items-center"
                         >
                           <span class="mt-0.5 sm:mt-0">
                             {isDone ? (
@@ -334,23 +345,23 @@ export default function ModuleCatalog({ modules }: Props) {
                             )}
                           </span>
 
-                          <span class="hidden font-mono text-xs font-medium text-accent sm:inline">
+                          <span class="hidden font-mono text-xs text-faint sm:inline">
                             {padNum(idx + 1)}
                           </span>
 
                           <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                              <h3 class="text-[0.96rem] font-semibold text-strong group-hover:text-accent">
+                              <h3 class="text-[0.98rem] font-semibold text-strong group-hover:text-accent">
                                 {mod.title}
                               </h3>
                               {mod.featured && (
-                                <span class="inline-flex items-center gap-1 rounded bg-active px-1.5 py-0.5 text-[11px] font-medium text-accent-strong">
+                                <span class="inline-flex items-center gap-1 rounded-full bg-active px-2 py-0.5 text-[11px] font-semibold text-accent-strong">
                                   <Sparkles class="h-3 w-3 text-accent" />
                                   Clave
                                 </span>
                               )}
                               {labLabel && (
-                                <span class="inline-flex items-center gap-1 rounded bg-code px-1.5 py-0.5 font-mono text-[11px] text-info">
+                                <span class="inline-flex items-center gap-1 rounded-full bg-info-soft px-2 py-0.5 font-mono text-[11px] text-info">
                                   <FlaskConical class="h-3 w-3" />
                                   {labLabel}
                                 </span>

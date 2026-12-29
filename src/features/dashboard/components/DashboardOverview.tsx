@@ -2,10 +2,11 @@ import {
   AlertCircle,
   ArrowRight,
   Award,
-  BookOpen,
   CheckCircle2,
   Circle,
+  Clock,
   Download,
+  GraduationCap,
   Languages,
   Layers,
   Upload
@@ -176,159 +177,157 @@ export default function DashboardOverview({ modules }: Props) {
   }
 
   return (
-    <div class="mx-auto max-w-[54rem] space-y-11">
-      {/* 1 · Tu sesión de hoy (foco único sin redundancia con el sidebar) */}
+    <div class="mx-auto max-w-[46rem] space-y-12">
+      {/* 1 · Foco único del día */}
       <section aria-label="Siguiente paso hoy">
-        <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 class="text-[1.75rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2rem]">
-              Tu sesión de hoy
-            </h1>
-            <p class="mt-1 text-sm text-muted">
-              Continúa tu siguiente módulo o repasa tus tarjetas pendientes.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <a
-              href="/dashboard/flashcards"
-              class="btn btn-secondary btn-sm"
-            >
-              <Layers class="h-3.5 w-3.5 text-accent" />
-              <span>
-                SRS:{" "}
-                {dueCardsCount > 0
-                  ? `${dueCardsCount} hoy`
-                  : `${allCards.length}`}
-              </span>
-            </a>
-            <a
-              href="/dashboard/translator"
-              class="btn btn-outline btn-sm"
-            >
-              <Languages class="h-3.5 w-3.5 text-accent" />
-              <span>Traductor</span>
-            </a>
-          </div>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h1 class="font-display text-[1.95rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2.25rem]">
+            Tu sesión de hoy
+          </h1>
+          <span class="font-mono text-xs font-medium text-faint">
+            {completedStudyCount} de {studyModules.length} lecciones
+          </span>
         </div>
 
-        <div class="panel-xl overflow-hidden">
-          <div class="panel-chrome">
-            <span class="panel-chrome-title">
-              {allCompleted
-                ? "Ruta A1–C2 completada"
-                : "Siguiente módulo en tu ruta"}
-            </span>
-            {!allCompleted && nextModule && (
-              <div class="flex items-center gap-2">
-                <span
-                  class="cefr-badge"
-                  style={`--level-color: ${CEFR_COLOR_VAR[nextModule.level]}`}
-                >
-                  {nextModule.level}
+        <div class="study-sheet mt-5 p-6 sm:p-8">
+          {allCompleted ? (
+            <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+              <div class="flex items-start gap-3.5">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ok-soft text-ok">
+                  <Award class="h-5 w-5" />
                 </span>
-                <span class="font-mono text-xs text-faint">
-                  {nextModule.estimatedMinutes} min
-                </span>
-              </div>
-            )}
-          </div>
-
-          <div class="p-6">
-            {allCompleted ? (
-              <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-                <div class="flex items-start gap-3">
-                  <Award class="mt-0.5 h-6 w-6 shrink-0 text-ok" />
-                  <div>
-                    <h2 class="text-xl font-semibold text-strong">
-                      Completaste los {studyModules.length} módulos A1 → C2
-                    </h2>
-                    <p class="mt-1 text-sm text-muted">
-                      Mantén tu fluidez repasando Flashcards SRS o afinando tu
-                      oído en los exámenes interactivos.
-                    </p>
-                  </div>
+                <div>
+                  <h2 class="font-display text-xl font-semibold text-strong">
+                    Completaste los {studyModules.length} módulos A1 → C2
+                  </h2>
+                  <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                    Mantén tu reflejo activo repasando tus Flashcards SRS o con
+                    los exámenes de oído.
+                  </p>
                 </div>
-                <a
-                  href="/dashboard/practice"
-                  class="btn btn-primary btn-lg shrink-0"
-                >
-                  <span>Practicar exámenes</span>
-                  <ArrowRight class="h-4 w-4" />
-                </a>
               </div>
-            ) : (
-              nextModule && (
-                <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+              <a
+                href="/dashboard/practice"
+                class="btn btn-primary btn-lg shrink-0"
+              >
+                <span>Practicar exámenes</span>
+                <ArrowRight class="h-4 w-4" />
+              </a>
+            </div>
+          ) : (
+            nextModule && (
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                  <span
+                    class="cefr-badge"
+                    style={`--level-color: ${CEFR_COLOR_VAR[nextModule.level]}`}
+                  >
+                    {nextModule.level}
+                  </span>
+                  <span class="inline-flex items-center gap-1 font-mono text-faint">
+                    <Clock class="h-3.5 w-3.5" />
+                    {nextModule.estimatedMinutes} min
+                  </span>
+                  <span class="text-line-strong">·</span>
+                  <span class="text-muted">Siguiente lección recomendada</span>
+                </div>
+
+                <div class="mt-4 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
                   <div class="min-w-0">
-                    <h2 class="text-xl leading-snug font-semibold text-strong sm:text-[1.35rem]">
+                    <h2 class="font-display text-[1.45rem] leading-snug font-semibold tracking-[-0.025em] text-strong sm:text-[1.7rem]">
                       {nextModule.title}
                     </h2>
-                    <p class="mt-1.5 text-sm text-muted">
-                      3 pasos claros: 1 · Entender → 2 · Practicar → 3 ·
-                      Retener.
+                    <p class="mt-2 text-sm leading-relaxed text-muted">
+                      Entender el patrón · Practicar al instante · Fijar en tu
+                      memoria.
                     </p>
                   </div>
+
                   <a
                     href={`/dashboard/modules/${nextModule.slug}`}
                     class="btn btn-primary btn-lg shrink-0"
                   >
-                    <span>Continuar</span>
+                    <span>Continuar lección</span>
                     <ArrowRight class="h-4 w-4" />
                   </a>
                 </div>
-              )
-            )}
-
-            <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line-soft pt-4 text-xs">
-              <div class="flex min-w-[14rem] flex-1 items-center gap-3">
-                <span class="shrink-0 text-muted">Progreso total</span>
-                <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-bg">
-                  <div
-                    class="h-full rounded-full bg-accent transition-all duration-300"
-                    style={{ width: `${overallPct}%` }}
-                  />
-                </div>
-                <span class="shrink-0 font-mono text-strong">
-                  {completedStudyCount}/{studyModules.length}
-                </span>
               </div>
+            )
+          )}
 
-              <div class="flex items-center gap-3 font-mono text-faint">
-                {lastExam && (
-                  <span>
-                    Último examen:{" "}
-                    <strong class="text-strong">{lastExam.percent}%</strong>
-                  </span>
-                )}
-                <a
-                  href="/dashboard/practice?exam=exam-diagnostic"
-                  class="font-sans font-medium text-accent hover:underline"
-                >
-                  Diagnóstico A1–C2 →
-                </a>
-              </div>
+          <div class="mt-7 border-t border-line-soft pt-5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-muted">Avance de tu ruta</span>
+              <span class="font-mono font-semibold text-strong">
+                {overallPct}%
+              </span>
+            </div>
+            <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-raised">
+              <div
+                class="h-full rounded-full bg-brand transition-all duration-300"
+                style={{ width: `${overallPct}%` }}
+              />
             </div>
           </div>
         </div>
+
+        {/* Accesos cotidianos discretos sin competir con el paso principal */}
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <a
+            href="/dashboard/flashcards"
+            class="chip"
+          >
+            <Layers class="h-3.5 w-3.5 text-accent" />
+            <span>
+              Repaso SRS:{" "}
+              <strong class="font-semibold text-strong">
+                {dueCardsCount > 0
+                  ? `${dueCardsCount} pendientes`
+                  : `${allCards.length} guardadas`}
+              </strong>
+            </span>
+          </a>
+
+          <a
+            href="/dashboard/translator"
+            class="chip"
+          >
+            <Languages class="h-3.5 w-3.5 text-accent" />
+            <span>Traductor EN ↔ ES</span>
+          </a>
+
+          <a
+            href="/dashboard/practice?exam=exam-diagnostic"
+            class="chip"
+          >
+            <GraduationCap class="h-3.5 w-3.5 text-accent" />
+            <span>
+              {lastExam
+                ? `Último examen: ${lastExam.percent}%`
+                : "Diagnóstico A1–C2"}
+            </span>
+          </a>
+        </div>
       </section>
 
-      {/* 2 · Selector interactivo A1 → C2 (ARIA tabs completo) */}
+      {/* 2 · Selector horizontal limpio por nivel A1 → C2 */}
       <section aria-label="Explorador de ruta por nivel">
-        <div class="section-head">
-          <h2 class="section-head-title">Ruta A1 → C2</h2>
-          <span class="section-head-rule" />
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="font-display text-[1.35rem] font-semibold tracking-[-0.024em] text-strong">
+            Tu ruta por nivel
+          </h2>
           <a
             href="/dashboard/modules"
-            class="text-xs font-medium text-accent hover:underline"
+            class="text-xs font-semibold text-accent hover:underline"
           >
-            Ver los {studyModules.length} módulos →
+            Ver catálogo completo →
           </a>
         </div>
 
         <div
           role="tablist"
           aria-label="Niveles CEFR"
-          class="grid grid-cols-3 gap-2 sm:grid-cols-6"
+          class="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6"
         >
           {CEFR_LEVELS.map((item, idx) => {
             const levelMods = studyModules.filter((m) => m.level === item.level)
@@ -350,25 +349,26 @@ export default function DashboardOverview({ modules }: Props) {
                 tabIndex={active ? 0 : -1}
                 onClick={() => setSelectedLevel(item.level)}
                 onKeyDown={(e) => handleLevelTabKeyDown(e, idx)}
-                class={`flex flex-col items-start rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                class={`flex items-center justify-between rounded-full border px-3.5 py-2 text-xs transition-colors ${
                   active
-                    ? "border-accent-line bg-active"
-                    : "border-line bg-panel hover:border-control-border hover:bg-raised"
+                    ? "border-transparent bg-brand font-semibold text-brand-ink"
+                    : "border-line bg-panel text-muted hover:border-line-strong hover:text-strong"
                 }`}
               >
-                <div class="flex w-full items-center justify-between">
-                  <span
-                    class="font-mono text-sm font-semibold"
-                    style={{ color: CEFR_COLOR_VAR[item.level] }}
-                  >
-                    {item.level}
-                  </span>
-                  <span class="font-mono text-[11px] text-faint">
-                    {doneCount}/{levelMods.length}
-                  </span>
-                </div>
-                <span class="mt-0.5 truncate text-xs text-muted">
-                  {item.name}
+                <span
+                  class="font-mono text-[0.82rem] font-bold"
+                  style={
+                    active ? undefined : { color: CEFR_COLOR_VAR[item.level] }
+                  }
+                >
+                  {item.level}
+                </span>
+                <span
+                  class={`font-mono text-[11px] ${
+                    active ? "text-brand-ink/80" : "text-faint"
+                  }`}
+                >
+                  {doneCount}/{levelMods.length}
                 </span>
               </button>
             )
@@ -379,9 +379,9 @@ export default function DashboardOverview({ modules }: Props) {
           id={`dash-panel-${selectedLevel}`}
           role="tabpanel"
           aria-labelledby={`dash-tab-${selectedLevel}`}
-          class="mt-5"
+          class="mt-6"
         >
-          <p class="mb-3 text-sm text-muted">
+          <p class="mb-4 text-sm leading-relaxed text-muted">
             <strong class="font-semibold text-strong">
               {activeLevelMeta.level} · {activeLevelMeta.name}
             </strong>{" "}
@@ -394,11 +394,11 @@ export default function DashboardOverview({ modules }: Props) {
               return (
                 <li
                   key={mod.slug}
-                  class="strip-row py-2.5"
+                  class="strip-row py-2"
                 >
                   <a
                     href={`/dashboard/modules/${mod.slug}`}
-                    class="group flex items-center justify-between gap-3 rounded-md px-2.5 py-1.5 transition-colors hover:bg-panel"
+                    class="group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-panel"
                   >
                     <div class="flex min-w-0 items-center gap-3">
                       {isDone ? (
@@ -406,15 +406,15 @@ export default function DashboardOverview({ modules }: Props) {
                       ) : (
                         <Circle class="h-4 w-4 shrink-0 text-control-border group-hover:text-accent" />
                       )}
-                      <span class="font-mono text-xs text-accent">
+                      <span class="font-mono text-xs text-faint">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span class="truncate text-[0.94rem] font-medium text-strong group-hover:text-accent">
+                      <span class="truncate text-[0.96rem] font-medium text-strong group-hover:text-accent">
                         {mod.title}
                       </span>
                     </div>
                     <span class="shrink-0 font-mono text-xs text-faint">
-                      {mod.estimatedMinutes}m
+                      {mod.estimatedMinutes} min
                     </span>
                   </a>
                 </li>
@@ -424,22 +424,19 @@ export default function DashboardOverview({ modules }: Props) {
         </div>
       </section>
 
-      {/* Pie discreto de respaldo local con confirmación antes de sobrescribir */}
-      <section class="space-y-3 border-t border-line pt-5 text-xs text-muted">
+      {/* Pie discreto de respaldo local */}
+      <section class="space-y-3 border-t border-line pt-6 text-xs text-muted">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <BookOpen class="h-3.5 w-3.5 text-accent" />
-            <span>Progreso 100% local en este navegador.</span>
-          </div>
+          <span>Progreso guardado localmente en este navegador.</span>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5">
             <button
               type="button"
               onClick={handleExport}
               class="btn btn-ghost btn-sm text-xs"
             >
               <Download class="h-3.5 w-3.5" />
-              Exportar JSON
+              Exportar
             </button>
             <button
               type="button"
@@ -460,7 +457,7 @@ export default function DashboardOverview({ modules }: Props) {
         </div>
 
         {pendingImport && (
-          <div class="callout-warn flex flex-wrap items-center justify-between gap-3 p-3.5">
+          <div class="callout-warn flex flex-wrap items-center justify-between gap-3 p-4">
             <p class="text-xs leading-relaxed text-strong">
               Restaurar <strong>{pendingImport.fileName}</strong> (
               {pendingImport.modulesCount} módulos y {pendingImport.cardsCount}{" "}

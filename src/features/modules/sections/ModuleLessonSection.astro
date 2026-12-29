@@ -24,16 +24,16 @@ const hasLab = entry.labType !== "none"
 <article
   id="lesson-top"
   data-module-slug={entry.slug}
-  class="mx-auto max-w-[48rem] space-y-8"
+  class="mx-auto max-w-[44rem] space-y-10"
 >
-  <header class="space-y-4">
+  <header class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <a
         href={`/dashboard/modules?level=${entry.level}`}
-        class="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-accent"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-muted transition-colors hover:text-accent"
       >
         <ArrowLeft class="h-3.5 w-3.5" />
-        <span>Módulos {entry.level}</span>
+        <span>Lecciones {entry.level}</span>
       </a>
 
       <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -62,19 +62,19 @@ const hasLab = entry.labType !== "none"
     </div>
 
     <div>
-      <h1 class="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.03em] text-strong sm:text-[2.15rem]">
+      <h1 class="font-display text-[1.95rem] leading-[1.12] font-semibold tracking-[-0.03em] text-strong sm:text-[2.4rem]">
         {entry.title}
       </h1>
-      <p class="mt-2.5 max-w-[60ch] text-[0.98rem] leading-[1.68] text-muted">
+      <p class="mt-3 max-w-[58ch] text-[1.02rem] leading-[1.7] text-muted">
         {entry.summary}
       </p>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-2 border-y border-line py-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-panel p-2">
       <div
         role="tablist"
         aria-label="Fases de la lección"
-        class="flex flex-wrap items-center gap-1.5"
+        class="flex flex-wrap items-center gap-1"
       >
         <button
           type="button"
@@ -135,7 +135,10 @@ const hasLab = entry.labType !== "none"
     data-lesson-phase="understand"
     class="space-y-12"
   >
-    <section aria-label="La regla esencial">
+    <section
+      aria-label="La regla esencial"
+      class="study-sheet p-6 sm:p-9"
+    >
       <div class="englify-prose">{LessonContent && <LessonContent />}</div>
     </section>
 
@@ -244,18 +247,18 @@ const hasLab = entry.labType !== "none"
 
   <nav
     aria-label="Navegación entre módulos"
-    class="grid gap-3 border-t border-line pt-7 sm:grid-cols-2"
+    class="grid gap-3 border-t border-line pt-8 sm:grid-cols-2"
   >
     {prevModule ? (
       <a
         href={`/dashboard/modules/${prevModule.slug}`}
-        class="group flex flex-col justify-between rounded-lg px-4 py-3 transition-colors hover:bg-panel"
+        class="group flex flex-col justify-between rounded-2xl border border-line bg-panel px-5 py-4 transition-colors hover:border-brand"
       >
         <span class="inline-flex items-center gap-1.5 font-mono text-xs text-faint">
           <ArrowLeft class="h-3.5 w-3.5" />
           Anterior
         </span>
-        <span class="mt-1 text-sm font-semibold text-strong group-hover:text-accent">
+        <span class="mt-1.5 text-sm font-semibold text-strong group-hover:text-accent">
           <span
             class="mr-1.5 font-mono text-xs"
             style={`color: ${CEFR_COLOR_VAR[prevModule.level]}`}
@@ -272,19 +275,14 @@ const hasLab = entry.labType !== "none"
     {nextModule && (
       <a
         href={`/dashboard/modules/${nextModule.slug}`}
-        class="group flex flex-col justify-between rounded-lg border border-accent-line bg-active px-4 py-3 text-right transition-colors hover:border-accent"
+        class="group flex flex-col justify-between rounded-2xl bg-brand px-5 py-4 text-right text-brand-ink transition-colors hover:bg-brand-hover"
       >
-        <span class="inline-flex items-center justify-end gap-1.5 font-mono text-xs text-accent">
+        <span class="inline-flex items-center justify-end gap-1.5 font-mono text-xs font-semibold text-brand-ink/80">
           Siguiente lección
           <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
         </span>
-        <span class="mt-1 text-sm font-semibold text-strong">
-          <span
-            class="mr-1.5 font-mono text-xs"
-            style={`color: ${CEFR_COLOR_VAR[nextModule.level]}`}
-          >
-            {nextModule.level}
-          </span>
+        <span class="mt-1.5 text-sm font-semibold text-brand-ink">
+          <span class="mr-1.5 font-mono text-xs">{nextModule.level}</span>
           {nextModule.shortTitle}
         </span>
       </a>

@@ -110,7 +110,6 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
   )
   const recallRef = useRef<HTMLDivElement>(null)
 
-  // Restaurar respuestas de práctica de la sesión para no perderlas al recargar.
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(`englify:drills:${props.slug}`)
@@ -155,13 +154,12 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
     if (drillCardRef.current) {
       gsap.fromTo(
         drillCardRef.current,
-        { y: 6, opacity: 0.8 },
+        { y: 6, opacity: 0.85 },
         { y: 0, opacity: 1, duration: 0.2, ease: "power2.out" }
       )
     }
   }, [drillIdx])
 
-  // Atajos de teclado (1-4 para elegir, Enter para avanzar) solo cuando Fase 2 está visible.
   useEffect(() => {
     if (props.section !== "practice") return
     const onKey = (e: KeyboardEvent) => {
@@ -206,7 +204,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
       if (el) {
         gsap.fromTo(
           el,
-          { y: 3, opacity: 0.8 },
+          { y: 3, opacity: 0.85 },
           { y: 0, opacity: 1, duration: 0.18, ease: "power2.out" }
         )
       }
@@ -229,7 +227,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
   /* --------------------------------------------------- FASE 1: ENTENDER */
   if (props.section === "understand") {
     return (
-      <div class="space-y-11">
+      <div class="space-y-12">
         <section aria-label="Ejemplos reales con audio">
           <div class="section-head">
             <h2 class="section-head-title">Escúchalo en inglés real</h2>
@@ -243,30 +241,30 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
             {props.realHooks.map((hook, idx) => (
               <div
                 key={idx}
-                class="strip-row flex items-start gap-3.5"
+                class="strip-row flex items-start gap-4"
               >
                 <button
                   type="button"
                   onClick={() => speakEnglish(hook.en, { accent, rate: 1 })}
                   aria-label={`Escuchar: ${hook.en}`}
                   title="Escuchar en inglés (1.0x)"
-                  class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-active text-accent transition-colors hover:bg-accent hover:text-accent-contrast"
+                  class="audio-disc mt-0.5"
                 >
                   <Volume2 class="h-4 w-4" />
                 </button>
 
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-baseline gap-2">
-                    <p class="text-[1.02rem] leading-snug font-semibold text-strong">
+                    <p class="text-[1.06rem] leading-snug font-semibold text-strong">
                       {hook.en}
                     </p>
-                    <span class="rounded bg-raised px-2 py-0.5 font-mono text-xs text-ok">
+                    <span class="rounded-full bg-brand-wash px-2.5 py-0.5 font-mono text-xs font-medium text-accent-strong">
                       {hook.highlight}
                     </span>
                   </div>
-                  <p class="mt-0.5 text-[0.88rem] text-muted">{hook.es}</p>
+                  <p class="mt-1 text-[0.9rem] text-muted">{hook.es}</p>
                   {hook.note && (
-                    <p class="mt-1 text-xs leading-relaxed text-faint">
+                    <p class="mt-1.5 text-xs leading-relaxed text-faint">
                       {hook.note}
                     </p>
                   )}
@@ -288,7 +286,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
 
         {(hasTraps || hasUseCases) && (
           <section aria-label="Trampas y casos reales">
-            <div class="mb-4 flex flex-wrap items-center gap-2">
+            <div class="mb-5 flex flex-wrap items-center gap-2">
               {hasTraps && (
                 <button
                   type="button"
@@ -296,7 +294,9 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                   onClick={() => setDetailTab("traps")}
                   class={`chip ${detailTab === "traps" ? "chip-active" : ""}`}
                 >
-                  <AlertTriangle class="h-3.5 w-3.5 text-warn" />
+                  <AlertTriangle
+                    class={`h-3.5 w-3.5 ${detailTab === "traps" ? "text-brand-ink" : "text-warn"}`}
+                  />
                   <span>Trampas del español ({props.spanishTraps.length})</span>
                 </button>
               )}
@@ -307,7 +307,9 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                   onClick={() => setDetailTab("cases")}
                   class={`chip ${detailTab === "cases" ? "chip-active" : ""}`}
                 >
-                  <Briefcase class="h-3.5 w-3.5 text-info" />
+                  <Briefcase
+                    class={`h-3.5 w-3.5 ${detailTab === "cases" ? "text-brand-ink" : "text-info"}`}
+                  />
                   <span>Casos de uso reales ({props.useCases!.length})</span>
                 </button>
               )}
@@ -318,38 +320,38 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                 {props.spanishTraps.map((trap, i) => (
                   <div
                     key={i}
-                    class="strip-row space-y-1.5"
+                    class="strip-row space-y-2.5"
                   >
-                    <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
-                      <span class="inline-flex items-center gap-2 text-[0.9rem]">
-                        <span class="font-mono text-xs font-semibold text-err">
+                    <div class="grid gap-2.5 sm:grid-cols-2">
+                      <div class="rounded-xl bg-err-soft/75 px-3.5 py-2.5">
+                        <span class="block font-mono text-[11px] font-semibold text-err">
                           Evita
                         </span>
-                        <span class="text-muted line-through">
+                        <span class="mt-0.5 block text-[0.94rem] text-muted line-through decoration-err/55">
                           {trap.wrong}
                         </span>
-                      </span>
+                      </div>
 
-                      <ArrowRight class="hidden h-3.5 w-3.5 shrink-0 text-faint sm:block" />
-
-                      <div class="flex items-center gap-2 text-[0.94rem]">
-                        <span class="font-mono text-xs font-semibold text-ok">
-                          Di
-                        </span>
-                        <span class="font-semibold text-strong">
-                          {trap.right}
-                        </span>
+                      <div class="flex items-center justify-between gap-2 rounded-xl bg-ok-soft/80 px-3.5 py-2.5">
+                        <div class="min-w-0">
+                          <span class="block font-mono text-[11px] font-semibold text-ok">
+                            Di natural
+                          </span>
+                          <span class="mt-0.5 block text-[0.95rem] font-semibold text-strong">
+                            {trap.right}
+                          </span>
+                        </div>
                         <button
                           type="button"
                           onClick={() => speakEnglish(trap.right, { accent })}
                           aria-label={`Escuchar forma correcta: ${trap.right}`}
-                          class="btn-icon shrink-0"
+                          class="audio-disc h-9 w-9"
                         >
-                          <Volume2 class="h-3.5 w-3.5 text-accent" />
+                          <Volume2 class="h-3.5 w-3.5" />
                         </button>
                       </div>
                     </div>
-                    <p class="max-w-[64ch] text-[0.84rem] leading-relaxed text-muted">
+                    <p class="max-w-[62ch] text-[0.86rem] leading-relaxed text-muted">
                       {trap.why}
                     </p>
                   </div>
@@ -362,10 +364,10 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                 {props.useCases!.map((uc, idx) => (
                   <div
                     key={idx}
-                    class="strip-row space-y-2"
+                    class="strip-row space-y-2.5"
                   >
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="rounded bg-active px-2 py-0.5 font-mono text-xs font-medium text-accent-strong">
+                      <span class="rounded-full bg-active px-2.5 py-0.5 text-xs font-semibold text-accent-strong">
                         {uc.situation}
                       </span>
                       <span class="text-xs text-faint">{uc.context}</span>
@@ -376,15 +378,15 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                         <p class="font-semibold text-strong">
                           &ldquo;{uc.en}&rdquo;
                         </p>
-                        <p class="mt-0.5 text-[0.85rem] text-muted">{uc.es}</p>
+                        <p class="mt-1 text-[0.88rem] text-muted">{uc.es}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => speakEnglish(uc.en, { accent })}
                         aria-label={`Escuchar caso de uso: ${uc.en}`}
-                        class="btn-icon shrink-0"
+                        class="audio-disc h-9 w-9"
                       >
-                        <Volume2 class="h-3.5 w-3.5 text-accent" />
+                        <Volume2 class="h-3.5 w-3.5" />
                       </button>
                     </div>
 
@@ -401,10 +403,10 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
 
         <div
           data-phase-jump
-          class="flex items-center justify-between border-t border-line pt-6"
+          class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6"
         >
-          <p class="text-xs text-muted">
-            ¿Listo con el patrón? Ponlo a prueba en 1 minuto.
+          <p class="text-sm text-muted">
+            ¿Claro el patrón? Ponlo a prueba en un minuto.
           </p>
           <button
             type="button"
@@ -439,7 +441,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
       >
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-semibold text-strong">
+            <h2 class="font-display text-xl font-semibold text-strong">
               Práctica inmediata
             </h2>
             <p class="text-xs text-muted">
@@ -465,7 +467,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                 const ok = ans === d.answer
                 const isCurrent = idx === drillIdx
                 let cls =
-                  "border-control-border bg-panel text-muted hover:text-strong"
+                  "border-line bg-panel text-muted hover:border-line-strong hover:text-strong"
                 if (ans) {
                   cls = ok
                     ? "border-ok-line bg-ok-soft text-ok"
@@ -473,7 +475,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                 }
                 if (isCurrent) {
                   cls =
-                    "border-accent bg-active text-accent-strong font-semibold"
+                    "border-transparent bg-brand text-brand-ink font-semibold"
                 }
                 return (
                   <button
@@ -482,7 +484,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                     aria-label={`Ir al reto ${idx + 1}`}
                     aria-current={isCurrent ? "step" : undefined}
                     onClick={() => setDrillIdx(idx)}
-                    class={`flex h-9 w-9 items-center justify-center rounded-md border font-mono text-xs transition-colors ${cls}`}
+                    class={`flex h-9 w-9 items-center justify-center rounded-full border font-mono text-xs transition-colors ${cls}`}
                   >
                     {idx + 1}
                   </button>
@@ -501,9 +503,9 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
           </div>
         )}
 
-        <div class="h-1.5 w-full overflow-hidden rounded-full bg-raised">
+        <div class="h-2 w-full overflow-hidden rounded-full bg-raised">
           <div
-            class="h-full rounded-full bg-accent transition-all duration-300"
+            class="h-full rounded-full bg-brand transition-all duration-300"
             style={{
               width: `${Math.round((answeredCount / Math.max(totalDrills, 1)) * 100)}%`
             }}
@@ -513,7 +515,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
         {drill && (
           <div
             ref={drillCardRef}
-            class="panel-xl space-y-5 p-6"
+            class="study-sheet space-y-5 p-6 sm:p-8"
           >
             <div class="flex items-center justify-between font-mono text-xs text-faint">
               <span>
@@ -525,19 +527,17 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
               </span>
             </div>
 
-            <p class="text-[1.06rem] leading-snug font-semibold text-strong">
+            <p class="font-display text-[1.2rem] leading-snug font-semibold text-strong">
               {drill.prompt}
             </p>
 
             {drill.sentence && (
-              <p class="voice-quote border border-line bg-bg font-medium">
-                {drill.sentence}
-              </p>
+              <p class="voice-quote font-medium">{drill.sentence}</p>
             )}
 
             {drill.type === "order" && drill.options ? (
               <div class="space-y-3">
-                <div class="flex min-h-12 flex-wrap items-center gap-1.5 rounded-lg border border-dashed border-control-border bg-bg p-2.5">
+                <div class="flex min-h-14 flex-wrap items-center gap-1.5 rounded-2xl border border-dashed border-control-border bg-bg p-3">
                   {currentOrder.length === 0 ? (
                     <span class="text-xs text-faint">
                       Toca las palabras en orden para armar la frase...
@@ -627,7 +627,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                   const selected = chosen === opt
                   const isRightOpt = opt === drill.answer
                   let cls =
-                    "border-control-border bg-bg text-body hover:border-accent-line hover:bg-raised hover:text-strong"
+                    "border-line bg-bg text-body hover:border-brand hover:bg-raised hover:text-strong"
                   if (chosen) {
                     if (isRightOpt) {
                       cls = "callout-ok text-strong font-semibold"
@@ -645,7 +645,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                       onClick={() =>
                         setAnswers((prev) => ({ ...prev, [drill.id]: opt }))
                       }
-                      class={`flex items-center gap-2.5 rounded-md border px-3.5 py-3 text-left text-[0.92rem] font-medium transition-colors ${cls}`}
+                      class={`flex items-center gap-2.5 rounded-xl border px-4 py-3.5 text-left text-[0.94rem] font-medium transition-colors ${cls}`}
                     >
                       <kbd class="kbd hidden sm:inline-flex">{optIdx + 1}</kbd>
                       <span>{opt}</span>
@@ -661,7 +661,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
             >
               {chosen && (
                 <div
-                  class={`flex items-start gap-2.5 p-4 text-[0.88rem] ${
+                  class={`flex items-start gap-2.5 p-4 text-[0.9rem] ${
                     isCorrect ? "callout-ok" : "callout-err"
                   }`}
                 >
@@ -734,7 +734,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
   return (
     <div
       ref={recallRef}
-      class="space-y-11"
+      class="space-y-12"
     >
       <section aria-label="Cómo nunca olvidarlo">
         <div class="section-head">
@@ -762,14 +762,14 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
           </button>
         </div>
 
-        <div class="callout-note space-y-2 p-5">
-          <p class="text-[1.02rem] font-semibold text-strong">
+        <div class="callout-note space-y-2.5 p-6">
+          <p class="font-display text-[1.12rem] font-semibold text-strong">
             {props.neverForget.mnemonicTitle}
           </p>
-          <p class="text-[0.94rem] leading-[1.7] text-body">
+          <p class="text-[0.95rem] leading-[1.74] text-body">
             {props.neverForget.mnemonicRule}
           </p>
-          <p class="pt-1 text-[0.875rem] text-muted">
+          <p class="pt-1 text-[0.9rem] text-muted">
             <strong class="font-semibold text-accent-strong">
               Ancla mental:{" "}
             </strong>
@@ -777,7 +777,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
           </p>
         </div>
 
-        <div class="mt-6">
+        <div class="mt-7">
           <p class="mb-2 text-xs font-medium text-muted">
             Responde en voz alta antes de tocar para revelar:
           </p>
@@ -794,19 +794,19 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                     type="button"
                     aria-expanded={open}
                     onClick={() => revealCard(i)}
-                    class="flex w-full items-start justify-between gap-4 rounded-lg px-3 py-2 text-left transition-colors hover:bg-panel"
+                    class="flex w-full items-start justify-between gap-4 rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-panel"
                   >
                     <div class="min-w-0 flex-1">
-                      <p class="text-[0.94rem] font-semibold text-strong">
+                      <p class="text-[0.96rem] font-semibold text-strong">
                         {card.front}
                       </p>
                       {open && (
-                        <p class="mt-2 text-[0.9rem] leading-relaxed text-ok">
+                        <p class="mt-2 text-[0.92rem] leading-relaxed font-medium text-ok">
                           {card.back}
                         </p>
                       )}
                     </div>
-                    <span class="shrink-0 font-mono text-xs text-accent">
+                    <span class="shrink-0 font-mono text-xs font-medium text-accent">
                       {open ? "Ocultar" : "Revelar →"}
                     </span>
                   </button>
@@ -839,13 +839,13 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                   type="button"
                   aria-pressed={checked}
                   onClick={() => toggleDailyHabit(habit.id)}
-                  class="flex w-full items-start gap-3.5 rounded-lg px-3 py-2 text-left transition-colors hover:bg-panel"
+                  class="flex w-full items-start gap-3.5 rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-panel"
                 >
                   <span
-                    class={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                    class={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                       checked
-                        ? "border-accent bg-accent text-accent-contrast"
-                        : "border-control-border bg-bg"
+                        ? "border-transparent bg-brand text-brand-ink"
+                        : "border-control-border bg-panel"
                     }`}
                   >
                     {checked && <Check class="h-3.5 w-3.5" />}
@@ -853,7 +853,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <span
-                        class={`text-[0.94rem] font-semibold ${
+                        class={`text-[0.95rem] font-semibold ${
                           checked ? "text-accent-strong" : "text-strong"
                         }`}
                       >
@@ -863,7 +863,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                         {habit.frequency}
                       </span>
                     </div>
-                    <p class="mt-0.5 text-[0.86rem] leading-relaxed text-muted">
+                    <p class="mt-0.5 text-[0.88rem] leading-relaxed text-muted">
                       {habit.action}
                     </p>
                   </div>
@@ -873,8 +873,8 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
           })}
         </ul>
 
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-          <p class="text-xs text-muted">
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+          <p class="text-sm text-muted">
             Marca esta lección al completar los retos y el patrón.
           </p>
           <button
@@ -889,8 +889,8 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
           >
             <CheckCircle2 class="h-4 w-4" />
             {completedModule
-              ? "Módulo completado"
-              : "Marcar módulo como completado"}
+              ? "Lección completada"
+              : "Marcar lección como completada"}
           </button>
         </div>
       </section>
