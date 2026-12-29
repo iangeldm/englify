@@ -36,7 +36,282 @@ interface NativePhrasePair {
   note: string
 }
 
+interface EverydayExpression {
+  es: string
+  en: string
+  alternatives?: string[]
+  esAliases?: string[]
+  enAliases?: string[]
+}
+
 const MAX_CHARS = 480
+
+/** Expresiones cotidianas verificadas para evitar traducciones literales o ruidosas. */
+const EVERYDAY_EXPRESSIONS: EverydayExpression[] = [
+  {
+    es: "Te extraño",
+    en: "I miss you",
+    alternatives: ["I really miss you", "I've been missing you"],
+    esAliases: ["te extrano", "te echo de menos", "te extraño mucho"]
+  },
+  {
+    es: "Te extraño mucho",
+    en: "I miss you so much",
+    alternatives: ["I really miss you", "I miss you a lot"],
+    esAliases: ["te extrano mucho", "te echo mucho de menos"]
+  },
+  {
+    es: "Te quiero",
+    en: "I love you",
+    alternatives: ["I care about you a lot"],
+    esAliases: ["te quiero mucho"]
+  },
+  {
+    es: "Te amo",
+    en: "I love you",
+    alternatives: ["I love you so much"]
+  },
+  {
+    es: "Mucho gusto",
+    en: "Nice to meet you",
+    alternatives: ["Pleased to meet you", "Good to meet you"],
+    esAliases: ["encantado de conocerte", "un gusto"]
+  },
+  {
+    es: "¿Cómo estás?",
+    en: "How are you doing?",
+    alternatives: ["How are you?", "How's it going?"],
+    esAliases: ["como estas", "que tal", "como te va"]
+  },
+  {
+    es: "Estoy bien, gracias",
+    en: "I'm doing well, thanks",
+    alternatives: ["I'm good, thanks", "I'm fine, thank you"]
+  },
+  {
+    es: "No pasa nada",
+    en: "No worries",
+    alternatives: ["It's all good", "Don't worry about it"],
+    esAliases: ["no hay problema", "tranquilo"]
+  },
+  {
+    es: "No importa",
+    en: "Never mind",
+    alternatives: ["It doesn't matter", "No big deal"],
+    esAliases: ["da igual", "me da igual"]
+  },
+  {
+    es: "Tengo hambre",
+    en: "I'm hungry",
+    alternatives: ["I'm starving"],
+    esAliases: ["tengo mucha hambre"]
+  },
+  {
+    es: "Tengo sed",
+    en: "I'm thirsty"
+  },
+  {
+    es: "Tengo sueño",
+    en: "I'm sleepy",
+    alternatives: ["I'm tired", "I need some sleep"],
+    esAliases: ["tengo sueno"]
+  },
+  {
+    es: "Tengo frío",
+    en: "I'm cold",
+    alternatives: ["I'm freezing"],
+    esAliases: ["tengo frio"]
+  },
+  {
+    es: "Tengo calor",
+    en: "I'm hot",
+    alternatives: ["I'm warm"]
+  },
+  {
+    es: "Tengo prisa",
+    en: "I'm in a hurry",
+    alternatives: ["I'm in a rush"]
+  },
+  {
+    es: "Tengo miedo",
+    en: "I'm scared",
+    alternatives: ["I'm afraid"]
+  },
+  {
+    es: "Tengo razón",
+    en: "I'm right"
+  },
+  {
+    es: "Tienes razón",
+    en: "You're right",
+    alternatives: ["Fair point", "You have a point"]
+  },
+  {
+    es: "Estoy cansado",
+    en: "I'm tired",
+    alternatives: ["I'm exhausted", "I'm beat"],
+    esAliases: ["estoy cansada", "estoy agotado", "estoy agotada"]
+  },
+  {
+    es: "Estoy ocupado",
+    en: "I'm busy",
+    alternatives: ["I'm tied up right now"],
+    esAliases: ["estoy ocupada"]
+  },
+  {
+    es: "Estoy en camino",
+    en: "I'm on my way",
+    alternatives: ["I'm heading over now"],
+    esAliases: ["ya voy en camino", "voy en camino"]
+  },
+  {
+    es: "Avísame cuando llegues",
+    en: "Let me know when you get there",
+    alternatives: ["Text me when you make it home"],
+    esAliases: ["avisame cuando llegues"]
+  },
+  {
+    es: "Cuídate mucho",
+    en: "Take good care of yourself",
+    alternatives: ["Take care", "Stay safe"],
+    esAliases: ["cuidate", "cuidate mucho"]
+  },
+  {
+    es: "Nos vemos luego",
+    en: "See you later",
+    alternatives: ["Catch you later", "See you soon"],
+    esAliases: ["hasta luego", "nos vemos pronto"]
+  },
+  {
+    es: "Hasta mañana",
+    en: "See you tomorrow",
+    esAliases: ["hasta manana", "nos vemos manana"]
+  },
+  {
+    es: "Que descanses",
+    en: "Get some rest",
+    alternatives: ["Sleep well", "Have a good night"]
+  },
+  {
+    es: "Buen provecho",
+    en: "Enjoy your meal",
+    alternatives: ["Enjoy your food"]
+  },
+  {
+    es: "Lo siento mucho",
+    en: "I'm really sorry",
+    alternatives: ["I'm so sorry", "My apologies"],
+    esAliases: ["lo siento", "perdon"]
+  },
+  {
+    es: "Disculpa la molestia",
+    en: "Sorry to bother you",
+    alternatives: ["Sorry for the trouble"]
+  },
+  {
+    es: "¿Me puedes ayudar?",
+    en: "Could you help me?",
+    alternatives: ["Can you give me a hand?"],
+    esAliases: ["puedes ayudarme"]
+  },
+  {
+    es: "No entiendo",
+    en: "I don't understand",
+    alternatives: ["I don't get it"],
+    esAliases: ["no lo entiendo"]
+  },
+  {
+    es: "¿Puedes repetir eso, por favor?",
+    en: "Could you say that again, please?",
+    alternatives: ["Could you repeat that, please?"],
+    esAliases: ["puedes repetir eso", "puedes repetir"]
+  },
+  {
+    es: "Más despacio, por favor",
+    en: "A bit slower, please",
+    alternatives: ["Could you speak more slowly, please?"]
+  },
+  {
+    es: "¿Cuánto cuesta esto?",
+    en: "How much is this?",
+    alternatives: ["How much does this cost?"],
+    esAliases: ["cuanto cuesta", "cuanto vale"]
+  },
+  {
+    es: "La cuenta, por favor",
+    en: "Could we get the check, please?",
+    alternatives: ["The bill, please"]
+  },
+  {
+    es: "¿Dónde está el baño?",
+    en: "Where's the restroom?",
+    alternatives: ["Where is the bathroom?"]
+  },
+  {
+    es: "Me encanta",
+    en: "I love it",
+    alternatives: ["I'm really into it"]
+  },
+  {
+    es: "Qué lástima",
+    en: "What a shame",
+    alternatives: ["That's too bad", "That's a pity"]
+  },
+  {
+    es: "No tengo ni idea",
+    en: "I have no idea",
+    alternatives: ["Beats me", "I'm not sure at all"],
+    esAliases: ["no tengo idea", "ni idea"]
+  },
+  {
+    es: "Vale la pena",
+    en: "It's worth it",
+    alternatives: ["It's totally worth it"]
+  },
+  {
+    es: "Con mucho gusto",
+    en: "My pleasure",
+    alternatives: ["Happy to help", "You're very welcome"],
+    esAliases: ["con gusto"]
+  },
+  {
+    es: "De nada",
+    en: "You're welcome",
+    alternatives: ["No problem", "Anytime"]
+  },
+  {
+    es: "Por supuesto",
+    en: "Of course",
+    alternatives: ["Absolutely", "Sure thing"]
+  },
+  {
+    es: "¡Buena suerte!",
+    en: "Good luck!",
+    alternatives: ["Best of luck!", "Fingers crossed!"]
+  },
+  {
+    es: "¡Felicidades!",
+    en: "Congratulations!",
+    alternatives: ["Congrats!"],
+    esAliases: ["felicitaciones"]
+  },
+  {
+    es: "¡Buen viaje!",
+    en: "Have a safe trip!",
+    alternatives: ["Safe travels!"]
+  },
+  {
+    es: "Qué buena idea",
+    en: "What a great idea",
+    alternatives: ["That's a great idea", "Sounds like a plan"]
+  },
+  {
+    es: "Tiene sentido",
+    en: "That makes sense",
+    alternatives: ["Makes total sense"],
+    esAliases: ["tiene mucho sentido"]
+  }
+]
 
 const NATIVE_PHRASES: NativePhrasePair[] = [
   {
@@ -130,6 +405,24 @@ const NATIVE_PHRASES: NativePhrasePair[] = [
     native: "That makes sense, let's do it your way.",
     casual: "Fair enough, let's roll with your idea.",
     note: "Nunca digas 'it has sense' — siempre es 'it makes sense'."
+  },
+  {
+    id: "np-11",
+    category: "diario",
+    es: "Te extraño muchísimo, tenemos que ponernos al día pronto.",
+    literal: "I strange you very much, we have to put us up to date soon.",
+    native: "I miss you so much—we need to catch up soon.",
+    casual: "Miss you tons! Let's catch up real soon.",
+    note: "'Extrañar' a alguien siempre es 'miss', nunca 'strange'."
+  },
+  {
+    id: "np-12",
+    category: "trabajo",
+    es: "Déjame revisarlo y te confirmo antes de las cinco.",
+    literal: "Let me revise it and I confirm you before five.",
+    native: "Let me look into it and I'll get back to you before five.",
+    casual: "Let me check on that and I'll circle back before five.",
+    note: "'Get back to you' es la frase real para 'te respondo luego'."
   }
 ]
 
@@ -141,11 +434,168 @@ const CATEGORY_TABS = [
   { key: "reacciones", label: "Reacciones" }
 ] as const
 
+function normalizeQuery(input: string): string {
+  return input
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[¿¡?!.,;:"'()—–-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase()
+}
+
+function decodeHtmlEntities(text: string): string {
+  return text
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
+function isReasonableTranslation(source: string, candidate: string): boolean {
+  const cleanOut = candidate.trim()
+  if (!cleanOut) return false
+  if (
+    /MYMEMORY WARNING|QUERY LENGTH LIMIT|PLEASE SELECT TWO DISTINCT/i.test(
+      cleanOut
+    )
+  ) {
+    return false
+  }
+  const srcWords = source.trim().split(/\s+/).filter(Boolean).length
+  const outWords = cleanOut.split(/\s+/).filter(Boolean).length
+  const maxAllowedWords = Math.max(srcWords * 3 + 3, 9)
+  return outWords <= maxAllowedWords
+}
+
+async function translateWithGoogle(
+  text: string,
+  dir: "es-en" | "en-es",
+  signal: AbortSignal
+): Promise<{ text: string; alternatives: string[] }> {
+  const sl = dir === "es-en" ? "es" : "en"
+  const tl = dir === "es-en" ? "en" : "es"
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&dt=at&q=${encodeURIComponent(
+    text
+  )}`
+
+  const res = await fetch(url, {
+    signal,
+    referrerPolicy: "no-referrer"
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+
+  const data = (await res.json()) as unknown[]
+  const segments = Array.isArray(data[0]) ? data[0] : []
+  const translated = decodeHtmlEntities(
+    segments
+      .map((seg) =>
+        Array.isArray(seg) && typeof seg[0] === "string" ? seg[0] : ""
+      )
+      .join("")
+  )
+
+  if (!translated || !isReasonableTranslation(text, translated)) {
+    throw new Error("Empty or noisy Google translation")
+  }
+
+  const alts: string[] = []
+  const seen = new Set<string>([normalizeQuery(translated)])
+  const rawAlts = Array.isArray(data[5]) ? data[5] : []
+  for (const block of rawAlts) {
+    if (!Array.isArray(block) || !Array.isArray(block[2])) continue
+    for (const option of block[2]) {
+      if (!Array.isArray(option) || typeof option[0] !== "string") continue
+      const candidate = decodeHtmlEntities(option[0])
+      const key = normalizeQuery(candidate)
+      if (
+        candidate &&
+        key &&
+        !seen.has(key) &&
+        isReasonableTranslation(text, candidate)
+      ) {
+        seen.add(key)
+        alts.push(candidate)
+        if (alts.length >= 3) break
+      }
+    }
+    if (alts.length >= 3) break
+  }
+
+  return { text: translated, alternatives: alts }
+}
+
+async function translateWithMyMemoryFallback(
+  text: string,
+  dir: "es-en" | "en-es",
+  signal: AbortSignal
+): Promise<{ text: string; alternatives: string[] }> {
+  const langpair = dir === "es-en" ? "es|en" : "en|es"
+  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
+    text
+  )}&langpair=${langpair}&mt=1`
+  const res = await fetch(url, { signal })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+
+  const data = (await res.json()) as {
+    responseStatus?: number | string
+    responseData?: { translatedText?: string }
+    matches?: Array<{
+      translation?: string
+      quality?: number | string
+      match?: number
+      "created-by"?: string
+    }>
+  }
+
+  const apiStatus = Number(data.responseStatus ?? 200)
+  const matches = Array.isArray(data.matches) ? data.matches : []
+
+  // Priorizar traducción neuronal MT limpia sobre entradas comunitarias sin verificar.
+  const mtMatch = matches.find(
+    (m) =>
+      m["created-by"] === "MT!" &&
+      typeof m.translation === "string" &&
+      isReasonableTranslation(text, decodeHtmlEntities(m.translation))
+  )
+
+  const highQualityMatch = matches
+    .filter(
+      (m) =>
+        typeof m.translation === "string" &&
+        Number(m.quality ?? 0) >= 70 &&
+        Number(m.match ?? 0) >= 0.85 &&
+        isReasonableTranslation(text, decodeHtmlEntities(m.translation))
+    )
+    .sort((a, b) => Number(b.match ?? 0) - Number(a.match ?? 0))[0]
+
+  const primaryRaw =
+    mtMatch?.translation ??
+    highQualityMatch?.translation ??
+    data.responseData?.translatedText ??
+    ""
+  const out = decodeHtmlEntities(primaryRaw)
+
+  if (apiStatus !== 200 || !isReasonableTranslation(text, out)) {
+    throw new Error(
+      "El servicio de traducción alcanzó su límite temporal. Intenta de nuevo en unos momentos."
+    )
+  }
+
+  return { text: out, alternatives: [] }
+}
+
 export default function NativeTranslator({ entries }: Props) {
   const [direction, setDirection] = useState<"es-en" | "en-es">("es-en")
   // Arranca con una frase curada local para no disparar peticiones externas al abrir la página.
   const [sourceText, setSourceText] = useState(NATIVE_PHRASES[3].es)
   const [translatedText, setTranslatedText] = useState(NATIVE_PHRASES[3].native)
+  const [alternatives, setAlternatives] = useState<string[]>([
+    NATIVE_PHRASES[3].casual
+  ])
   const [status, setStatus] = useState<
     "idle" | "loading" | "online" | "local" | "error"
   >("local")
@@ -205,25 +655,55 @@ export default function NativeTranslator({ entries }: Props) {
   const findLocalMatch = (
     text: string,
     dir: "es-en" | "en-es"
-  ): string | null => {
-    const q = text.trim().toLowerCase()
+  ): { text: string; alternatives: string[] } | null => {
+    const q = normalizeQuery(text)
     if (!q) return null
+
+    const exprHit = EVERYDAY_EXPRESSIONS.find((item) => {
+      if (dir === "es-en") {
+        return (
+          normalizeQuery(item.es) === q ||
+          (item.esAliases?.some((a) => normalizeQuery(a) === q) ?? false)
+        )
+      }
+      return (
+        normalizeQuery(item.en) === q ||
+        (item.enAliases?.some((a) => normalizeQuery(a) === q) ?? false) ||
+        (item.alternatives?.some((a) => normalizeQuery(a) === q) ?? false)
+      )
+    })
+    if (exprHit) {
+      return dir === "es-en"
+        ? { text: exprHit.en, alternatives: exprHit.alternatives ?? [] }
+        : { text: exprHit.es, alternatives: [] }
+    }
+
     const phraseHit = NATIVE_PHRASES.find(
       (p) =>
-        p.es.toLowerCase() === q ||
-        p.native.toLowerCase() === q ||
-        p.casual.toLowerCase() === q
+        normalizeQuery(p.es) === q ||
+        normalizeQuery(p.native) === q ||
+        normalizeQuery(p.casual) === q
     )
     if (phraseHit) {
-      return dir === "es-en" ? phraseHit.native : phraseHit.es
+      return dir === "es-en"
+        ? { text: phraseHit.native, alternatives: [phraseHit.casual] }
+        : { text: phraseHit.es, alternatives: [] }
     }
+
     const dictHit = entries.find((e) => {
-      const cleanTerm = e.term.split("(")[0].split("·")[0].trim().toLowerCase()
-      return cleanTerm === q || e.es.toLowerCase() === q
+      const cleanTerm = normalizeQuery(e.term.split("(")[0].split("·")[0])
+      const cleanEs = normalizeQuery(e.es.split("/")[0].split("(")[0])
+      return (
+        (dir === "en-es" && cleanTerm === q) ||
+        (dir === "es-en" && cleanEs === q)
+      )
     })
     if (dictHit) {
-      return dir === "es-en" ? dictHit.term : dictHit.es
+      return dir === "es-en"
+        ? { text: dictHit.term, alternatives: [] }
+        : { text: dictHit.es, alternatives: [] }
     }
+
     return null
   }
 
@@ -231,6 +711,7 @@ export default function NativeTranslator({ entries }: Props) {
     const clean = text.trim().slice(0, MAX_CHARS)
     if (!clean) {
       setTranslatedText("")
+      setAlternatives([])
       setErrorDetail(null)
       setStatus("idle")
       return
@@ -241,7 +722,8 @@ export default function NativeTranslator({ entries }: Props) {
 
     const localHit = findLocalMatch(clean, dir)
     if (localHit) {
-      setTranslatedText(localHit)
+      setTranslatedText(localHit.text)
+      setAlternatives(localHit.alternatives)
       setStatus("local")
       return
     }
@@ -251,37 +733,26 @@ export default function NativeTranslator({ entries }: Props) {
     abortRef.current = controller
     setStatus("loading")
 
-    const langpair = dir === "es-en" ? "es|en" : "en|es"
-
     try {
-      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
-        clean
-      )}&langpair=${langpair}`
-      const res = await fetch(url, { signal: controller.signal })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-
-      const data = (await res.json()) as {
-        responseStatus?: number | string
-        responseData?: { translatedText?: string }
-      }
-
-      const out = data.responseData?.translatedText?.trim() ?? ""
-      const apiStatus = Number(data.responseStatus ?? 200)
-      if (
-        apiStatus !== 200 ||
-        !out ||
-        /MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(out)
-      ) {
-        throw new Error(
-          "El servicio gratuito de traducción alcanzó su límite temporal. Intenta de nuevo en unos minutos o usa las frases locales."
+      let result: { text: string; alternatives: string[] }
+      try {
+        result = await translateWithGoogle(clean, dir, controller.signal)
+      } catch (googleErr) {
+        if ((googleErr as Error).name === "AbortError") throw googleErr
+        result = await translateWithMyMemoryFallback(
+          clean,
+          dir,
+          controller.signal
         )
       }
 
-      setTranslatedText(out)
+      setTranslatedText(result.text)
+      setAlternatives(result.alternatives)
       setStatus("online")
     } catch (err) {
       if ((err as Error).name === "AbortError") return
       setTranslatedText("")
+      setAlternatives([])
       setStatus("error")
       setErrorDetail(
         err instanceof Error && err.message.includes("límite")
@@ -298,7 +769,7 @@ export default function NativeTranslator({ entries }: Props) {
     }
     const timer = window.setTimeout(() => {
       void runTranslate(sourceText, direction)
-    }, 450)
+    }, 380)
     return () => window.clearTimeout(timer)
   }, [sourceText, direction])
 
@@ -309,6 +780,7 @@ export default function NativeTranslator({ entries }: Props) {
     const nextSource = hasValidTarget ? translatedText : sourceText
     setDirection(nextDir)
     setTranslatedText("")
+    setAlternatives([])
     setErrorDetail(null)
     setSourceText(nextSource)
   }
@@ -362,11 +834,11 @@ export default function NativeTranslator({ entries }: Props) {
     <div class="mx-auto max-w-[58rem] space-y-8">
       <header class="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-end">
         <div>
-          <h1 class="text-[1.75rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2rem]">
+          <h1 class="font-display text-[1.85rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2.15rem]">
             Traductor EN ↔ ES
           </h1>
           <p class="mt-1.5 text-sm text-muted">
-            Traduce frases, escucha en inglés real (
+            Traduce frases con precisión natural, escucha en inglés real (
             {accent === "en-US" ? "US" : "UK"}) y detecta modismos de tu
             diccionario.
           </p>
@@ -439,10 +911,10 @@ export default function NativeTranslator({ entries }: Props) {
                 </span>
               )}
               {status === "online" && (
-                <span class="text-ok">Motor en línea · EN/ES</span>
+                <span class="text-ok">Motor neuronal · EN/ES</span>
               )}
               {status === "local" && (
-                <span class="text-ok">Frase curada local</span>
+                <span class="text-ok">Expresión verificada local</span>
               )}
               {status === "error" && (
                 <span class="text-err">Sin respuesta del servidor</span>
@@ -450,7 +922,7 @@ export default function NativeTranslator({ entries }: Props) {
             </div>
           </div>
 
-          <div class="panel-xl grid divide-y divide-line overflow-hidden lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <div class="study-sheet grid divide-y divide-line overflow-hidden lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             {/* Entrada */}
             <div class="flex flex-col justify-between bg-bg p-5">
               <div>
@@ -469,6 +941,7 @@ export default function NativeTranslator({ entries }: Props) {
                       onClick={() => {
                         setSourceText("")
                         setTranslatedText("")
+                        setAlternatives([])
                         setErrorDetail(null)
                         setStatus("idle")
                       }}
@@ -581,9 +1054,44 @@ export default function NativeTranslator({ entries }: Props) {
                       </button>
                     </div>
                   ) : translatedText ? (
-                    <p class="text-[1.08rem] leading-[1.68] font-medium text-strong">
-                      {translatedText}
-                    </p>
+                    <div class="space-y-4">
+                      <p class="text-[1.1rem] leading-[1.68] font-medium text-strong">
+                        {translatedText}
+                      </p>
+
+                      {alternatives.length > 0 && (
+                        <div class="space-y-1.5 border-t border-line-soft pt-3">
+                          <span class="block text-[11px] font-medium text-faint">
+                            También puedes decirlo así:
+                          </span>
+                          <div class="flex flex-wrap gap-1.5">
+                            {alternatives.map((alt) => (
+                              <button
+                                key={alt}
+                                type="button"
+                                onClick={() => {
+                                  const prev = translatedText
+                                  setTranslatedText(alt)
+                                  setAlternatives((list) => [
+                                    prev,
+                                    ...list.filter((item) => item !== alt)
+                                  ])
+                                  if (direction === "es-en") {
+                                    speakEnglish(alt, { accent, rate: 1 })
+                                  }
+                                }}
+                                class="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3 py-1 text-xs font-medium text-body transition-colors hover:border-brand hover:text-strong"
+                              >
+                                {direction === "es-en" && (
+                                  <Volume2 class="h-3 w-3 text-accent" />
+                                )}
+                                <span>{alt}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   ) : (
                     <p class="text-[1.05rem] text-faint">
                       La traducción aparecerá aquí al instante...
@@ -734,6 +1242,7 @@ export default function NativeTranslator({ entries }: Props) {
                         setDirection("es-en")
                         setSourceText(p.es)
                         setTranslatedText(p.native)
+                        setAlternatives([p.casual])
                         setStatus("local")
                         setErrorDetail(null)
                         setViewTab("translator")
