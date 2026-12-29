@@ -2,43 +2,58 @@
 import { ArrowRight } from "@lucide/astro"
 import { STUDY_MODULES } from "@/features/modules/data"
 import { CEFR_COLOR_VAR, CEFR_LEVELS } from "@/libs/cefr"
+
+const studyModules = STUDY_MODULES.filter(
+  (m) => m.slug !== "how-to-never-forget"
+)
 ---
 
-<section class="border-t border-line py-16 lg:py-20">
-  <div class="mx-auto w-full max-w-[76rem] px-4 sm:px-6">
-    <div class="section-head">
-      <h2 class="text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.03em] text-strong">
-        Mapa CEFR A1 → C2
-      </h2>
-      <span class="section-head-rule"></span>
-      <span class="section-head-meta">6 niveles progresivos</span>
+<section class="border-t border-line bg-panel py-16 lg:py-22">
+  <div class="mx-auto w-full max-w-[68rem] px-4 sm:px-6">
+    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div>
+        <h2 class="font-display text-[clamp(1.65rem,3vw,2.15rem)] leading-tight font-semibold tracking-[-0.028em] text-strong">
+          Un camino claro de A1 a C2
+        </h2>
+        <p class="mt-2 max-w-[54ch] text-[0.96rem] leading-relaxed text-muted">
+          Seis niveles ordenados para avanzar sin saltos bruscos, desde
+          cimientos cotidianos hasta matices de inglés hablado real.
+        </p>
+      </div>
+      <a
+        href="/dashboard/modules"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+      >
+        <span>Ver los {studyModules.length} módulos</span>
+        <ArrowRight class="h-4 w-4" />
+      </a>
     </div>
 
-    <ol class="strip-list mt-6">
+    <ol class="strip-list mt-8">
       {CEFR_LEVELS.map((item) => {
-        const count = STUDY_MODULES.filter((m) => m.level === item.level).length
+        const count = studyModules.filter((m) => m.level === item.level).length
         return (
           <li class="strip-row">
             <a
               href={`/dashboard/modules?level=${item.level}`}
-              class="group grid grid-cols-1 items-baseline gap-2 rounded-lg px-3 py-2 transition-colors hover:bg-panel sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:gap-6"
+              class="group grid grid-cols-1 items-baseline gap-2 rounded-xl px-3 py-2 transition-colors hover:bg-bg sm:grid-cols-[13rem_minmax(0,1fr)_auto] sm:gap-6"
             >
-              <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-3">
                 <span
                   class="cefr-badge"
                   style={`--level-color: ${CEFR_COLOR_VAR[item.level]}`}
                 >
                   {item.level}
                 </span>
-                <span class="text-[0.96rem] font-semibold text-strong group-hover:text-accent">
+                <span class="text-[0.98rem] font-semibold text-strong group-hover:text-accent">
                   {item.name}
                 </span>
               </div>
-              <p class="text-[0.9rem] leading-relaxed text-muted">
+              <p class="text-[0.93rem] leading-relaxed text-muted">
                 {item.focus}
               </p>
               <span class="inline-flex items-center gap-2 font-mono text-xs text-faint">
-                <span>{count} módulos</span>
+                <span>{count} lecciones</span>
                 <ArrowRight class="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
               </span>
             </a>
