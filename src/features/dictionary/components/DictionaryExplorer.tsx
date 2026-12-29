@@ -288,7 +288,7 @@ export default function DictionaryExplorer({ entries }: Props) {
                         </div>
                         <p
                           class={`mt-0.5 truncate text-xs ${
-                            isSelected ? "text-brand-ink/80" : "text-muted"
+                            isSelected ? "text-brand-ink/90" : "text-muted"
                           }`}
                         >
                           {entry.es}
@@ -297,7 +297,7 @@ export default function DictionaryExplorer({ entries }: Props) {
                       <span
                         class={
                           isSelected
-                            ? "shrink-0 rounded-full bg-brand-ink/12 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-ink"
+                            ? "shrink-0 rounded-full bg-brand-ink/20 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-ink"
                             : "cefr-badge shrink-0"
                         }
                         style={

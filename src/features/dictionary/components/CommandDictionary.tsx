@@ -264,7 +264,7 @@ export default function CommandDictionary({ entries }: Props) {
                       <div
                         class={`truncate text-xs ${
                           idx === activeIndex
-                            ? "text-brand-ink/80"
+                            ? "text-brand-ink/90"
                             : "text-muted"
                         }`}
                       >
@@ -274,7 +274,7 @@ export default function CommandDictionary({ entries }: Props) {
                     <span
                       class={
                         idx === activeIndex
-                          ? "shrink-0 rounded-full bg-brand-ink/12 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-ink"
+                          ? "shrink-0 rounded-full bg-brand-ink/20 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-ink"
                           : "cefr-badge shrink-0"
                       }
                       style={

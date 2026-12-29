@@ -190,7 +190,7 @@ export default function ModuleCatalog({ modules }: Props) {
                 </span>
                 <span
                   class={`font-mono text-[11px] ${
-                    active ? "text-brand-ink/75" : "text-faint"
+                    active ? "text-brand-ink/90" : "text-faint"
                   }`}
                 >
                   {lvlDone}/{lvlMods.length}
@@ -212,7 +212,7 @@ export default function ModuleCatalog({ modules }: Props) {
             <span>Todos</span>
             <span
               class={`font-mono text-[11px] ${
-                effectiveLevel === "ALL" ? "text-brand-ink/75" : "text-faint"
+                effectiveLevel === "ALL" ? "text-brand-ink/90" : "text-faint"
               }`}
             >
               {studyModules.length}

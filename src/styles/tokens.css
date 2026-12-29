@@ -27,10 +27,10 @@
   --text-muted: #56506e;
   --text-faint: #676080;
 
-  /* Color principal de marca (morado #b49cff) y tinta accesible sobre papel claro. */
+  /* Color principal de marca (morado #b49cff) con texto e iconos en blanco puro. */
   --brand: #b49cff;
   --brand-hover: #a285ff;
-  --brand-ink: #171326;
+  --brand-ink: #ffffff;
 
   /* Roles semánticos de texto (todos ≥ 5.5:1 sobre #ffffff y #f7f6fb). */
   --syn-violet: #583eb5;
@@ -44,7 +44,7 @@
   --accent: var(--syn-violet);
   --accent-strong: #3e288c;
   --accent-hover: #a285ff;
-  --accent-contrast: #171326;
+  --accent-contrast: #ffffff;
 
   /* Sombras suaves tintadas de tinta (nunca negro duro). */
   --shadow-xs: 0 1px 2px rgb(23 19 38 / 0.04);
@@ -80,10 +80,10 @@
   --text-muted: #aaa3c4;
   --text-faint: #928ab0;
 
-  /* Marca principal morado #b49cff (7.8:1 AAA directamente sobre fondo nocturno). */
+  /* Marca principal morado #b49cff con texto e iconos en blanco puro. */
   --brand: #b49cff;
   --brand-hover: #c7b5ff;
-  --brand-ink: #171326;
+  --brand-ink: #ffffff;
 
   /* Roles semánticos en noche (todos ≥ 5.5:1 sobre --bg). */
   --syn-violet: #b49cff;
@@ -96,7 +96,7 @@
   --accent: var(--brand);
   --accent-strong: #e2d8ff;
   --accent-hover: #c7b5ff;
-  --accent-contrast: #171326;
+  --accent-contrast: #ffffff;
 
   --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.28);
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.35), 0 8px 20px -10px rgb(0 0 0 / 0.55);

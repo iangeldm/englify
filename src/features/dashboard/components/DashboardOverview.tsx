@@ -365,7 +365,7 @@ export default function DashboardOverview({ modules }: Props) {
                 </span>
                 <span
                   class={`font-mono text-[11px] ${
-                    active ? "text-brand-ink/80" : "text-faint"
+                    active ? "text-brand-ink/90" : "text-faint"
                   }`}
                 >
                   {doneCount}/{levelMods.length}
