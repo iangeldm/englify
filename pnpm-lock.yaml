@@ -169,12 +169,18 @@ importers:
       '@astrojs/preact':
         specifier: ^6.1.7
         version: 6.1.7(@babel/core@7.29.21)(preact@11.3.0)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+      '@fontsource-variable/bricolage-grotesque':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource-variable/jetbrains-mono':
         specifier: ^6.0.0
         version: 6.0.0
       '@fontsource-variable/onest':
         specifier: ^6.0.0
         version: 6.0.0
+      '@fontsource-variable/schibsted-grotesk':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@lucide/astro':
         specifier: ^1.96.0
         version: 1.96.0(astro@7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(jiti@2.7.0)(yaml@2.9.1))
@@ -702,11 +708,17 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
+  '@fontsource-variable/bricolage-grotesque@6.0.1':
+    resolution: {integrity: sha512-329Nr6FZzTYvsL07LhjmZIGAgT+ep3sDwHl1OAIyYPZ8HN7SAWDSIJili++NNrrNRYxFGKhnTHHq5lbvlOvYRA==}
+
   '@fontsource-variable/jetbrains-mono@6.0.0':
     resolution: {integrity: sha512-AT+eaG6UbSPcSRfaavnNI7qQMYWUW8lZEOM88VXM5LnTjCyIcLEkQvq8SK2/tvMpSUnBB3m40Ac6WoqhVR4eXg==}
 
   '@fontsource-variable/onest@6.0.0':
     resolution: {integrity: sha512-C6z7s2ppDb5LswVFjhdGD5tfd39xLfPnLLTKo9fG6ZaLdGjPt7CZde/bfDOFJnHNScr9klWuMW0GwN9bodgw6Q==}
+
+  '@fontsource-variable/schibsted-grotesk@6.0.1':
+    resolution: {integrity: sha512-zFRV+tYg8CNX9I22UvAG/RGOj+oeobfH2DeyVcyoDWvsiXXjpPx/hs0glx5LDWc3kAB99RvncrB5gG2yJfv+pw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3483,9 +3495,13 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
+  '@fontsource-variable/bricolage-grotesque@6.0.1': {}
+
   '@fontsource-variable/jetbrains-mono@6.0.0': {}
 
   '@fontsource-variable/onest@6.0.0': {}
+
+  '@fontsource-variable/schibsted-grotesk@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

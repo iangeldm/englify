@@ -157,7 +157,7 @@ export const SITE = {
     classification: "Education",
     priceRange: null as string | null,
 
-    themeColor: { light: "#fbfbfd", dark: "#131318" },
+    themeColor: { light: "#f7f6fb", dark: "#12101a" },
     manifestCategories: ["education", "reference", "productivity"],
 
     areaServed: null as Array<{ type: string; name: string }> | null

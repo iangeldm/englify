@@ -1,4 +1,4 @@
-/* Base: lienzo, tipografía legible, scrollbars, foco accesible y prosa editorial. */
+/* Base: papel mineral, tipografía de estudio, foco accesible y prosa de cuaderno. */
 
 @view-transition {
   navigation: auto;
@@ -29,21 +29,28 @@
     color: var(--text);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.68;
     font-synthesis: none;
     caret-color: var(--accent);
     text-rendering: optimizeLegibility;
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    letter-spacing: -0.026em;
+    color: var(--text-strong);
+    text-wrap: balance;
+  }
+
   h3,
   h4,
   h5,
   h6 {
     font-family: var(--font-sans);
-    font-weight: 650;
-    letter-spacing: -0.022em;
+    font-weight: 640;
+    letter-spacing: -0.015em;
     color: var(--text-strong);
     text-wrap: balance;
   }
@@ -84,13 +91,6 @@
     border-radius: var(--radius-sm);
   }
 
-  /* Contraste de foco dedicado sobre el sidebar morado en modo claro. */
-  .app-sidebar a:focus-visible,
-  .app-sidebar button:focus-visible,
-  .app-sidebar summary:focus-visible {
-    outline-color: var(--sidebar-ring);
-  }
-
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -107,12 +107,11 @@
   }
 }
 
-/* Prosa editorial de lecciones — limpia, aireada, sin jaulas de cuadros. */
+/* Prosa de cuaderno de estudio — ritmo calmado, contraste limpio, sin bloques técnicos. */
 .englify-prose {
-  font-size: 1.0125rem;
-  line-height: 1.78;
+  font-size: 1.035rem;
+  line-height: 1.82;
   color: var(--text);
-  font-feature-settings: "ss01";
 }
 
 .englify-prose > * {
@@ -125,13 +124,14 @@
 }
 
 .englify-prose h2 {
-  font-size: 1.32rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
   font-weight: 650;
   letter-spacing: -0.024em;
-  line-height: 1.25;
+  line-height: 1.24;
   color: var(--text-strong);
-  margin-top: 2.4rem;
-  margin-bottom: 0.8rem;
+  margin-top: 2.6rem;
+  margin-bottom: 0.75rem;
 }
 
 .englify-prose h2:first-child {
@@ -139,16 +139,16 @@
 }
 
 .englify-prose h3 {
-  font-size: 1.0625rem;
-  font-weight: 620;
-  letter-spacing: -0.014em;
+  font-size: 1.08rem;
+  font-weight: 640;
+  letter-spacing: -0.012em;
   color: var(--text-strong);
-  margin-top: 1.85rem;
-  margin-bottom: 0.55rem;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
 }
 
 .englify-prose p {
-  margin-bottom: 1.05rem;
+  margin-bottom: 1.1rem;
 }
 
 .englify-prose p:last-child {
@@ -157,8 +157,8 @@
 
 .englify-prose ul,
 .englify-prose ol {
-  margin-bottom: 1.25rem;
-  padding-left: 1.3rem;
+  margin-bottom: 1.35rem;
+  padding-left: 1.35rem;
 }
 
 .englify-prose ul {
@@ -170,7 +170,7 @@
 }
 
 .englify-prose li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
 }
 
 .englify-prose li::marker {
@@ -178,14 +178,15 @@
 }
 
 .englify-prose strong {
-  font-weight: 620;
+  font-weight: 650;
   color: var(--text-strong);
 }
 
 .englify-prose a {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--accent) 42%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--brand) 70%, transparent);
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
   transition: text-decoration-color var(--dur-fast) var(--ease-out);
 }
@@ -196,35 +197,36 @@
 
 .englify-prose code {
   font-family: var(--font-mono);
-  font-size: 0.86em;
-  padding: 0.12em 0.4em;
+  font-size: 0.85em;
+  padding: 0.14em 0.44em;
   border-radius: var(--radius-sm);
   background-color: var(--bg-raised);
-  color: var(--syn-green);
+  color: var(--accent-strong);
 }
 
 .englify-prose pre {
-  margin: 1.4rem 0;
-  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.3rem;
   border-radius: var(--radius-lg);
   background-color: var(--bg-code);
+  border: 1px solid var(--line-soft);
   overflow-x: auto;
   font-size: 0.875rem;
-  line-height: 1.7;
+  line-height: 1.72;
 }
 
 .englify-prose pre code {
   padding: 0;
   background: transparent;
-  color: var(--text);
+  color: var(--text-strong);
 }
 
-/* Tablas editoriales con scroll horizontal seguro en cualquier ancho de pantalla. */
+/* Tablas limpias de cuaderno con desplazamiento horizontal seguro. */
 .englify-prose table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.6rem 0;
-  font-size: 0.9375rem;
+  margin: 1.75rem 0;
+  font-size: 0.94rem;
   display: block;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -237,17 +239,17 @@
 
 .englify-prose thead th {
   font-size: 0.78rem;
-  font-weight: 620;
-  letter-spacing: 0.02em;
+  font-weight: 640;
+  letter-spacing: 0.015em;
   color: var(--text-faint);
   text-align: left;
-  padding: 0.65rem 1.15rem 0.65rem 0;
+  padding: 0.7rem 1.25rem 0.7rem 0;
   border-bottom: 1px solid var(--line-strong);
   white-space: nowrap;
 }
 
 .englify-prose tbody td {
-  padding: 0.85rem 1.15rem 0.85rem 0;
+  padding: 0.9rem 1.25rem 0.9rem 0;
   border-bottom: 1px solid var(--line-soft);
   vertical-align: top;
 }
@@ -257,17 +259,18 @@
 }
 
 .englify-prose tbody td:first-child {
-  font-weight: 560;
+  font-weight: 600;
   color: var(--text-strong);
 }
 
 .englify-prose blockquote {
-  margin: 1.5rem 0;
-  padding: 1rem 1.25rem;
+  margin: 1.65rem 0;
+  padding: 1.15rem 1.35rem;
   border-radius: var(--radius-lg);
-  background-color: color-mix(in oklab, var(--accent) 8%, var(--bg));
+  background-color: var(--brand-wash);
+  border: 1px solid var(--accent-line);
   color: var(--text);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
 }
 
 .englify-prose blockquote strong {
