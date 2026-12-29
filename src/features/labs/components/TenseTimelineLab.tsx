@@ -153,11 +153,11 @@ export default function TenseTimelineLab({ preset }: Props) {
             />
             <div
               ref={spanRef}
-              class="absolute top-1/2 h-4 -translate-y-1/2 rounded-full bg-accent"
+              class="absolute top-1/2 h-4 -translate-y-1/2 rounded-full bg-brand"
               style={{
                 left: `${active.leftPct}%`,
                 width: `${active.widthPct}%`,
-                opacity: 0.82
+                opacity: 0.9
               }}
             />
           </div>

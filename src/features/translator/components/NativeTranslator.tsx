@@ -410,7 +410,7 @@ export default function NativeTranslator({ entries }: Props) {
         >
           <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-              <span class="rounded-md bg-active px-2.5 py-1 text-xs font-semibold text-accent-strong">
+              <span class="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-brand-ink">
                 {direction === "es-en" ? "Español" : "Inglés"}
               </span>
               <button
@@ -422,7 +422,7 @@ export default function NativeTranslator({ entries }: Props) {
               >
                 <ArrowLeftRight class="h-3.5 w-3.5 text-accent" />
               </button>
-              <span class="rounded-md bg-panel px-2.5 py-1 text-xs font-semibold text-strong">
+              <span class="rounded-full border border-line bg-panel px-3 py-1 text-xs font-semibold text-strong">
                 {direction === "es-en" ? "Inglés" : "Español"}
               </span>
             </div>

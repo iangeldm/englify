@@ -263,9 +263,9 @@ export default function DictionaryExplorer({ entries }: Props) {
                       type="button"
                       aria-current={isSelected ? "true" : undefined}
                       onClick={() => handleSelectEntry(entry.id)}
-                      class={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left transition-colors ${
+                      class={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
                         isSelected
-                          ? "bg-active text-accent-strong"
+                          ? "bg-brand font-semibold text-brand-ink"
                           : "hover:bg-panel"
                       }`}
                     >
@@ -273,22 +273,38 @@ export default function DictionaryExplorer({ entries }: Props) {
                         <div class="flex items-center gap-2">
                           <span
                             class={`truncate text-[0.94rem] font-semibold ${
-                              isSelected ? "text-accent-strong" : "text-strong"
+                              isSelected ? "text-brand-ink" : "text-strong"
                             }`}
                           >
                             {entry.term}
                           </span>
                           {isSaved && (
-                            <BookmarkCheck class="h-3.5 w-3.5 shrink-0 text-ok" />
+                            <BookmarkCheck
+                              class={`h-3.5 w-3.5 shrink-0 ${
+                                isSelected ? "text-brand-ink" : "text-ok"
+                              }`}
+                            />
                           )}
                         </div>
-                        <p class="mt-0.5 truncate text-xs text-muted">
+                        <p
+                          class={`mt-0.5 truncate text-xs ${
+                            isSelected ? "text-brand-ink/80" : "text-muted"
+                          }`}
+                        >
                           {entry.es}
                         </p>
                       </div>
                       <span
-                        class="cefr-badge shrink-0"
-                        style={`--level-color: ${CEFR_COLOR_VAR[entry.level]}`}
+                        class={
+                          isSelected
+                            ? "shrink-0 rounded-full bg-brand-ink/12 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-ink"
+                            : "cefr-badge shrink-0"
+                        }
+                        style={
+                          isSelected
+                            ? undefined
+                            : `--level-color: ${CEFR_COLOR_VAR[entry.level]}`
+                        }
                       >
                         {entry.level}
                       </span>
@@ -313,7 +329,7 @@ export default function DictionaryExplorer({ entries }: Props) {
           {selected && (
             <article
               ref={detailRef}
-              class="scroll-mt-20 space-y-6 lg:sticky lg:top-[5.25rem] lg:col-span-7 lg:border-l lg:border-line lg:pl-8"
+              class="study-sheet scroll-mt-20 space-y-6 p-6 sm:p-7 lg:sticky lg:top-[5.25rem] lg:col-span-7"
             >
               <button
                 type="button"

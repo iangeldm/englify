@@ -272,7 +272,7 @@ export default function SpatialSandbox3D({
     container.appendChild(renderer.domElement)
 
     const isLight =
-      document.documentElement.getAttribute("data-theme") === "light"
+      document.documentElement.getAttribute("data-theme") !== "dark"
 
     const cubeGeo = new THREE.BoxGeometry(1.6, 1.6, 1.6)
     const cubeMat = new THREE.MeshStandardMaterial({

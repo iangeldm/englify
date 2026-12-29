@@ -183,7 +183,7 @@ export default function CommandDictionary({ entries }: Props) {
     >
       <div
         ref={dialogRef}
-        class="flex max-h-[82vh] w-full max-w-[46rem] flex-col overflow-hidden rounded-xl bg-panel"
+        class="flex max-h-[82vh] w-full max-w-[46rem] flex-col overflow-hidden rounded-2xl border border-line bg-panel"
         style={{ boxShadow: "var(--shadow-lg)" }}
       >
         <div class="flex items-center gap-3 border-b border-line bg-bg px-4 py-3">
@@ -253,19 +253,35 @@ export default function CommandDictionary({ entries }: Props) {
                       setActiveIndex(idx)
                       setMobileView("detail")
                     }}
-                    class={`flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors ${
+                    class={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
                       idx === activeIndex
-                        ? "bg-active text-accent-strong"
+                        ? "bg-brand font-semibold text-brand-ink"
                         : "text-body hover:bg-raised hover:text-strong"
                     }`}
                   >
                     <div class="min-w-0">
                       <div class="truncate font-medium">{item.term}</div>
-                      <div class="truncate text-xs text-muted">{item.es}</div>
+                      <div
+                        class={`truncate text-xs ${
+                          idx === activeIndex
+                            ? "text-brand-ink/80"
+                            : "text-muted"
+                        }`}
+                      >
+                        {item.es}
+                      </div>
                     </div>
                     <span
-                      class="cefr-badge shrink-0"
-                      style={`--level-color: ${CEFR_COLOR_VAR[item.level]}`}
+                      class={
+                        idx === activeIndex
+                          ? "shrink-0 rounded-full bg-brand-ink/12 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-ink"
+                          : "cefr-badge shrink-0"
+                      }
+                      style={
+                        idx === activeIndex
+                          ? undefined
+                          : `--level-color: ${CEFR_COLOR_VAR[item.level]}`
+                      }
                     >
                       {item.level}
                     </span>
@@ -407,7 +423,7 @@ export default function CommandDictionary({ entries }: Props) {
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-chrome px-4 py-2.5 text-xs text-faint">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line-soft bg-panel px-4 py-2.5 text-xs text-faint">
           <div class="hidden items-center gap-3 sm:flex">
             <span class="inline-flex items-center gap-1">
               <kbd class="kbd">↑↓</kbd> navegar

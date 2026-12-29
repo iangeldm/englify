@@ -27,44 +27,40 @@ export default function GamesHub({ phrasals, verbs, reductions }: Props) {
     label: string
     desc: string
     icon: typeof Gamepad2
-    color: string
   }> = [
     {
       key: "particle-rush",
       label: "Particle Rush 60s",
       desc: "Completa phrasal verbs contrarreloj",
-      icon: GitBranch,
-      color: "var(--syn-violet)"
+      icon: GitBranch
     },
     {
       key: "spatial-3d",
       label: "Quiz Espacial 3D",
       desc: "Adivina in/on/at/into viendo el movimiento",
-      icon: Box,
-      color: "var(--syn-cyan)"
+      icon: Box
     },
     {
       key: "conjugator",
       label: "Speed Conjugator",
       desc: "Pasado y participio de irregulares",
-      icon: Sparkles,
-      color: "var(--syn-green)"
+      icon: Sparkles
     },
     {
       key: "ed-sorter",
-      label: "Sonido -ed (/t/ /d/ /ɪd/)",
-      desc: "Pronunciación real de regulares",
-      icon: Gamepad2,
-      color: "var(--syn-pink)"
+      label: "Sonido -ed",
+      desc: "Pronunciación real de regulares (/t/ /d/ /ɪd/)",
+      icon: Gamepad2
     },
     {
       key: "street-decoder",
       label: "Street Decoder",
       desc: "Decodifica gonna, wanna y shoulda",
-      icon: Zap,
-      color: "var(--syn-amber)"
+      icon: Zap
     }
   ]
+
+  const activeTab = tabs.find((t) => t.key === active) ?? tabs[0]
 
   const onTabKeyDown = (e: KeyboardEvent, idx: number) => {
     let nextIdx: number
@@ -83,51 +79,46 @@ export default function GamesHub({ phrasals, verbs, reductions }: Props) {
   return (
     <div class="space-y-7">
       <header class="border-b border-line pb-6">
-        <h1 class="text-[1.7rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2rem]">
+        <h1 class="font-display text-[1.85rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2.15rem]">
           Laboratorios y Retos Interactivos
         </h1>
-        <p class="mt-2 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">
-          Cinco entrenadores rápidos para convertir reglas de inglés en reflejos
-          automáticos. Cada reto abre directo en modo práctica.
+        <p class="mt-2 max-w-[58ch] text-[0.95rem] leading-relaxed text-muted">
+          Cinco entrenadores cortos para convertir reglas de inglés en reflejos
+          automáticos.
         </p>
       </header>
 
-      <div
-        role="tablist"
-        aria-label="Retos interactivos"
-        class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5"
-      >
-        {tabs.map((t, idx) => {
-          const Icon = t.icon
-          const isCurrent = active === t.key
-          return (
-            <button
-              key={t.key}
-              id={`hub-tab-${t.key}`}
-              type="button"
-              role="tab"
-              aria-selected={isCurrent}
-              aria-controls="hub-tabpanel"
-              tabIndex={isCurrent ? 0 : -1}
-              onClick={() => setActive(t.key)}
-              onKeyDown={(e) => onTabKeyDown(e, idx)}
-              class={`flex flex-col items-start rounded-lg border p-3.5 text-left transition-colors ${
-                isCurrent
-                  ? "border-accent-line bg-active"
-                  : "border-line bg-panel hover:border-line-strong hover:bg-raised"
-              }`}
-            >
-              <Icon
-                class="h-4 w-4"
-                style={{ color: t.color }}
-              />
-              <span class="mt-2 text-[0.84rem] font-semibold text-strong">
-                {t.label}
-              </span>
-              <span class="mt-1 text-xs leading-snug text-muted">{t.desc}</span>
-            </button>
-          )
-        })}
+      <div class="space-y-3">
+        <div
+          role="tablist"
+          aria-label="Retos interactivos"
+          class="flex flex-wrap items-center gap-2"
+        >
+          {tabs.map((t, idx) => {
+            const Icon = t.icon
+            const isCurrent = active === t.key
+            return (
+              <button
+                key={t.key}
+                id={`hub-tab-${t.key}`}
+                type="button"
+                role="tab"
+                aria-selected={isCurrent}
+                aria-controls="hub-tabpanel"
+                tabIndex={isCurrent ? 0 : -1}
+                onClick={() => setActive(t.key)}
+                onKeyDown={(e) => onTabKeyDown(e, idx)}
+                class={`chip ${isCurrent ? "chip-active" : ""}`}
+              >
+                <Icon
+                  class={`h-3.5 w-3.5 ${isCurrent ? "text-brand-ink" : "text-accent"}`}
+                />
+                <span>{t.label}</span>
+              </button>
+            )
+          })}
+        </div>
+        <p class="text-sm text-muted">{activeTab.desc}</p>
       </div>
 
       <div

@@ -566,10 +566,10 @@ export default function PracticeArena({ exams }: Props) {
         </div>
       )}
 
-      <div class="h-1.5 w-full overflow-hidden rounded-full bg-raised">
+      <div class="h-2 w-full overflow-hidden rounded-full bg-raised">
         <div
           ref={barRef}
-          class="h-full rounded-full bg-accent"
+          class="h-full rounded-full bg-brand"
           style={{ width: "0%" }}
         />
       </div>
@@ -677,7 +677,7 @@ export default function PracticeArena({ exams }: Props) {
                       isMatched
                         ? "callout-ok text-ok opacity-65"
                         : isPicked
-                          ? "border-accent bg-active text-accent-strong"
+                          ? "border-brand bg-active text-accent-strong"
                           : "border-line bg-bg text-strong hover:border-accent-line hover:bg-raised"
                     }`}
                   >
@@ -731,7 +731,7 @@ export default function PracticeArena({ exams }: Props) {
                     cls = "border-line-soft bg-bg text-faint opacity-65"
                   }
                 } else if (isSelected) {
-                  cls = "border-accent bg-active text-accent-strong"
+                  cls = "border-brand bg-active text-accent-strong"
                 }
                 return (
                   <button
