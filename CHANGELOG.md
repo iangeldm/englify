@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **12 New Everyday Lessons (49 → 61 total):** numbers, dates & prices, family & describing people, directions (A1); `too/enough/so/such`, restaurants & shopping, health (A2); opinions, job interviews (B1); `wish / if only`, small talk (B2); ellipsis (C1); stress and meaning (C2).
+- **Phrasebook (`/dashboard/phrases`):** 96 phrases in 12 situations with audio and one-tap flashcards.
+- **Short Stories (`/dashboard/stories`):** 8 original A1–C1 stories with per-line audio, translation and comprehension questions.
+- **Dictation (`/dashboard/dictation`):** listen-and-type rounds with word-level correction.
+
+### Changed
+
+- **Simpler Navigation:** four destinations (`Hoy`, `Lecciones`, `Practicar`, `Diccionario`) with a bottom tab bar on mobile, replacing the index drawer and the secondary pill bar. Accent, theme and progress backup live in one settings menu.
+- **Lighter Screens:** larger base type, collapsible lesson sections, plain rows instead of cards, and selects instead of long chip lists. The landing page and all tool headers were shortened.
+- **Practice Hub:** `/dashboard/practice` now lists every practice tool; exams moved to `/dashboard/exams` (old `?exam=` links redirect).
+- **On-Demand Dictionary:** the `Ctrl+K` dictionary is fetched from `/dictionary.json` on first open instead of being embedded in every page.
+
+### Fixed
+
+- Drill and exam answers are now shuffled; the correct option was almost always first and sentence-builder words were already in order.
+- Dictionary page no longer overflows horizontally on mobile.
+
 ## [2.1.0] — 2026-12-28
 
 ### Added

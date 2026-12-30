@@ -34,7 +34,7 @@
 
 Englify is a personal web application designed to learn English natively. It combines a structured A1–C2 curriculum, an EN ↔ ES translator with native expression detection, a unified dictionary with US/UK audio, spaced-repetition flashcards, exams, and interactive spatial/phonetic labs in one fast, distraction-free workspace.
 
-- **Structured A1 → C2 path:** 31 practical CEFR study modules plus a cognitive retention guide, each organized in a guided 3-step flow (_Understand → Practice → Lock in_) with real-life use cases and Spanish trap comparisons.
+- **Structured A1 → C2 path:** 61 short CEFR lessons plus a cognitive retention guide, each organized in a guided 3-step flow (_Understand → Practice → Lock in_) with real-life use cases and Spanish trap comparisons.
 - **Built-in EN ↔ ES Translator:** translates full phrases, plays native US/UK audio, highlights phrasal verbs, reductions, and colloquialisms on the fly, and works offline with curated local expressions.
 - **Unified Dictionary & `Ctrl+K` Command Search:** instant lookup with IPA notation, inline IPA pronunciation guide, examples, audio playback, and one-click saving to flashcards.
 - **Active Practice & Interactive Labs:** exams (sentence builder, listening, cloze, spot-the-error, pair matching), spaced-repetition flashcards with undo support, 3D spatial prepositions/particles visualizer, Particle Rush 60s, verb conjugator & `-ed` sound trainer, spoken reductions decoder, and 3-register colloquial explorer.
@@ -86,8 +86,8 @@ The project runs at `http://localhost:4321`.
 ## Roadmap
 
 - [x] Project foundation: configuration, CI and documentation
-- [x] Editorial design system (charcoal dark + cold paper light with purple sidebar)
-- [x] 31 CEFR A1–C2 study modules, unified dictionary, EN ↔ ES translator and US/UK audio engine
+- [x] Editorial design system (light and dark themes)
+- [x] 61 CEFR A1–C2 lessons, phrasebook, short stories, dictation, unified dictionary, EN ↔ ES translator and US/UK audio engine
 - [x] Spaced-repetition flashcards, exams, and 5 interactive labs (3D spatial sandbox, phrasal particles, verbs, reductions, colloquialisms)
 - [ ] Preview screenshots and extended listening scenarios
 
