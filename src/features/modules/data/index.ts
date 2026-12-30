@@ -6,6 +6,7 @@ import { B2_MODULES } from "./b2"
 import { C1_MODULES } from "./c1"
 import { C2_MODULES } from "./c2"
 import { EXTRA_ADVANCED_MODULES } from "./extra-advanced"
+import { EXTRA_EVERYDAY_MODULES } from "./extra-everyday"
 import { EXTRA_FOUNDATION_MODULES } from "./extra-foundations"
 import { META_MODULES } from "./meta"
 
@@ -18,7 +19,8 @@ export const MODULES: ModuleEntry[] = [
   ...C1_MODULES,
   ...C2_MODULES,
   ...EXTRA_FOUNDATION_MODULES,
-  ...EXTRA_ADVANCED_MODULES
+  ...EXTRA_ADVANCED_MODULES,
+  ...EXTRA_EVERYDAY_MODULES
 ].sort((a, b) => a.order - b.order)
 
 export const STUDY_MODULES: ModuleEntry[] = MODULES.filter(

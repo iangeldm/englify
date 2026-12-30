@@ -136,7 +136,7 @@ export const META_MODULES: ModuleEntry[] = [
           "id": "meta-h2",
           "title": "5 min de Módulo o Minijuego",
           "action":
-            "Completa un módulo o una sesión corta en /dashboard/practice enfocada en tu debilidad actual.",
+            "Completa un módulo o una sesión corta en Practicar enfocada en tu debilidad actual.",
           "frequency": "Diario"
         },
         {
