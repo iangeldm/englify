@@ -51,12 +51,10 @@
     background-color: var(--brand);
     color: var(--brand-ink);
     border-color: transparent;
+    font-weight: 720;
   }
   .btn-primary svg,
-  .chip-active svg,
   .audio-disc svg,
-  .top-nav-link[aria-current="page"] svg,
-  .drawer-nav-link[aria-current="page"] svg,
   .btn-icon[data-active="true"] svg,
   .btn-icon[aria-pressed="true"] svg {
     color: var(--brand-ink) !important;
@@ -257,16 +255,16 @@
     border-color: var(--line-strong);
     color: var(--text-strong);
   }
-  .chip-active {
-    background-color: var(--brand);
-    border-color: transparent;
-    color: var(--brand-ink);
+  /* Selección: lavado morado con tinta violeta; el morado sólido queda para la acción principal. */
+  .chip-active,
+  .chip-active:hover {
+    background-color: var(--bg-active);
+    border-color: var(--brand);
+    color: var(--accent-strong);
     font-weight: 640;
   }
-  .chip-active:hover {
-    background-color: var(--brand-hover);
-    border-color: transparent;
-    color: var(--brand-ink);
+  .chip-active svg {
+    color: var(--accent-strong) !important;
   }
 
   .kbd {
@@ -389,7 +387,7 @@
     height: 2.2rem;
     padding: 0 0.9rem;
     border-radius: var(--radius-pill);
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     font-weight: 560;
     color: var(--text-muted);
     text-decoration: none;
@@ -402,135 +400,241 @@
     color: var(--text-strong);
   }
   .top-nav-link[aria-current="page"] {
-    background-color: var(--brand);
-    color: var(--brand-ink);
-    font-weight: 640;
+    background-color: var(--bg-active);
+    color: var(--accent-strong);
+    font-weight: 660;
   }
 
-  /* Sub-navegación horizontal ligera para herramientas y laboratorios */
-  .sub-nav-pill {
+  /* ------------------------------- títulos y regreso compartidos */
+  .page-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 660;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--text-strong);
+  }
+  .page-lead {
+    margin-top: 0.6rem;
+    max-width: 52ch;
+    color: var(--text-muted);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.022em;
+    color: var(--text-strong);
+  }
+  .back-link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    height: 2.05rem;
-    padding: 0 0.85rem;
-    border-radius: var(--radius-pill);
-    font-size: 0.8125rem;
-    font-weight: 560;
+    min-height: 2.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: var(--text-muted);
-    text-decoration: none;
+  }
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  /* ------------------------------- control segmentado (elegir uno) */
+  .segmented {
+    display: inline-flex;
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-raised);
+  }
+  .segmented > * {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.35rem;
+    padding: 0 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 580;
     white-space: nowrap;
+    color: var(--text-muted);
+    cursor: pointer;
     transition:
       background-color var(--dur-fast) var(--ease-out),
       color var(--dur-fast) var(--ease-out);
   }
-  .sub-nav-pill:hover {
-    background-color: var(--bg-raised);
+  .segmented > *:hover {
     color: var(--text-strong);
   }
-  .sub-nav-pill[aria-current="page"] {
-    background-color: var(--bg-active);
+  .segmented > [aria-pressed="true"],
+  .segmented > [aria-selected="true"],
+  .segmented > [aria-current="page"] {
+    background-color: var(--bg-panel);
     color: var(--accent-strong);
-    font-weight: 640;
+    font-weight: 660;
+    box-shadow: var(--shadow-sm);
+  }
+  :root[data-theme="dark"] .segmented > [aria-pressed="true"],
+  :root[data-theme="dark"] .segmented > [aria-selected="true"],
+  :root[data-theme="dark"] .segmented > [aria-current="page"] {
+    background-color: var(--bg-active);
   }
 
-  /* ------------------------------- cajón de índice bajo demanda */
-  .study-drawer {
+  .popover {
     background-color: var(--bg-panel);
-    border-right: 1px solid var(--line);
-    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
   }
 
-  .drawer-nav-link {
+  /* ------------------------------- barra inferior en móvil */
+  .tab-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+    background-color: var(--bg-panel);
+    border-top: 1px solid var(--line);
+  }
+  .tab-bar > a {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.65rem;
-    min-height: 2.35rem;
-    border-radius: var(--radius);
-    padding: 0.45rem 0.75rem;
-    font-size: 0.88rem;
-    font-weight: 550;
+    gap: 0.15rem;
+    min-height: 3rem;
+    font-size: 0.75rem;
+    font-weight: 600;
     color: var(--text-muted);
-    text-decoration: none;
-    transition:
-      background-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
   }
-  .drawer-nav-link:hover {
-    background-color: var(--bg-raised);
-    color: var(--text-strong);
+  .tab-bar-icon {
+    display: inline-flex;
+    padding: 0.2rem 1rem;
+    border-radius: var(--radius-pill);
+    transition: background-color var(--dur-fast) var(--ease-out);
   }
-  .drawer-nav-link[aria-current="page"] {
-    background-color: var(--brand);
-    color: var(--brand-ink);
-    font-weight: 640;
+  .tab-bar > a[aria-current="page"] {
+    color: var(--accent-strong);
+  }
+  .tab-bar > a[aria-current="page"] .tab-bar-icon {
+    background-color: var(--bg-active);
   }
 
-  .drawer-folder > summary {
-    list-style: none;
+  /* ------------------------------- filas que llevan a algún sitio */
+  .row-list {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-panel);
+  }
+  .row-list > * + * {
+    border-top: 1px solid var(--line-soft);
+  }
+  .row-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    min-height: 4rem;
+    padding: 0.85rem 1.15rem;
+    text-align: left;
+    color: var(--text);
     cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .row-link:hover {
+    background-color: var(--bg-raised);
+  }
+  .row-list .row-link:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--radius-lg);
+  }
+  .row-link-title {
+    display: block;
+    font-size: 1.03rem;
+    font-weight: 630;
+    line-height: 1.35;
+    color: var(--text-strong);
+  }
+  .row-link-line {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  /* ------------------------------- bloque plegable: la información espera a que la pidas */
+  .fold {
+    border-bottom: 1px solid var(--line);
+  }
+  .fold > summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    min-height: 2.3rem;
-    padding: 0.4rem 0.65rem;
-    border-radius: var(--radius);
-    font-size: 0.86rem;
-    font-weight: 580;
-    color: var(--text-muted);
-    transition:
-      background-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
+    gap: 1rem;
+    min-height: 3.75rem;
+    padding: 0.75rem 0;
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 640;
+    line-height: 1.3;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
   }
-  .drawer-folder > summary::-webkit-details-marker {
+  .fold > summary::-webkit-details-marker {
     display: none;
   }
-  .drawer-folder > summary:hover {
-    background-color: var(--bg-raised);
-    color: var(--text-strong);
+  .fold > summary:hover {
+    color: var(--accent);
   }
-  .drawer-folder[open] > summary {
-    color: var(--text-strong);
-  }
-  .drawer-folder[open] > summary .drawer-chevron {
-    transform: rotate(90deg);
-  }
-  .drawer-chevron {
+  .fold > summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.3rem;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: translateY(-0.15rem) rotate(45deg);
     transition: transform var(--dur-fast) var(--ease-out);
-    color: var(--text-faint);
   }
-  .drawer-list {
-    margin: 0.25rem 0 0.5rem 0.75rem;
-    padding-left: 0.65rem;
-    border-left: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+  .fold[open] > summary::after {
+    transform: translateY(0.15rem) rotate(-135deg);
   }
-  .drawer-entry {
-    display: flex;
-    align-items: baseline;
+  .fold-body {
+    padding-bottom: 1.6rem;
+  }
+
+  /* ------------------------------- pasos de la lección */
+  .lesson-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem;
-    padding: 0.4rem 0.6rem;
-    border-radius: var(--radius-sm);
-    font-size: 0.84rem;
-    line-height: 1.35;
+  }
+  .lesson-step {
+    padding-top: 0.7rem;
+    border-top: 4px solid var(--bg-active);
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 600;
     color: var(--text-muted);
-    text-decoration: none;
+    cursor: pointer;
     transition:
-      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
       color var(--dur-fast) var(--ease-out);
   }
-  .drawer-entry:hover {
-    background-color: var(--bg-raised);
+  .lesson-step:hover {
     color: var(--text-strong);
   }
-  .drawer-entry[aria-current="page"] {
-    background-color: var(--bg-active);
-    color: var(--accent-strong);
-    font-weight: 620;
+  .lesson-step[aria-selected="true"] {
+    border-top-color: var(--brand);
+    color: var(--text-strong);
   }
 
   /* Áreas táctiles ≥ 44×44px en pantallas táctiles (WCAG 2.5.5 / móvil a una mano). */
@@ -542,9 +646,8 @@
     .btn-sm,
     .chip,
     .top-nav-link,
-    .sub-nav-pill,
-    .drawer-nav-link,
-    .drawer-folder > summary {
+    .back-link,
+    .segmented > * {
       min-height: 2.75rem;
     }
   }

@@ -15,7 +15,9 @@
     border-color: var(--line);
   }
 
+  /* 17 px de base: todo crece junto (texto, controles y espacios). */
   html {
+    font-size: 106.25%;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -238,7 +240,7 @@
 }
 
 .englify-prose thead th {
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 640;
   letter-spacing: 0.015em;
   color: var(--text-faint);
@@ -275,6 +277,24 @@
 
 .englify-prose blockquote strong {
   color: var(--accent-strong);
+}
+
+/* Los apartados de la lección se pliegan: el título vive en el summary. */
+.englify-prose .fold-body > * {
+  max-width: var(--reading-measure);
+}
+
+.englify-prose .fold,
+.englify-prose .fold-body > table {
+  max-width: 100%;
+}
+
+.englify-prose .fold-body > :first-child {
+  margin-top: 0;
+}
+
+.englify-prose .fold-body > :last-child {
+  margin-bottom: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

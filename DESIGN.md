@@ -31,7 +31,9 @@ Todos los tokens viven en `src/styles/tokens.css` y se mapean semánticamente en
 
 ### Regla CEFR por color de letra
 
-Cada nivel usa un rol semántico sutil en su insignia (`.cefr-badge`): `A1` cian, `A2` verde, `B1` violeta, `B2` ámbar, `C1` rosa, `C2` coral. Al seleccionarse en píldora activa (`bg-brand`), adopta texto blanco `#ffffff` sobre `#b49cff`.
+Cada nivel usa un rol semántico sutil en su insignia (`.cefr-badge`): `A1` cian, `A2` verde, `B1` violeta, `B2` ámbar, `C1` rosa, `C2` coral.
+
+**Selección y acción:** el morado sólido (`--brand`) queda para la acción principal y los discos de audio. Lo seleccionado (navegación, píldoras, filas, `.segmented`) usa lavado `--bg-active` con tinta `--accent-strong`, que se lee mejor.
 
 ## Typography
 
@@ -41,8 +43,9 @@ Cada nivel usa un rol semántico sutil en su insignia (`.cefr-badge`): `A1` cian
 
 ## Architecture & Patterns
 
-- **Navegación superior minimalista + índice bajo demanda:** Se eliminó el sidebar fijo tipo árbol de archivos. La barra superior (`64px`) ofrece 4 destinos (`Hoy`, `Ruta`, `Practicar`, `Consultar`), `Ctrl K`, selector `US/UK`, cambio de tema y un botón `Índice` que abre el cajón lateral completo solo cuando el usuario lo pide. Las vistas de `Practicar` y `Consultar` muestran una franja horizontal secundaria con sus sub-herramientas.
-- **Portada demostrativa (`/`):** Abre con un comparador interactivo en vivo (`LandingPhraseDemo.tsx`) que permite escuchar pronunciación US/UK (`1.0x` y `0.75x`) comparando un calco del español contra el inglés real, seguido del método en 3 pasos, el mapa A1–C2 y el índice de herramientas.
-- **Dashboard de foco único (`/dashboard`):** Una sola hoja central (`Tu sesión de hoy`) destaca únicamente la siguiente lección recomendada con su barra de avance en `#b49cff`, accesos rápidos discretos y un selector horizontal de 6 píldoras `A1 → C2` en una sola fila.
-- **Hojas de lección sin distracciones (`/dashboard/modules/[slug]`):** Columna centrada (`max-w-[44rem]`), selector en píldoras (`1 Entender`, `2 Practicar`, `3 Retener`, `Ver todo`), discos de audio circulares `.audio-disc` en `#b49cff` y comparaciones `Evita / Di natural` en dos columnas limpias.
-- **Accesibilidad:** Objetivos táctiles ≥ 44×44px en `@media (pointer: coarse)`, cajón con `inert`, cierre por `Escape` y restauración de foco, modal `Ctrl+K` con focus trap, `tablist`/`tabpanel` con flechas de teclado y anuncios `aria-live="polite"`.
+- **Navegación de cuatro destinos:** `Hoy`, `Lecciones`, `Practicar` y `Diccionario`, definidos en `src/config/navigation.ts`. Barra superior en escritorio y `.tab-bar` inferior en móvil. Acento, tema y copia de seguridad viven en el menú Ajustes. Las herramientas de práctica se listan en `/dashboard/practice` y vuelven a él con `.back-link`.
+- **Portada (`/`):** comparador con audio (`LandingPhraseDemo.tsx`), método en 3 pasos, niveles A1–C2 y cinco prácticas cortas.
+- **Hoy (`/dashboard`):** un bloque con la siguiente lección y un solo botón; debajo, la frase del día, dos prácticas de cinco minutos y el avance por nivel.
+- **Lección (`/dashboard/modules/[slug]`):** columna de `46rem` y tres pasos (`Entender`, `Practicar`, `Recordar`). Primero los ejemplos con audio; la explicación, los errores comunes y los casos reales van en plegables `.fold`.
+- **Filas antes que tarjetas:** las listas usan `.row-list` y `.row-link` (título y una línea). Con más de cinco opciones, un selector en lugar de píldoras.
+- **Accesibilidad:** Objetivos táctiles ≥ 44×44px en `@media (pointer: coarse)`, menú de Ajustes con cierre por `Escape` y restauración de foco, modal `Ctrl+K` con focus trap, `tablist`/`tabpanel` con flechas de teclado y anuncios `aria-live="polite"`.
