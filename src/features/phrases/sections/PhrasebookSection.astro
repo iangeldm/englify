@@ -1,0 +1,15 @@
+---
+import PageHeader from "@/components/ui/PageHeader.astro"
+import Phrasebook from "@/features/phrases/components/Phrasebook"
+import { PHRASE_GROUPS } from "@/features/phrases/data"
+---
+
+<PageHeader
+  title="Frases por situación"
+  lead="Elige dónde estás. Toca una frase para escucharla."
+/>
+
+<Phrasebook
+  client:load
+  groups={PHRASE_GROUPS}
+/>
