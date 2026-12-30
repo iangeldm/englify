@@ -1,14 +1,8 @@
 ---
 import SpeechStatusBanner from "@/features/dashboard/components/SpeechStatusBanner"
 import CommandDictionary from "@/features/dictionary/components/CommandDictionary"
-import { getUnifiedDictionary } from "@/libs/catalog"
-
-const dictionaryEntries = getUnifiedDictionary()
 ---
 
-<CommandDictionary
-  client:idle
-  entries={dictionaryEntries}
-/>
+<CommandDictionary client:idle />
 
 <SpeechStatusBanner client:idle />

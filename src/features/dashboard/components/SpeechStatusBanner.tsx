@@ -54,7 +54,7 @@ export default function SpeechStatusBanner() {
             </p>
           ) : (
             <>
-              <p class="font-mono text-[11px] font-medium text-accent">
+              <p class="font-mono text-xs font-medium text-accent">
                 {isLoading ? "Cargando audio" : "Escuchando"} ·{" "}
                 {state.accent === "en-GB" ? "UK" : "US"} ({state.rate}x)
               </p>

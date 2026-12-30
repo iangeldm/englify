@@ -2,7 +2,6 @@
 import { getModuleStaticPaths } from "@/features/modules/data"
 import ModuleLessonSection from "@/features/modules/sections/ModuleLessonSection.astro"
 import DashboardLayout from "@/layouts/DashboardLayout.astro"
-import { CATEGORY_LABELS } from "@/libs/cefr"
 
 export function getStaticPaths() {
   return getModuleStaticPaths()
@@ -15,7 +14,6 @@ const { entry, prevModule, nextModule } = Astro.props
   title={entry.shortTitle}
   description={entry.summary}
   activePath={`/dashboard/modules/${entry.slug}`}
-  sectionLabel={`${entry.level} · ${CATEGORY_LABELS[entry.category]}`}
 >
   <ModuleLessonSection
     entry={entry}

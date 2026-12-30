@@ -1,0 +1,38 @@
+---
+import { BookOpen, Dumbbell, House, Languages } from "@lucide/astro"
+import { type NavKey, PRIMARY_NAV } from "@/config/navigation"
+
+interface Props {
+  activeNav: NavKey
+}
+
+const { activeNav } = Astro.props
+
+const icons = {
+  today: House,
+  lessons: BookOpen,
+  practice: Dumbbell,
+  reference: Languages
+}
+---
+
+<nav
+  aria-label="Navegación principal"
+  style="view-transition-name: barra-inferior;"
+  class="tab-bar md:hidden"
+>
+  {PRIMARY_NAV.map((item) => {
+    const Icon = icons[item.key]
+    return (
+      <a
+        href={item.href}
+        aria-current={item.key === activeNav ? "page" : undefined}
+      >
+        <span class="tab-bar-icon">
+          <Icon class="h-5 w-5" />
+        </span>
+        {item.label}
+      </a>
+    )
+  })}
+</nav>
