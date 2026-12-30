@@ -132,24 +132,7 @@ export default function DictionaryExplorer({ entries }: Props) {
 
   return (
     <div class="space-y-7">
-      <header class="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
-        <div>
-          <h1 class="text-[1.75rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2.1rem]">
-            Diccionario de Inglés Real
-          </h1>
-          <p class="mt-2 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">
-            {entries.length} términos explicados con ejemplos reales, audio en
-            inglés {accent === "en-US" ? "US" : "UK"} y trucos de uso. Pulsa{" "}
-            <kbd class="kbd">Ctrl K</kbd> desde cualquier pantalla.
-          </p>
-        </div>
-        <a
-          href="/dashboard/translator"
-          class="btn btn-outline btn-sm shrink-0"
-        >
-          Traducir frase completa →
-        </a>
-      </header>
+      <h1 class="page-title">¿Qué palabra buscas?</h1>
 
       <section class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
         <div class="relative flex-1">
@@ -159,7 +142,7 @@ export default function DictionaryExplorer({ entries }: Props) {
             aria-label="Buscar palabra o expresión en el diccionario"
             value={query}
             onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
-            placeholder="Busca palabra, phrasal verb, partícula (up, off, in) o significado en español..."
+            placeholder="Escribe en inglés o español"
             class="field pr-10 pl-10"
           />
           {query && (
@@ -180,9 +163,9 @@ export default function DictionaryExplorer({ entries }: Props) {
           onChange={(e) =>
             setLevel((e.target as HTMLSelectElement).value as CefrLevel | "ALL")
           }
-          class="field sm:w-36"
+          class="field sm:w-48"
         >
-          <option value="ALL">Todos niveles</option>
+          <option value="ALL">Todos los niveles</option>
           {CEFR_LEVELS.map((l) => (
             <option
               key={l.level}
@@ -197,9 +180,9 @@ export default function DictionaryExplorer({ entries }: Props) {
           aria-label="Filtrar por categoría"
           value={category}
           onChange={(e) => setCategory((e.target as HTMLSelectElement).value)}
-          class="field sm:w-44"
+          class="field sm:w-48"
         >
-          <option value="ALL">Todas ({entries.length})</option>
+          <option value="ALL">Todos los tipos</option>
           {Object.entries(DICT_CATEGORY_LABELS).map(([key, label]) => (
             <option
               key={key}
@@ -238,19 +221,16 @@ export default function DictionaryExplorer({ entries }: Props) {
       ) : (
         <div
           ref={listTopRef}
-          class="grid items-start gap-8 border-t border-line pt-6 lg:grid-cols-12"
+          class="grid grid-cols-1 items-start gap-8 border-t border-line pt-6 lg:grid-cols-12"
         >
           {/* Lista izquierda escaneable */}
-          <div class="lg:col-span-5">
+          <div class="min-w-0 lg:col-span-5">
             <div
               role="status"
               aria-live="polite"
               class="mb-2 flex items-center justify-between text-xs text-faint"
             >
-              <span class="font-mono">
-                Mostrando {visibleEntries.length} de {filtered.length}
-              </span>
-              <span>Selecciona para leer</span>
+              <span>{filtered.length} palabras y expresiones</span>
             </div>
 
             <ul class="max-h-[65vh] divide-y divide-line-soft overflow-y-auto pr-1">
@@ -264,16 +244,14 @@ export default function DictionaryExplorer({ entries }: Props) {
                       aria-current={isSelected ? "true" : undefined}
                       onClick={() => handleSelectEntry(entry.id)}
                       class={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
-                        isSelected
-                          ? "bg-brand font-semibold text-brand-ink"
-                          : "hover:bg-panel"
+                        isSelected ? "bg-active" : "hover:bg-panel"
                       }`}
                     >
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
                           <span
                             class={`truncate text-[0.94rem] font-semibold ${
-                              isSelected ? "text-brand-ink" : "text-strong"
+                              isSelected ? "text-accent-strong" : "text-strong"
                             }`}
                           >
                             {entry.term}
@@ -281,30 +259,22 @@ export default function DictionaryExplorer({ entries }: Props) {
                           {isSaved && (
                             <BookmarkCheck
                               class={`h-3.5 w-3.5 shrink-0 ${
-                                isSelected ? "text-brand-ink" : "text-ok"
+                                isSelected ? "text-accent-strong" : "text-ok"
                               }`}
                             />
                           )}
                         </div>
                         <p
-                          class={`mt-0.5 truncate text-xs ${
-                            isSelected ? "text-brand-ink/90" : "text-muted"
+                          class={`mt-0.5 truncate text-sm ${
+                            isSelected ? "text-body" : "text-muted"
                           }`}
                         >
                           {entry.es}
                         </p>
                       </div>
                       <span
-                        class={
-                          isSelected
-                            ? "shrink-0 rounded-full bg-brand-ink/20 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-ink"
-                            : "cefr-badge shrink-0"
-                        }
-                        style={
-                          isSelected
-                            ? undefined
-                            : `--level-color: ${CEFR_COLOR_VAR[entry.level]}`
-                        }
+                        class="cefr-badge shrink-0"
+                        style={`--level-color: ${CEFR_COLOR_VAR[entry.level]}`}
                       >
                         {entry.level}
                       </span>
@@ -329,7 +299,7 @@ export default function DictionaryExplorer({ entries }: Props) {
           {selected && (
             <article
               ref={detailRef}
-              class="study-sheet scroll-mt-20 space-y-6 p-6 sm:p-7 lg:sticky lg:top-[5.25rem] lg:col-span-7"
+              class="study-sheet min-w-0 scroll-mt-20 space-y-6 p-6 sm:p-7 lg:sticky lg:top-[5.25rem] lg:col-span-7"
             >
               <button
                 type="button"
@@ -387,7 +357,7 @@ export default function DictionaryExplorer({ entries }: Props) {
                     class="btn btn-primary btn-sm"
                   >
                     <Volume2 class="h-3.5 w-3.5" />
-                    Escuchar 1.0x
+                    Escuchar
                   </button>
                   <button
                     type="button"
@@ -398,9 +368,9 @@ export default function DictionaryExplorer({ entries }: Props) {
                         { accent, rate: 0.75 }
                       )
                     }
-                    class="btn btn-outline btn-sm font-mono"
+                    class="btn btn-outline btn-sm"
                   >
-                    0.75x
+                    Lento
                   </button>
                   <button
                     type="button"
@@ -415,7 +385,7 @@ export default function DictionaryExplorer({ entries }: Props) {
                     ) : (
                       <Bookmark class="h-3.5 w-3.5" />
                     )}
-                    {savedIds[selected.id] ? "En SRS" : "Guardar"}
+                    {savedIds[selected.id] ? "Guardada" : "Guardar"}
                   </button>
                 </div>
               </div>
@@ -450,9 +420,7 @@ export default function DictionaryExplorer({ entries }: Props) {
 
               {selected.examples.length > 0 && (
                 <div class="space-y-2">
-                  <p class="font-mono text-xs font-medium text-faint">
-                    Ejemplos en inglés real ({selected.examples.length})
-                  </p>
+                  <h3 class="text-sm font-semibold text-strong">Ejemplos</h3>
                   <div class="strip-list">
                     {selected.examples.map((ex, i) => (
                       <div
@@ -463,9 +431,7 @@ export default function DictionaryExplorer({ entries }: Props) {
                           <p class="text-[0.98rem] font-medium text-strong">
                             {ex.en}
                           </p>
-                          <p class="mt-0.5 text-[0.875rem] text-muted">
-                            {ex.es}
-                          </p>
+                          <p class="mt-0.5 text-sm text-muted">{ex.es}</p>
                         </div>
                         <button
                           type="button"

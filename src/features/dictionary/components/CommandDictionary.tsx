@@ -21,11 +21,11 @@ import {
   subscribeProgress
 } from "@/libs/storage"
 
-interface Props {
-  entries: UnifiedDictEntry[]
-}
+type LoadStatus = "idle" | "loading" | "ready" | "error"
 
-export default function CommandDictionary({ entries }: Props) {
+export default function CommandDictionary() {
+  const [entries, setEntries] = useState<UnifiedDictEntry[]>([])
+  const [status, setStatus] = useState<LoadStatus>("idle")
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
   const [activeIndex, setActiveIndex] = useState(0)
@@ -83,6 +83,23 @@ export default function CommandDictionary({ entries }: Props) {
       window.removeEventListener(OPEN_DICTIONARY_EVENT, onOpenEvent)
     }
   }, [])
+
+  // El diccionario se descarga la primera vez que se abre el buscador.
+  const loadEntries = async () => {
+    setStatus("loading")
+    try {
+      const res = await fetch("/dictionary.json")
+      if (!res.ok) throw new Error(String(res.status))
+      setEntries((await res.json()) as UnifiedDictEntry[])
+      setStatus("ready")
+    } catch {
+      setStatus("error")
+    }
+  }
+
+  useEffect(() => {
+    if (open && (status === "idle" || status === "error")) void loadEntries()
+  }, [open])
 
   // Bloqueo de scroll, enfoque inicial, trampa de Tab y restauración de foco al cerrar.
   useEffect(() => {
@@ -209,7 +226,7 @@ export default function CommandDictionary({ entries }: Props) {
                 speakEnglish(selected.exampleEn || selected.term, { accent })
               }
             }}
-            placeholder="Busca en inglés o español (ej. pick up, gonna, on, actually, fair enough)..."
+            placeholder="Busca en inglés o español"
             class="w-full bg-transparent text-[0.95rem] text-strong outline-none placeholder:text-faint"
           />
           <button
@@ -229,7 +246,28 @@ export default function CommandDictionary({ entries }: Props) {
               mobileView === "detail" ? "hidden md:block" : "block"
             }`}
           >
-            {results.length === 0 ? (
+            {status === "error" ? (
+              <li
+                role="alert"
+                class="space-y-3 p-4 text-sm text-muted"
+              >
+                <p>No se pudo cargar el diccionario. Revisa tu conexión.</p>
+                <button
+                  type="button"
+                  onClick={() => void loadEntries()}
+                  class="btn btn-secondary btn-sm"
+                >
+                  Reintentar
+                </button>
+              </li>
+            ) : status !== "ready" ? (
+              <li
+                role="status"
+                class="p-4 text-sm text-muted"
+              >
+                Cargando diccionario…
+              </li>
+            ) : results.length === 0 ? (
               <li
                 role="status"
                 aria-live="polite"
@@ -255,33 +293,19 @@ export default function CommandDictionary({ entries }: Props) {
                     }}
                     class={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
                       idx === activeIndex
-                        ? "bg-brand font-semibold text-brand-ink"
+                        ? "bg-active font-semibold text-accent-strong"
                         : "text-body hover:bg-raised hover:text-strong"
                     }`}
                   >
                     <div class="min-w-0">
                       <div class="truncate font-medium">{item.term}</div>
-                      <div
-                        class={`truncate text-xs ${
-                          idx === activeIndex
-                            ? "text-brand-ink/90"
-                            : "text-muted"
-                        }`}
-                      >
+                      <div class="truncate text-xs font-normal text-muted">
                         {item.es}
                       </div>
                     </div>
                     <span
-                      class={
-                        idx === activeIndex
-                          ? "shrink-0 rounded-full bg-brand-ink/20 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-ink"
-                          : "cefr-badge shrink-0"
-                      }
-                      style={
-                        idx === activeIndex
-                          ? undefined
-                          : `--level-color: ${CEFR_COLOR_VAR[item.level]}`
-                      }
+                      class="cefr-badge shrink-0"
+                      style={`--level-color: ${CEFR_COLOR_VAR[item.level]}`}
                     >
                       {item.level}
                     </span>
@@ -343,7 +367,7 @@ export default function CommandDictionary({ entries }: Props) {
                       class="btn btn-secondary btn-sm"
                     >
                       <Volume2 class="h-3.5 w-3.5 text-accent" />
-                      1.0x
+                      Escuchar
                     </button>
                     <button
                       type="button"
@@ -353,9 +377,9 @@ export default function CommandDictionary({ entries }: Props) {
                           rate: 0.75
                         })
                       }
-                      class="btn btn-outline btn-sm font-mono"
+                      class="btn btn-outline btn-sm"
                     >
-                      0.75x
+                      Lento
                     </button>
                     <button
                       type="button"
@@ -370,7 +394,7 @@ export default function CommandDictionary({ entries }: Props) {
                       ) : (
                         <Bookmark class="h-3.5 w-3.5" />
                       )}
-                      {savedIds[selected.id] ? "En SRS" : "Guardar"}
+                      {savedIds[selected.id] ? "Guardada" : "Guardar"}
                     </button>
                   </div>
                 </div>
@@ -379,7 +403,7 @@ export default function CommandDictionary({ entries }: Props) {
                   <p class="text-[0.95rem] font-semibold text-strong">
                     {selected.es}
                   </p>
-                  <p class="mt-1 text-[0.84rem] leading-relaxed text-muted">
+                  <p class="mt-1 text-sm leading-relaxed text-muted">
                     {selected.detail}
                   </p>
                 </div>
@@ -407,7 +431,7 @@ export default function CommandDictionary({ entries }: Props) {
                   </div>
                 )}
 
-                <p class="text-[0.84rem] leading-relaxed text-muted">
+                <p class="text-sm leading-relaxed text-muted">
                   <strong class="font-semibold text-strong">
                     Clave práctica:{" "}
                   </strong>
@@ -416,8 +440,7 @@ export default function CommandDictionary({ entries }: Props) {
               </div>
             ) : (
               <p class="text-sm text-muted">
-                Selecciona un resultado para ver pronunciación, ejemplo y regla
-                práctica.
+                Aquí verás la pronunciación, un ejemplo y cómo usarlo.
               </p>
             )}
           </div>
@@ -440,7 +463,7 @@ export default function CommandDictionary({ entries }: Props) {
             onClick={() => setOpen(false)}
             class="font-medium text-accent hover:underline"
           >
-            Abrir diccionario completo ({entries.length})
+            Abrir diccionario completo
           </a>
         </div>
       </div>
