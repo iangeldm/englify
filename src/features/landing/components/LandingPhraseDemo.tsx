@@ -1,11 +1,7 @@
 import { Volume2 } from "lucide-preact"
 import { useEffect, useState } from "preact/hooks"
 import { type SpeechAccent, speakEnglish } from "@/libs/speech"
-import {
-  loadProgress,
-  subscribeProgress,
-  updatePreferences
-} from "@/libs/storage"
+import { loadProgress, subscribeProgress } from "@/libs/storage"
 
 interface DemoItem {
   id: string
@@ -68,12 +64,6 @@ export default function LandingPhraseDemo() {
   const current =
     DEMO_ITEMS.find((item) => item.id === activeId) ?? DEMO_ITEMS[0]
 
-  const toggleAccent = () => {
-    const next: SpeechAccent = accent === "en-US" ? "en-GB" : "en-US"
-    setAccent(next)
-    updatePreferences({ accent: next })
-  }
-
   return (
     <div class="study-sheet p-6 sm:p-7">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-5">
@@ -91,9 +81,9 @@ export default function LandingPhraseDemo() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveId(item.id)}
-                class={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                class={`rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${
                   active
-                    ? "bg-brand text-brand-ink"
+                    ? "bg-active text-accent-strong"
                     : "bg-raised text-muted hover:text-strong"
                 }`}
               >
@@ -102,22 +92,11 @@ export default function LandingPhraseDemo() {
             )
           })}
         </div>
-
-        <button
-          type="button"
-          onClick={toggleAccent}
-          aria-label={`Cambiar acento de audio (actual ${accent === "en-US" ? "US" : "UK"})`}
-          class="rounded-full border border-line bg-bg px-2.5 py-1 font-mono text-[11px] font-semibold text-muted transition-colors hover:border-brand hover:text-strong"
-        >
-          {accent === "en-US" ? "US" : "UK"}
-        </button>
       </div>
 
       <div class="space-y-4">
         <div class="rounded-xl bg-err-soft/75 px-4 py-3">
-          <p class="text-[11px] font-semibold tracking-wide text-err">
-            Evita el calco del español
-          </p>
+          <p class="text-sm font-semibold text-err">No digas</p>
           <p class="mt-1 text-[0.95rem] text-muted line-through decoration-err/55">
             {current.avoid}
           </p>
@@ -126,9 +105,7 @@ export default function LandingPhraseDemo() {
         <div class="rounded-2xl border border-accent-line bg-brand-wash px-4 py-4">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
-              <p class="text-[11px] font-semibold tracking-wide text-accent-strong">
-                Di natural
-              </p>
+              <p class="text-sm font-semibold text-accent-strong">Di</p>
               <p class="mt-1 font-display text-[1.35rem] leading-snug font-semibold tracking-[-0.02em] text-strong sm:text-[1.5rem]">
                 {current.natural}
               </p>
@@ -154,14 +131,14 @@ export default function LandingPhraseDemo() {
                 speakEnglish(current.natural, { accent, rate: 0.75 })
               }
               aria-label={`Escuchar lento: ${current.natural}`}
-              class="rounded-full bg-panel px-2.5 py-1 font-mono text-xs font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
+              class="rounded-full bg-panel px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
             >
-              Escuchar 0.75x
+              Lento
             </button>
           </div>
         </div>
 
-        <p class="text-[0.86rem] leading-relaxed text-muted">{current.why}</p>
+        <p class="text-sm leading-relaxed text-muted">{current.why}</p>
       </div>
     </div>
   )

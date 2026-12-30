@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Search } from "@lucide/astro"
+import { ArrowRight } from "@lucide/astro"
 import LandingPhraseDemo from "@/features/landing/components/LandingPhraseDemo"
 import { STUDY_MODULES } from "@/features/modules/data"
 import { getUnifiedDictionary } from "@/libs/catalog"
@@ -10,21 +10,9 @@ const studyModulesCount = STUDY_MODULES.filter(
 ).length
 
 const methodSteps = [
-  {
-    num: "01",
-    title: "Entiende el patrón real",
-    body: "Explicaciones cortas en español sin relleno académico, con audio US/UK y los errores más comunes al traducir literal."
-  },
-  {
-    num: "02",
-    title: "Practica un reto a la vez",
-    body: "Ejercicios inmediatos con teclado, escena 3D para preposiciones y decodificador de reducciones habladas."
-  },
-  {
-    num: "03",
-    title: "Fija en tu memoria local",
-    body: "Guarda cualquier expresión en tus tarjetas de repaso espaciado (SRS). Sin cuentas, sin rachas ni distracciones."
-  }
+  { title: "Entiende", body: "Ejemplos con audio y una explicación corta." },
+  { title: "Practica", body: "Un reto a la vez, con respuesta al instante." },
+  { title: "Recuerda", body: "Guarda frases y repásalas a tiempo." }
 ]
 ---
 
@@ -36,10 +24,9 @@ const methodSteps = [
         memoriza.
       </h1>
 
-      <p class="mt-5 max-w-[46ch] text-[1.05rem] leading-[1.72] text-muted">
-        Tu cuaderno personal de inglés nativo: {studyModulesCount} lecciones de
-        A1 a C2, {dictionary.length} expresiones con pronunciación US/UK y
-        práctica enfocada en un solo paso a la vez.
+      <p class="mt-5 max-w-[42ch] text-[1.1rem] leading-[1.65] text-muted">
+        {studyModulesCount} lecciones cortas de A1 a C2 y {dictionary.length}{" "}
+        expresiones con audio. Sin cuentas ni distracciones.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -54,19 +41,9 @@ const methodSteps = [
           href="/dashboard/modules"
           class="btn btn-outline btn-lg"
         >
-          Explorar ruta A1–C2
+          Ver las lecciones
         </a>
       </div>
-
-      <button
-        type="button"
-        id="landing-command-trigger"
-        class="mt-6 inline-flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-strong"
-      >
-        <Search class="h-4 w-4 text-accent" />
-        <span>Buscar cualquier expresión, phrasal verb o reducción</span>
-        <kbd class="kbd">Ctrl K</kbd>
-      </button>
     </div>
 
     <div>
@@ -74,19 +51,17 @@ const methodSteps = [
     </div>
   </div>
 
-  <div class="mt-20 border-t border-line pt-12">
+  <div class="mt-16 border-t border-line pt-10">
     <div class="grid gap-8 md:grid-cols-3 md:gap-10">
-      {methodSteps.map((step) => (
+      {methodSteps.map((step, idx) => (
         <div>
-          <h2 class="flex items-center gap-2.5 font-display text-[1.16rem] font-semibold tracking-[-0.02em] text-strong">
-            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand font-mono text-xs font-bold text-brand-ink">
-              {Number(step.num)}
+          <h2 class="flex items-center gap-2.5 font-display text-[1.3rem] font-semibold tracking-[-0.02em] text-strong">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-active text-base font-semibold text-accent-strong">
+              {idx + 1}
             </span>
             <span>{step.title}</span>
           </h2>
-          <p class="mt-2.5 text-[0.93rem] leading-[1.7] text-muted">
-            {step.body}
-          </p>
+          <p class="mt-2 text-muted">{step.body}</p>
         </div>
       ))}
     </div>

@@ -1,23 +1,7 @@
 ---
 import SpeechStatusBanner from "@/features/dashboard/components/SpeechStatusBanner"
 import CommandDictionary from "@/features/dictionary/components/CommandDictionary"
-import { getUnifiedDictionary } from "@/libs/catalog"
-
-const dictionary = getUnifiedDictionary()
 ---
 
-<CommandDictionary
-  client:idle
-  entries={dictionary}
-/>
+<CommandDictionary client:idle />
 <SpeechStatusBanner client:idle />
-
-<script is:inline>
-  ;(() => {
-    const btn = document.getElementById("landing-command-trigger")
-    if (!btn) return
-    btn.addEventListener("click", () => {
-      window.dispatchEvent(new CustomEvent("englify:open-dictionary"))
-    })
-  })()
-</script>

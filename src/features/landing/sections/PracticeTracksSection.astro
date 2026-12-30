@@ -1,84 +1,44 @@
 ---
 import { ArrowRight } from "@lucide/astro"
-import { EXAMS } from "@/features/practice/data"
+import { PRACTICE_GROUPS } from "@/config/navigation"
 
-const studyTools = [
-  {
-    href: "/dashboard/translator",
-    title: "Traductor EN ↔ ES con detección nativa",
-    line: "Traduce frases completas, escucha pronunciación real y detecta modismos y phrasal verbs al instante.",
-    detail: "Online + frases locales"
-  },
-  {
-    href: "/dashboard/dictionary",
-    title: "Diccionario con fonética IPA y audio",
-    line: "Consulta significados reales, trucos de uso y guarda cualquier entrada directo a tu mazo de repaso.",
-    detail: "Atajo Ctrl K"
-  },
-  {
-    href: "/dashboard/prepositions",
-    title: "Preposiciones 3D y Phrasal Verbs",
-    line: "Entiende la lógica espacial de in, on, at, up y off viendo el movimiento en lugar de memorizar listas.",
-    detail: "Laboratorio visual"
-  },
-  {
-    href: "/dashboard/reductions",
-    title: "Reducciones y registros coloquiales",
-    line: "Compara inglés de libro contra inglés hablado real (gonna, wanna, shoulda) en tres tonos distintos.",
-    detail: "Formal · Diario · Street"
-  },
-  {
-    href: "/dashboard/practice",
-    title: "Exámenes cortos y Flashcards SRS",
-    line: "Convierte lo leído en reflejo automático con pruebas breves y algoritmo SM-2 guardado en tu navegador.",
-    detail: `${EXAMS.length} exámenes + SRS`
-  }
+const highlights = [
+  ...PRACTICE_GROUPS[0].tools,
+  ...PRACTICE_GROUPS[1].tools.slice(0, 1),
+  ...PRACTICE_GROUPS[2].tools.slice(0, 1)
 ]
 ---
 
-<section class="border-t border-line py-16 lg:py-22">
-  <div class="mx-auto grid w-full max-w-[68rem] gap-10 px-4 sm:px-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-14">
+<section class="border-t border-line py-14 lg:py-20">
+  <div class="mx-auto grid w-full max-w-[68rem] gap-8 px-4 sm:px-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14">
     <div>
-      <h2 class="font-display text-[clamp(1.6rem,2.8vw,2.05rem)] leading-tight font-semibold tracking-[-0.028em] text-strong">
-        Herramientas que acompañan tu estudio
+      <h2 class="font-display text-[clamp(1.65rem,3vw,2.15rem)] leading-tight font-semibold tracking-[-0.028em] text-strong">
+        Practica en cinco minutos
       </h2>
-      <p class="mt-3 text-[0.95rem] leading-[1.72] text-muted">
-        Sin cambiar de pestaña: traduce una duda, escúchala a velocidad normal o
-        lenta y conviértela en tarjeta de repaso.
-      </p>
-      <div class="mt-6">
-        <a
-          href="/dashboard"
-          class="btn btn-primary"
-        >
-          <span>Abrir mi sesión de hoy</span>
-          <ArrowRight class="h-4 w-4" />
-        </a>
-      </div>
+      <a
+        href="/dashboard"
+        class="btn btn-primary btn-lg mt-6"
+      >
+        Empezar hoy
+        <ArrowRight class="h-5 w-5" />
+      </a>
     </div>
 
-    <ol class="strip-list">
-      {studyTools.map((tool) => (
-        <li class="strip-row">
+    <ul class="row-list">
+      {highlights.map((tool) => (
+        <li>
           <a
             href={tool.href}
-            class="group grid grid-cols-1 items-baseline gap-x-6 gap-y-1 rounded-xl px-3 py-2 transition-colors hover:bg-panel sm:grid-cols-[minmax(0,1fr)_auto]"
+            class="row-link"
           >
-            <div>
-              <p class="text-[1rem] font-semibold text-strong group-hover:text-accent">
-                {tool.title}
-              </p>
-              <p class="mt-1 text-[0.9rem] leading-relaxed text-muted">
-                {tool.line}
-              </p>
-            </div>
-            <span class="inline-flex items-center gap-2 font-mono text-xs text-faint">
-              <span>{tool.detail}</span>
-              <ArrowRight class="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
+            <span class="min-w-0 flex-1">
+              <span class="row-link-title">{tool.label}</span>
+              <span class="row-link-line">{tool.line}</span>
             </span>
+            <ArrowRight class="h-5 w-5 shrink-0 text-accent" />
           </a>
         </li>
       ))}
-    </ol>
+    </ul>
   </div>
 </section>
