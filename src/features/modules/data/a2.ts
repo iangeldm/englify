@@ -3,10 +3,10 @@ import type { ModuleEntry } from "@/features/modules/types"
 export const A2_MODULES: ModuleEntry[] = [
   {
     "slug": "a2-past-regular-irregular",
-    "title": "Pasado Simple: Regulares (-ed real) e Irregulares por Patrones",
-    "shortTitle": "Regulares e Irregulares",
+    "title": "Pasado simple: verbos regulares e irregulares",
+    "shortTitle": "Pasado simple: verbos regulares e irregulares",
     "summary":
-      "Deja de decir 'wor-ked': aprende las 3 pronunciaciones reales de '-ed' y memoriza verbos irregulares por familias fonéticas.",
+      "Contar lo que ya pasó. Incluye las tres pronunciaciones de -ed y los irregulares agrupados por patrones.",
     "level": "A2",
     "order": 5,
     "category": "verbs",
@@ -48,7 +48,23 @@ export const A2_MODULES: ModuleEntry[] = [
           "'Did' ya marca el pasado; nunca pongas el verbo principal en pasado otra vez."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Contar el fin de semana",
+        "context": "Un colega pregunta qué hiciste.",
+        "en": "I went to the beach and stayed with some friends.",
+        "es": "Fui a la playa y me quedé con unos amigos.",
+        "takeaway":
+          "Mezcla irregulares (went) y regulares (stayed) en el mismo relato."
+      },
+      {
+        "situation": "Explicar un olvido",
+        "context": "No llevaste un documento.",
+        "en": "Sorry, I didn't bring it. I left it at home.",
+        "es": "Perdón, no lo traje. Lo dejé en casa.",
+        "takeaway": "Didn't + bring, en forma base. En afirmativo: left."
+      }
+    ],
     "quickDrills": [
       {
         "id": "a2v-1",
@@ -135,10 +151,10 @@ export const A2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "a2-future-forms",
-    "title": "Futuro Real: going to, will, Present Continuous y Horarios",
-    "shortTitle": "Futuro Real",
+    "title": "Futuro: will, going to y presente continuo",
+    "shortTitle": "Futuro: will, going to y presente continuo",
     "summary":
-      "Cuándo usar will, going to o Present Continuous exactamente como los nativos, sin traducir mecánicamente del español.",
+      "Elegir la forma correcta para decisiones, planes, predicciones, citas y horarios.",
     "level": "A2",
     "order": 6,
     "category": "tenses",
@@ -182,7 +198,23 @@ export const A2_MODULES: ModuleEntry[] = [
           "Horarios oficiales (vuelos, trenes, clases, eventos) usan Present Simple."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Ofrecer ayuda",
+        "context": "Alguien carga varias cajas.",
+        "en": "Those look heavy. I'll help you.",
+        "es": "Parecen pesadas. Te ayudo.",
+        "takeaway":
+          "Decisión en el momento: will. En español usamos el presente."
+      },
+      {
+        "situation": "Confirmar un plan",
+        "context": "Preguntan por tu viernes.",
+        "en": "I'm having dinner with my parents on Friday, but I'm free on Saturday.",
+        "es": "El viernes ceno con mis padres, pero el sábado estoy libre.",
+        "takeaway": "Un plan con fecha y personas va en presente continuo."
+      }
+    ],
     "quickDrills": [
       {
         "id": "a2f-1",
@@ -262,11 +294,10 @@ export const A2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "a2-spoken-reductions",
-    "title":
-      "Inglés Hablado Real: gonna, wanna, gotta, kinda, dunno y Reducciones",
-    "shortTitle": "Reducciones (Gonna/Wanna)",
+    "title": "Reducciones al hablar: gonna, wanna, gotta",
+    "shortTitle": "Reducciones al hablar: gonna, wanna, gotta",
     "summary":
-      "Entiende por qué el inglés real suena tan distinto al libro de texto: contracciones habladas, asimilaciones y cuándo usarlas o evitarlas.",
+      "Entender las formas cortas del inglés hablado, como gonna, wanna, kinda y dunno, y saber cuándo evitarlas.",
     "level": "A2",
     "order": 7,
     "category": "spoken-real",
@@ -318,7 +349,23 @@ export const A2_MODULES: ModuleEntry[] = [
           "Son reducciones fonéticas del habla (y chat casual), no ortografía profesional."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Hacer planes con amigos",
+        "context": "Un mensaje de voz informal.",
+        "en": "I'm gonna grab some food. You wanna come?",
+        "es": "Voy a comer algo. ¿Quieres venir?",
+        "takeaway": "En la pregunta informal, do desaparece: You wanna...?"
+      },
+      {
+        "situation": "Entender a un compañero",
+        "context": "Oyes una respuesta rápida.",
+        "en": "I dunno, I gotta check with my boss.",
+        "es": "No sé, tengo que consultarlo con mi jefa.",
+        "takeaway":
+          "Reconócelas al oír. En un correo formal escribe I don't know y I have to."
+      }
+    ],
     "quickDrills": [
       {
         "id": "a2r-1",
@@ -412,11 +459,10 @@ export const A2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "a2-phrasal-verbs-logic",
-    "title":
-      "Lógica de Partículas I: UP, DOWN, IN, OUT, ON, OFF (Phrasal Verbs sin Memorizar a Ciegas)",
-    "shortTitle": "Partículas: UP/DOWN/OFF",
+    "title": "Phrasal verbs: up, down, in, out, on, off",
+    "shortTitle": "Phrasal verbs: up, down, in, out, on, off",
     "summary":
-      "Descubre el significado oculto detrás de pick up, give up, take off, break down y figure out entendiendo la metáfora espacial de cada partícula.",
+      "Qué idea aporta cada partícula en verbos como pick up, give up, take off, break down y figure out.",
     "level": "A2",
     "order": 8,
     "category": "phrasal-particles",
@@ -461,7 +507,23 @@ export const A2_MODULES: ModuleEntry[] = [
           "'of' (/əv/) es pertenencia; 'off' (/ɔːf/) es separación o apagado."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Levantar el ánimo",
+        "context": "Un amigo quiere abandonar un curso.",
+        "en": "Don't give up now. You're almost done!",
+        "es": "No te rindas ahora. ¡Ya casi terminas!",
+        "takeaway": "Give up no lleva objeto si se entiende qué abandona."
+      },
+      {
+        "situation": "Un problema en la carretera",
+        "context": "Llamas porque vas tarde.",
+        "en": "My car broke down, but I'll figure something out.",
+        "es": "Se me dañó el carro, pero algo se me ocurrirá.",
+        "takeaway":
+          "Break down = dejar de funcionar. Figure out = encontrar la solución."
+      }
+    ],
     "quickDrills": [
       {
         "id": "a2pv-1",
@@ -553,10 +615,10 @@ export const A2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "a2-comparatives-superlatives",
-    "title": "Comparativos, Superlativos y 'As...As' en Conversaciones Reales",
-    "shortTitle": "Comparativos A2",
+    "title": "Comparativos y superlativos",
+    "shortTitle": "Comparativos y superlativos",
     "summary":
-      "Compara opciones, precios, ciudades y hábitos con naturalidad usando -er/more, intensificadores nativos (way better, a bit faster) y estructuras 'as...as'.",
+      "Comparar personas, lugares y precios con -er, more, the most y as... as, y graduar con way better o a bit faster.",
     "level": "A2",
     "order": 8.2,
     "category": "core-grammar",
@@ -703,10 +765,10 @@ export const A2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "a2-daily-survival-travel",
-    "title": "Supervivencia Real: Cafés, Viajes, Pedir Favores y Small Talk",
-    "shortTitle": "Vida Diaria y Viajes",
+    "title": "Viajes y situaciones cotidianas",
+    "shortTitle": "Viajes y situaciones cotidianas",
     "summary":
-      "Reemplaza frases rígidas de libro por las expresiones exactas que usan los nativos al ordenar comida, moverse por una ciudad y conversar sin incomodidad.",
+      "Frases para pedir en un café, moverte por una ciudad, pedir favores y conversar un poco.",
     "level": "A2",
     "order": 8.6,
     "category": "spoken-real",

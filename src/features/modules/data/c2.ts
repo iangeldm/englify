@@ -3,11 +3,10 @@ import type { ModuleEntry } from "@/features/modules/types"
 export const C2_MODULES: ModuleEntry[] = [
   {
     "slug": "c2-nuance-pragmatics",
-    "title":
-      "Precisión Nativa C2: Matices, Hedging, Subjuntivo y Phrasal Verbs Complejos",
-    "shortTitle": "Maestría C2",
+    "title": "Matices, hedging y subjuntivo formal",
+    "shortTitle": "Matices, hedging y subjuntivo formal",
     "summary":
-      "El último escalón hacia el inglés nativo: diplomacia lingüística (hedging), subjuntivo formal, phrasal verbs C2 y dominio absoluto del tono.",
+      "Graduar lo que afirmas, elegir el tono y usar subjuntivo formal y phrasal verbs avanzados.",
     "level": "C2",
     "order": 23,
     "category": "colloquial",
@@ -53,7 +52,22 @@ export const C2_MODULES: ModuleEntry[] = [
           "En inglés formal (especialmente US), el subjuntivo tras suggest/recommend/insist/vital usa el verbo en forma base sin '-s' ni 'is'."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Dar una valoración delicada",
+        "context": "Revisas el informe de un colega con más experiencia.",
+        "en": "It's a strong draft, though the second section could arguably be fleshed out a little.",
+        "es": "Es un buen borrador, aunque la segunda sección quizá podría desarrollarse un poco más.",
+        "takeaway": "Elogio, matiz y sugerencia, en ese orden."
+      },
+      {
+        "situation": "Cerrar una discusión sin ceder",
+        "context": "No llegan a un acuerdo.",
+        "en": "Be that as it may, we still need to decide by Friday.",
+        "es": "Sea como sea, tenemos que decidir antes del viernes.",
+        "takeaway": "Reconoce el punto sin darle la razón y avanza."
+      }
+    ],
     "quickDrills": [
       {
         "id": "c2n-1",

@@ -3,10 +3,10 @@ import type { ModuleEntry } from "@/features/modules/types"
 export const B1_MODULES: ModuleEntry[] = [
   {
     "slug": "b1-present-perfect",
-    "title": "Presente Perfecto vs. Pasado Simple (Sin Dudas de Una Vez)",
-    "shortTitle": "Presente Perfecto",
+    "title": "Presente perfecto y pasado simple",
+    "shortTitle": "Presente perfecto y pasado simple",
     "summary":
-      "La regla exacta del 'puente al presente': cuándo usar I have done frente a I did, más for/since, just/already/yet y ever/never.",
+      "Cuándo usar I have done y cuándo I did, con for, since, just, already, yet, ever y never.",
     "level": "B1",
     "order": 9,
     "category": "tenses",
@@ -54,7 +54,23 @@ export const B1_MODULES: ModuleEntry[] = [
           "'Have you... yet?' conecta directamente el resultado con el momento presente."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Hablar de experiencias",
+        "context": "Conoces a alguien que viaja mucho.",
+        "en": "Have you ever tried sushi? — Yes, I tried it in Tokyo last year.",
+        "es": "¿Alguna vez has probado el sushi? — Sí, lo probé en Tokio el año pasado.",
+        "takeaway":
+          "La experiencia va en perfecto. Con last year, pasado simple."
+      },
+      {
+        "situation": "Dar una noticia",
+        "context": "Acabas de recibir un mensaje.",
+        "en": "Guess what? I've just passed my driving test!",
+        "es": "¿Sabes qué? ¡Acabo de aprobar el examen de conducir!",
+        "takeaway": "Just + participio = acabar de."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b1pp-1",
@@ -154,10 +170,10 @@ export const B1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b1-perfect-continuous",
-    "title": "Presente y Pasado Perfecto Continuo + Pasado Perfecto",
-    "shortTitle": "Tiempos Perfectos II",
+    "title": "Pasado perfecto y perfectos continuos",
+    "shortTitle": "Pasado perfecto y perfectos continuos",
     "summary":
-      "Domina 'el pasado del pasado' (had done) y expresa duración con esfuerzo o evidencia visible (have/had been doing).",
+      "Hablar de lo que ocurrió antes de otro momento pasado con had done, y de duración con have o had been doing.",
     "level": "B1",
     "order": 10,
     "category": "tenses",
@@ -199,7 +215,22 @@ export const B1_MODULES: ModuleEntry[] = [
           "Verbos de estado (know, like, believe, own, understand) NO van en continuo (-ing); usan Present Perfect Simple."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Explicar por qué estás cansado",
+        "context": "Tu compañero lo nota.",
+        "en": "I've been studying since six this morning.",
+        "es": "Llevo estudiando desde las seis de la mañana.",
+        "takeaway": "Llevar + gerundio = have been + -ing."
+      },
+      {
+        "situation": "Contar un malentendido",
+        "context": "Llegaste tarde a una cita.",
+        "en": "By the time I got there, she had already left.",
+        "es": "Cuando llegué, ella ya se había ido.",
+        "takeaway": "Had left ocurrió antes que got."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b1pc-1",
@@ -292,11 +323,10 @@ export const B1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b1-prepositions-advanced",
-    "title":
-      "Preposiciones en Conflicto: OF, TO, FOR, BY, INTO, ONTO y Colisiones Hispanas",
-    "shortTitle": "OF / TO / FOR / INTO",
+    "title": "Preposiciones después de verbos y adjetivos",
+    "shortTitle": "Preposiciones después de verbos y adjetivos",
     "summary":
-      "Elimina los errores más persistentes al traducir del español: depend ON, listen TO, good AT, to vs. for, of vs. off e in vs. into.",
+      "Combinaciones como depend on, listen to y good at, y las diferencias entre to y for, of y off, in e into.",
     "level": "B1",
     "order": 11,
     "category": "prepositions",
@@ -344,7 +374,22 @@ export const B1_MODULES: ModuleEntry[] = [
         "why": "think ABOUT/OF · good/bad AT · wait FOR · dream ABOUT/OF."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Pedir una disculpa",
+        "context": "Llegaste tarde a una reunión.",
+        "en": "I apologize for being late. Thanks for waiting for me.",
+        "es": "Pido disculpas por llegar tarde. Gracias por esperarme.",
+        "takeaway": "For + -ing. Y wait siempre lleva for."
+      },
+      {
+        "situation": "Hablar de tus fortalezas",
+        "context": "En una entrevista.",
+        "en": "I'm good at solving problems, and I'm interested in learning more about design.",
+        "es": "Soy bueno resolviendo problemas y me interesa aprender más sobre diseño.",
+        "takeaway": "Good at, interested in: apréndelas en bloque."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b1pr-1",
@@ -434,11 +479,10 @@ export const B1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b1-modals-habits",
-    "title":
-      "Modales, Semimodales y Hábitos (used to / be used to / get used to)",
-    "shortTitle": "Modales y Hábitos",
+    "title": "Used to, be used to y get used to",
+    "shortTitle": "Used to, be used to y get used to",
     "summary":
-      "Domina must vs. have to, should/could/might y la trampa más común del B1: used to do vs. be/get used to doing.",
+      "Hablar de hábitos pasados y de acostumbrarse a algo, con un repaso de must, have to, should, could y might.",
     "level": "B1",
     "order": 12,
     "category": "core-grammar",
@@ -487,7 +531,22 @@ export const B1_MODULES: ModuleEntry[] = [
           "En 'be/get used to', el 'to' es preposición y exige verbo en '-ing' o sustantivo."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Hablar de tu infancia",
+        "context": "Conversas con un amigo nuevo.",
+        "en": "I used to play in the street until dark.",
+        "es": "De niño jugaba en la calle hasta que anochecía.",
+        "takeaway": "El imperfecto español suele ser used to."
+      },
+      {
+        "situation": "Adaptarte a otro país",
+        "context": "Te preguntan cómo va todo.",
+        "en": "I'm still getting used to driving on the left.",
+        "es": "Todavía me estoy acostumbrando a conducir por la izquierda.",
+        "takeaway": "Aquí to va seguido de -ing."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b1m-1",
@@ -570,10 +629,10 @@ export const B1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b1-conditionals-0-1-2",
-    "title": "Condicionales 0, 1 y 2: Hechos, Planes Reales e Hipótesis",
-    "shortTitle": "Condicionales 0, 1 y 2",
+    "title": "Condicionales cero, primero y segundo",
+    "shortTitle": "Condicionales cero, primero y segundo",
     "summary":
-      "Domina la arquitectura real de las frases con IF (y UNLESS) sin meter 'would' dentro de la cláusula 'if'.",
+      "Hablar de hechos, posibilidades reales y situaciones imaginarias con if y unless.",
     "level": "B1",
     "order": 13,
     "category": "core-grammar",
@@ -613,7 +672,22 @@ export const B1_MODULES: ModuleEntry[] = [
         "why": "'Unless' ya significa 'si no'; no pongas doble negación."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Negociar un plan",
+        "context": "Organizas una salida.",
+        "en": "If we leave at eight, we'll miss the traffic.",
+        "es": "Si salimos a las ocho, evitamos el tráfico.",
+        "takeaway": "Presente después de if, will en el resultado."
+      },
+      {
+        "situation": "Dar un consejo",
+        "context": "Una amiga duda si aceptar un trabajo.",
+        "en": "If I were you, I'd ask for more details first.",
+        "es": "Yo que tú, primero pediría más detalles.",
+        "takeaway": "If I were you es la forma más natural de aconsejar."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b1c-1",
@@ -694,10 +768,10 @@ export const B1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b1-phrasal-separable",
-    "title": "Phrasal Verbs II: Separables, Inseparables y de 3 Palabras",
-    "shortTitle": "Phrasal Verbs II",
+    "title": "Phrasal verbs separables e inseparables",
+    "shortTitle": "Phrasal verbs separables e inseparables",
     "summary":
-      "Domina la regla de oro del pronombre ('pick it up' ✅ vs 'pick up it' ❌) y los phrasal verbs de 3 palabras imprescindibles en B1–B2.",
+      "Dónde va el objeto en pick it up y otros phrasal verbs, incluidos los de tres palabras.",
     "level": "B1",
     "order": 14,
     "category": "phrasal-particles",
@@ -740,7 +814,23 @@ export const B1_MODULES: ModuleEntry[] = [
           "Aquí 'to' es preposición (no infinitivo), así que exige verbo en '-ing' o sustantivo ('looking forward to the trip')."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Hablar de una entrega",
+        "context": "Un archivo no abre.",
+        "en": "I can't figure it out. Could you look into it?",
+        "es": "No logro resolverlo. ¿Podrías revisarlo?",
+        "takeaway":
+          "Figure out es separable: el pronombre va en medio. Look into no lo es."
+      },
+      {
+        "situation": "En casa",
+        "context": "Vas a dormir y hay ruido.",
+        "en": "The TV is too loud. Can you turn it down?",
+        "es": "El televisor está muy alto. ¿Le bajas el volumen?",
+        "takeaway": "Turn it down, nunca turn down it."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b1pv-1",
@@ -833,10 +923,10 @@ export const B1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b1-work-meetings-emails",
-    "title": "Inglés para Trabajo, Reuniones, Standups y Correos Reales",
-    "shortTitle": "Trabajo y Reuniones",
+    "title": "Reuniones y correos de trabajo",
+    "shortTitle": "Reuniones y correos de trabajo",
     "summary":
-      "Comunica avances, bloqueos, dudas y seguimientos en reuniones y mensajes (Slack/email) de forma clara, profesional y sin sonar como plantilla robótica.",
+      "Informar avances, bloqueos, dudas y seguimientos en reuniones, chats y correos.",
     "level": "B1",
     "order": 14.3,
     "category": "colloquial",
@@ -1003,10 +1093,10 @@ export const B1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b1-connectors-storytelling",
-    "title": "Conectores Fluidos para Contar Historias y Conversar Sin Pausas",
-    "shortTitle": "Conectores de Historia",
+    "title": "Conectores para contar historias",
+    "shortTitle": "Conectores para contar historias",
     "summary":
-      "Deja de unir frases solo con 'and / but / because'. Usa conectores reales de conversación como 'actually', 'anyway', 'turns out', 'by the way' y 'on top of that'.",
+      "Enlazar una anécdota con actually, anyway, turns out, by the way y on top of that.",
     "level": "B1",
     "order": 14.7,
     "category": "spoken-real",

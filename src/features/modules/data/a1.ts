@@ -3,10 +3,10 @@ import type { ModuleEntry } from "@/features/modules/types"
 export const A1_MODULES: ModuleEntry[] = [
   {
     "slug": "a1-core-foundations",
-    "title": "Cimientos Reales: To Be, Presente Simple y Orden SVO",
-    "shortTitle": "Cimientos A1",
+    "title": "Presente simple y orden de la frase",
+    "shortTitle": "Presente simple y orden de la frase",
     "summary":
-      "Domina el orden estricto Sujeto-Verbo-Objeto, preguntas naturales con do/does y las contracciones que sí usan los nativos.",
+      "Hablar de hechos y hábitos con el orden sujeto, verbo y objeto. Incluye preguntas y negaciones con do y does.",
     "level": "A1",
     "order": 1,
     "category": "core-grammar",
@@ -161,10 +161,10 @@ export const A1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "a1-articles-nouns",
-    "title": "Artículos (a, an, the, Ø) y Contables / Incontables",
-    "shortTitle": "Artículos y Contables",
+    "title": "Artículos y sustantivos contables e incontables",
+    "shortTitle": "Artículos y sustantivos contables e incontables",
     "summary":
-      "Deja de poner 'the' donde sobra y domina a/an por sonido, much/many, a few/a little y sustantivos incontables engañosos.",
+      "Cuándo usar a, an, the o ningún artículo, y cómo contar con much, many, a few y a little.",
     "level": "A1",
     "order": 2,
     "category": "core-grammar",
@@ -213,7 +213,22 @@ export const A1_MODULES: ModuleEntry[] = [
           "La 'h' en 'hour' es muda (suena /aʊər/), así que va 'an'. En 'university' suena /juː/ (consonante), así que va 'a'."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Pedir en una cafetería",
+        "context": "Pides algo por primera vez y luego lo mencionas otra vez.",
+        "en": "I'd like a sandwich and a juice. Is the juice cold?",
+        "es": "Quiero un sándwich y un jugo. ¿El jugo está frío?",
+        "takeaway": "Primera mención: a. Segunda mención: the."
+      },
+      {
+        "situation": "Pedir un consejo",
+        "context": "Hablas con un compañero de trabajo.",
+        "en": "Can I ask you for some advice?",
+        "es": "¿Te puedo pedir un consejo?",
+        "takeaway": "Advice es incontable: some advice, nunca an advice."
+      }
+    ],
     "quickDrills": [
       {
         "id": "a1a-1",
@@ -306,11 +321,10 @@ export const A1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "a1-prepositions-core",
-    "title":
-      "Preposiciones Esenciales: IN, ON, AT (Espacio, Tiempo y Transporte)",
-    "shortTitle": "IN / ON / AT en 3D",
+    "title": "Preposiciones in, on y at",
+    "shortTitle": "Preposiciones in, on y at",
     "summary":
-      "Aprende de una vez la lógica visual 3D de IN (volumen), ON (superficie) y AT (punto exacto) con laboratorio interactivo Three.js.",
+      "Elegir entre in, on y at para hablar de lugares, horas, fechas y transporte, con un laboratorio 3D.",
     "level": "A1",
     "order": 3,
     "category": "prepositions",
@@ -358,7 +372,23 @@ export const A1_MODULES: ModuleEntry[] = [
           "En un coche o taxi no puedes caminar; entras en un volumen cerrado → IN."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Quedar con alguien",
+        "context": "Acuerdan hora y lugar.",
+        "en": "Let's meet at the station on Friday at six.",
+        "es": "Veámonos en la estación el viernes a las seis.",
+        "takeaway": "At + punto, on + día, at + hora."
+      },
+      {
+        "situation": "Decir dónde estás",
+        "context": "Te llaman por teléfono.",
+        "en": "I'm on the bus. I'll be at home in ten minutes.",
+        "es": "Estoy en el bus. Llego a casa en diez minutos.",
+        "takeaway":
+          "On the bus, pero in the car. In ten minutes = dentro de diez minutos."
+      }
+    ],
     "quickDrills": [
       {
         "id": "a1p-1",
@@ -450,10 +480,10 @@ export const A1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "a1-pronunciation-ipa",
-    "title": "Pronunciación Base: Vocales Cortas/Largas, Schwa /ə/ y TH",
-    "shortTitle": "Pronunciación e IPA",
+    "title": "Pronunciación: vocales, schwa y th",
+    "shortTitle": "Pronunciación: vocales, schwa y th",
     "summary":
-      "Entrena los sonidos que el español no tiene: el secreto del schwa /ə/, pares mínimos (ship/sheep, live/leave) y las dos 'th'.",
+      "Sonidos que el español no tiene: vocales cortas y largas, la schwa /ə/ y las dos th, con símbolos IPA.",
     "level": "A1",
     "order": 4,
     "category": "pronunciation",
@@ -503,7 +533,23 @@ export const A1_MODULES: ModuleEntry[] = [
           "Separa 'think' (/θ/) de 'sink' (/s/) y 'they' (/ð/) de 'day' (/d/)."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Deletrear tu nombre",
+        "context": "Te piden tu apellido por teléfono.",
+        "en": "My last name is Vega. That's V as in Victor, E, G, A.",
+        "es": "Mi apellido es Vega. Con V de Victor, E, G, A.",
+        "takeaway": "V as in Victor evita que oigan una B."
+      },
+      {
+        "situation": "Pedir que repitan",
+        "context": "No distinguiste una palabra.",
+        "en": 'Sorry, did you say "live" or "leave"?',
+        "es": "Perdón, ¿dijiste «live» o «leave»?",
+        "takeaway":
+          "Preguntar por las dos opciones es más claro que decir What?"
+      }
+    ],
     "quickDrills": [
       {
         "id": "a1pr-1",
@@ -589,10 +635,10 @@ export const A1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "a1-questions-wh-everyday",
-    "title": "Preguntas Reales: WH + How much, How many, How long y How often",
-    "shortTitle": "Preguntas WH",
+    "title": "Preguntas con what, where, when y how",
+    "shortTitle": "Preguntas con what, where, when y how",
     "summary":
-      "Haz cualquier pregunta en segundos siguiendo el patrón único de auxiliares y domina las combinaciones más usadas con 'How...' en la vida diaria.",
+      "Hacer preguntas de información con palabras WH, y con how much, how many, how long y how often.",
     "level": "A1",
     "order": 4.5,
     "category": "core-grammar",

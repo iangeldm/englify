@@ -5,10 +5,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ A1 */
   {
     slug: "a1-numbers-dates-prices",
-    title: "Números, Fechas y Precios",
-    shortTitle: "Números, Fechas y Precios",
+    title: "Números, fechas y precios",
+    shortTitle: "Números, fechas y precios",
     summary:
-      "Di precios, fechas, años y teléfonos sin dudar, y distingue thirteen de thirty al escucharlos.",
+      "Decir precios, fechas, años y teléfonos, y distinguir thirteen de thirty al escuchar.",
     level: "A1",
     order: 1.7,
     category: "core-grammar",
@@ -155,10 +155,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a1-family-describing-people",
-    title: "La Familia y Cómo Describir Personas",
-    shortTitle: "Familia y Personas",
+    title: "La familia y la descripción de personas",
+    shortTitle: "La familia y la descripción de personas",
     summary:
-      "Presenta a tu familia y describe a alguien con be, have y look like sin mezclarlos.",
+      "Presentar a tu familia y describir a alguien con be, have y look like.",
     level: "A1",
     order: 1.8,
     category: "core-grammar",
@@ -302,10 +302,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a1-directions-imperatives",
-    title: "Dar Direcciones e Instrucciones",
-    shortTitle: "Direcciones e Instrucciones",
+    title: "Imperativos e indicaciones",
+    shortTitle: "Imperativos e indicaciones",
     summary:
-      "Pide y da indicaciones en la calle con frases cortas: go straight, turn left, it's on your right.",
+      "Dar instrucciones y pedir o explicar cómo llegar: go straight, turn left, it's on your right.",
     level: "A1",
     order: 4.9,
     category: "spoken-real",
@@ -454,10 +454,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ A2 */
   {
     slug: "a2-restaurant-shopping",
-    title: "Restaurantes y Tiendas",
-    shortTitle: "Restaurantes y Tiendas",
+    title: "En el restaurante y en la tienda",
+    shortTitle: "En el restaurante y en la tienda",
     summary:
-      "Pide comida, prueba ropa y resuelve problemas con frases amables que se usan de verdad.",
+      "Pedir comida, probarte ropa, pagar y resolver problemas con amabilidad.",
     level: "A2",
     order: 8.65,
     category: "spoken-real",
@@ -606,10 +606,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a2-health-doctor",
-    title: "Salud: Explicar Qué Te Pasa",
-    shortTitle: "Salud y Médico",
+    title: "La salud y la consulta médica",
+    shortTitle: "La salud y la consulta médica",
     summary:
-      "Describe un dolor, pide una cita y entiende las preguntas básicas de una consulta.",
+      "Describir síntomas, pedir una cita y entender las preguntas del médico.",
     level: "A2",
     order: 8.7,
     category: "spoken-real",
@@ -752,10 +752,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a2-too-enough-so-such",
-    title: "Too, Enough, So y Such",
-    shortTitle: "Too, Enough, So, Such",
+    title: "Too, enough, so y such",
+    shortTitle: "Too, enough, so y such",
     summary:
-      "Di que algo es demasiado, suficiente o muy intenso, y coloca cada palabra en su sitio.",
+      "Decir que algo es demasiado, suficiente o muy intenso, y dónde va cada palabra.",
     level: "A2",
     order: 8.3,
     category: "core-grammar",
@@ -903,9 +903,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ B1 */
   {
     slug: "b1-opinions-agreeing",
-    title: "Opinar, Estar de Acuerdo y Discrepar",
-    shortTitle: "Opinar y Discrepar",
-    summary: "Da tu opinión, apoya la de otros y discrepa sin sonar agresivo.",
+    title: "Opinar, estar de acuerdo y discrepar",
+    shortTitle: "Opinar, estar de acuerdo y discrepar",
+    summary:
+      "Dar tu opinión, apoyar la de otra persona y mostrar desacuerdo con respeto.",
     level: "B1",
     order: 14.4,
     category: "spoken-real",
@@ -1047,10 +1048,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   },
   {
     slug: "b1-job-interview",
-    title: "La Entrevista de Trabajo",
-    shortTitle: "Entrevista de Trabajo",
+    title: "La entrevista de trabajo",
+    shortTitle: "La entrevista de trabajo",
     summary:
-      "Responde las preguntas más comunes con ejemplos claros y el tiempo verbal correcto.",
+      "Responder las preguntas más comunes con ejemplos y el tiempo verbal correcto.",
     level: "B1",
     order: 14.5,
     category: "spoken-real",
@@ -1199,10 +1200,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ B2 */
   {
     slug: "b2-wish-if-only",
-    title: "Wish e If Only: Deseos y Arrepentimientos",
-    shortTitle: "Wish e If Only",
+    title: "Deseos y arrepentimientos: wish e if only",
+    shortTitle: "Deseos y arrepentimientos: wish e if only",
     summary:
-      "Expresa lo que te gustaría que fuera distinto ahora, en el pasado o en otra persona.",
+      "Expresar lo que quisieras que fuera distinto ahora, en el pasado o en otra persona.",
     level: "B2",
     order: 18.2,
     category: "tenses",
@@ -1349,10 +1350,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   },
   {
     slug: "b2-small-talk",
-    title: "Small Talk: Empezar, Seguir y Cerrar una Charla",
-    shortTitle: "Small Talk",
+    title: "Small talk: conversación informal",
+    shortTitle: "Small talk: conversación informal",
     summary:
-      "Rompe el hielo, mantén viva la conversación con reacciones y despídete sin incomodidad.",
+      "Empezar una charla, mantenerla con reacciones y preguntas, y despedirte.",
     level: "B2",
     order: 20.4,
     category: "colloquial",
@@ -1505,10 +1506,10 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ C1 */
   {
     slug: "c1-ellipsis-short-answers",
-    title: "Decir Menos: Elipsis y Sustitución",
-    shortTitle: "Elipsis y Sustitución",
+    title: "Elipsis y sustitución",
+    shortTitle: "Elipsis y sustitución",
     summary:
-      "Omite lo que ya se entiende, como hacen los nativos: I hope so, neither do I, want to?",
+      "Omitir o reemplazar lo que ya se entiende: I hope so, neither do I, want to?",
     level: "C1",
     order: 21.3,
     category: "spoken-real",
@@ -1653,10 +1654,9 @@ export const EXTRA_EVERYDAY_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ C2 */
   {
     slug: "c2-stress-changes-meaning",
-    title: "La Palabra Que Subrayas Cambia el Mensaje",
-    shortTitle: "Énfasis e Intención",
-    summary:
-      "Usa la entonación para corregir, insinuar o contrastar sin cambiar una sola palabra.",
+    title: "Entonación y énfasis: cambiar el sentido",
+    shortTitle: "Entonación y énfasis: cambiar el sentido",
+    summary: "Corregir, insinuar o contrastar según la palabra que acentúas.",
     level: "C2",
     order: 23.2,
     category: "pronunciation",

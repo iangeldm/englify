@@ -5,11 +5,10 @@ export const EXTRA_ADVANCED_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ B1 */
   {
     slug: "b1-relative-clauses",
-    title:
-      "Cláusulas Relativas (who, which, that, where, whose) y Cuándo Omitirlas",
-    shortTitle: "Cláusulas Relativas",
+    title: "Oraciones de relativo",
+    shortTitle: "Oraciones de relativo",
     summary:
-      "Une frases largas con fluidez usando who, which, that, where y whose, y aprende cuándo los nativos eliminan el pronombre relativo.",
+      "Unir ideas con who, which, that, where y whose, y saber cuándo se puede omitir el pronombre.",
     level: "B1",
     order: 10.5,
     category: "core-grammar",
@@ -146,11 +145,10 @@ export const EXTRA_ADVANCED_MODULES: ModuleEntry[] = [
   },
   {
     slug: "b1-question-tags-short-answers",
-    title:
-      "Question Tags y Respuestas Cortas (isn't it?, So do I, Neither did I)",
-    shortTitle: "Question Tags y Respuestas",
+    title: "Question tags y respuestas cortas",
+    shortTitle: "Question tags y respuestas cortas",
     summary:
-      "Suena conversacional confirmando ideas con question tags y coincidiendo con otros usando So do I / Neither do I en lugar de repetir todo.",
+      "Confirmar información con isn't it? o don't you?, y coincidir con so do I y neither do I.",
     level: "B1",
     order: 12.5,
     category: "spoken-real",
@@ -284,10 +282,10 @@ export const EXTRA_ADVANCED_MODULES: ModuleEntry[] = [
   },
   {
     slug: "b1-confusing-verbs-make-do",
-    title: "Make vs. Do, Say vs. Tell, Lend vs. Borrow y Otros Pares Confusos",
-    shortTitle: "Make/Do y Pares Confusos",
+    title: "Verbos que se confunden: make y do, say y tell",
+    shortTitle: "Verbos que se confunden: make y do, say y tell",
     summary:
-      "Resuelve de una vez los pares de verbos donde el español usa una sola palabra y el inglés exige distinguir con exactitud.",
+      "Elegir entre pares que el español suele decir con un solo verbo, como make y do, say y tell, lend y borrow.",
     level: "B1",
     order: 13.5,
     category: "verbs",
@@ -426,10 +424,10 @@ export const EXTRA_ADVANCED_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ B2 */
   {
     slug: "b2-future-perfect-continuous",
-    title: "Futuro Continuo y Futuro Perfecto (will be doing / will have done)",
-    shortTitle: "Futuro Perfecto y Continuo",
+    title: "Futuro continuo y futuro perfecto",
+    shortTitle: "Futuro continuo y futuro perfecto",
     summary:
-      "Proyecta hitos y escenas futuras con exactitud: qué estará pasando a esa hora y qué ya habrás completado antes de una fecha límite.",
+      "Decir qué estará pasando en un momento futuro con will be doing y qué habrá terminado antes con will have done.",
     level: "B2",
     order: 16.5,
     category: "tenses",
@@ -573,10 +571,10 @@ export const EXTRA_ADVANCED_MODULES: ModuleEntry[] = [
   },
   {
     slug: "b2-participle-clauses",
-    title: "Oraciones de Participio (-ing / -ed) para Sonar Conciso y Avanzado",
-    shortTitle: "Oraciones de Participio",
+    title: "Oraciones de participio",
+    shortTitle: "Oraciones de participio",
     summary:
-      "Comprime explicaciones largas en frases elegantes con participios presentes (-ing), pasados (-ed) y perfectos (having + V3) sin caer en errores de sujeto.",
+      "Acortar frases con -ing, -ed y having + participio, cuidando que el sujeto sea el mismo.",
     level: "B2",
     order: 18.5,
     category: "core-grammar",
@@ -713,10 +711,10 @@ export const EXTRA_ADVANCED_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ C1 */
   {
     slug: "c1-discourse-markers-cohesion",
-    title: "Marcadores del Discurso, Matices y Cohesión en Conversación Larga",
-    shortTitle: "Marcadores del Discurso",
+    title: "Marcadores del discurso y cohesión",
+    shortTitle: "Marcadores del discurso y cohesión",
     summary:
-      "Estructura intervenciones largas con naturalidad usando That said, What it comes down to is, On balance y As far as... is concerned.",
+      "Organizar intervenciones largas con that said, on balance, what it comes down to is y as far as... is concerned.",
     level: "C1",
     order: 21.5,
     category: "spoken-real",
@@ -849,10 +847,10 @@ export const EXTRA_ADVANCED_MODULES: ModuleEntry[] = [
   },
   {
     slug: "c1-advanced-register-diplomacy",
-    title: "Registro Formal, Lenguaje Diplomático y Estructuras de Precisión",
-    shortTitle: "Diplomacia y Registro C1",
+    title: "Subjuntivo y lenguaje diplomático",
+    shortTitle: "Subjuntivo y lenguaje diplomático",
     summary:
-      "Domina el subjuntivo mandativo, el pasado de cortesía y el desacuerdo diplomático para negociaciones, entrevistas y escritos profesionales.",
+      "Usar el subjuntivo en peticiones formales, el pasado de cortesía y el desacuerdo diplomático en contextos profesionales.",
     level: "C1",
     order: 22.8,
     category: "colloquial",
@@ -992,10 +990,10 @@ export const EXTRA_ADVANCED_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ C2 */
   {
     slug: "c2-irony-understatement-culture",
-    title: "Ironía, Understatement, Humor Sutil y Pragmática Cultural",
-    shortTitle: "Ironía y Understatement",
+    title: "Ironía, understatement y humor",
+    shortTitle: "Ironía, understatement y humor",
     summary:
-      "Decodifica lo que los nativos quieren decir entre líneas: understatement, respuestas secas (deadpan), cortesía indirecta y humor cultural.",
+      "Reconocer lo que se dice entre líneas: ironía, humor seco, cortesía indirecta y referencias culturales.",
     level: "C2",
     order: 23.5,
     category: "colloquial",
@@ -1134,10 +1132,10 @@ export const EXTRA_ADVANCED_MODULES: ModuleEntry[] = [
   },
   {
     slug: "c2-rhetoric-idiomatic-mastery",
-    title: "Retórica, Metáforas Idiomáticas y Precisión Estilística Nativa",
-    shortTitle: "Retórica y Metáforas C2",
+    title: "Retórica y metáforas idiomáticas",
+    shortTitle: "Retórica y metáforas idiomáticas",
     summary:
-      "Eleva tu expresión oral y escrita reemplazando adverbios débiles por verbos precisos, estructuras paralelas y metáforas idiomáticas de impacto.",
+      "Dar fuerza a un texto o discurso con verbos precisos, estructuras paralelas y metáforas.",
     level: "C2",
     order: 24,
     category: "colloquial",

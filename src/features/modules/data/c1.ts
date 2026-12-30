@@ -3,11 +3,10 @@ import type { ModuleEntry } from "@/features/modules/types"
 export const C1_MODULES: ModuleEntry[] = [
   {
     "slug": "c1-connected-speech",
-    "title":
-      "Connected Speech Avanzado: Linking, Flap T, Elisión y Ritmo Nativo",
-    "shortTitle": "Connected Speech C1",
+    "title": "Enlace de sonidos y ritmo al hablar",
+    "shortTitle": "Enlace de sonidos y ritmo al hablar",
     "summary":
-      "Por qué los nativos parecen hablar rapidísimo: aprende a enlazar consonante+vocal, el Flap T americano, la pérdida de /t/-/d/ y el énfasis de oración.",
+      "Cómo se unen las palabras al hablar rápido: linking, flap T, pérdida de T y D, y acento de la frase.",
     "level": "C1",
     "order": 21,
     "category": "pronunciation",
@@ -52,7 +51,22 @@ export const C1_MODULES: ModuleEntry[] = [
           "El contraste entre sílabas fuertes y débiles es lo que vuelve comprensible tu inglés."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Una llamada rápida",
+        "context": "Oyes algo como «whaddaya wanna do».",
+        "en": "What do you want to do tonight?",
+        "es": "¿Qué quieres hacer esta noche?",
+        "takeaway": "Ocho sílabas caben en tres golpes: WHAT, DO, toNIGHT."
+      },
+      {
+        "situation": "Pedir algo en un café",
+        "context": "Quieres sonar fluido.",
+        "en": "Can I get a cup of tea?",
+        "es": "¿Me da una taza de té?",
+        "takeaway": "Une las palabras: ca-nai ge-ta cu-pa tea."
+      }
+    ],
     "quickDrills": [
       {
         "id": "c1cs-1",
@@ -148,11 +162,10 @@ export const C1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "c1-inversion-cleft-modals",
-    "title":
-      "Inversión Negativa, Cleft Sentences y Modales de Deducción Pasada",
-    "shortTitle": "Inversión y Cleft C1",
+    "title": "Inversión, oraciones hendidas y deducción en pasado",
+    "shortTitle": "Inversión, oraciones hendidas y deducción en pasado",
     "summary":
-      "Estructuras de alto impacto para argumentar, enfatizar y deducir en C1: Not only did..., Seldom have I..., What matters is... y must/can't have.",
+      "Dar énfasis con not only did y what matters is, y deducir sobre el pasado con must have y can't have.",
     "level": "C1",
     "order": 22,
     "category": "core-grammar",
@@ -194,7 +207,22 @@ export const C1_MODULES: ModuleEntry[] = [
           "Para deducir que algo es IMPOSIBLE en pasado se usa 'can't have + V3', jamás 'mustn't have'."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Abrir una charla",
+        "context": "Quieres captar la atención.",
+        "en": "What most people don't realize is how much sleep affects memory.",
+        "es": "Lo que la mayoría no sabe es cuánto influye el sueño en la memoria.",
+        "takeaway": "La oración hendida crea expectativa antes del dato."
+      },
+      {
+        "situation": "Buscar una explicación",
+        "context": "Falta un paquete.",
+        "en": "They must have delivered it to the wrong address.",
+        "es": "Deben de haberlo entregado en la dirección equivocada.",
+        "takeaway": "Must have + participio: deducción sobre algo ya ocurrido."
+      }
+    ],
     "quickDrills": [
       {
         "id": "c1i-1",
@@ -280,10 +308,10 @@ export const C1_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "c1-persuasion-debate-idioms",
-    "title": "Argumentar, Persuadir y Discrepar con Precisión (Nivel C1)",
-    "shortTitle": "Debate y Persuasión",
+    "title": "Argumentación y debate",
+    "shortTitle": "Argumentación y debate",
     "summary":
-      "Estructura argumentos sólidos, anticipa objeciones, marca concesiones con elegancia y usa expresiones de alto impacto en debates y presentaciones.",
+      "Construir un argumento, anticipar objeciones, conceder un punto y discrepar con precisión.",
     "level": "C1",
     "order": 22.5,
     "category": "colloquial",

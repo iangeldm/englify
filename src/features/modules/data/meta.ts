@@ -3,10 +3,10 @@ import type { ModuleEntry } from "@/features/modules/types"
 export const META_MODULES: ModuleEntry[] = [
   {
     "slug": "how-to-never-forget",
-    "title": "Patrones de Aprendizaje: Cómo Aprender Inglés y Nunca Olvidarlo",
-    "shortTitle": "Cómo Nunca Olvidar",
+    "title": "Cómo estudiar para no olvidar",
+    "shortTitle": "Cómo estudiar para no olvidar",
     "summary":
-      "Los 6 principios cognitivos (Active Recall, SRS SM-2, Chunking, Shadowing, i+1 e Interleaving) convertidos en rutina diaria práctica.",
+      "Seis técnicas de estudio y una rutina diaria: recordar sin mirar, repaso espaciado, frases completas, shadowing, nivel adecuado y mezcla de temas.",
     "level": "A1",
     "order": 0,
     "category": "meta-learning",

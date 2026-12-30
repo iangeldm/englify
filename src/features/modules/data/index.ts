@@ -8,6 +8,8 @@ import { C2_MODULES } from "./c2"
 import { EXTRA_ADVANCED_MODULES } from "./extra-advanced"
 import { EXTRA_EVERYDAY_MODULES } from "./extra-everyday"
 import { EXTRA_FOUNDATION_MODULES } from "./extra-foundations"
+import { EXTRA_PRACTICAL_MODULES } from "./extra-practical"
+import { EXTRA_UNIVERSITY_MODULES } from "./extra-university"
 import { META_MODULES } from "./meta"
 
 export const MODULES: ModuleEntry[] = [
@@ -20,7 +22,9 @@ export const MODULES: ModuleEntry[] = [
   ...C2_MODULES,
   ...EXTRA_FOUNDATION_MODULES,
   ...EXTRA_ADVANCED_MODULES,
-  ...EXTRA_EVERYDAY_MODULES
+  ...EXTRA_EVERYDAY_MODULES,
+  ...EXTRA_PRACTICAL_MODULES,
+  ...EXTRA_UNIVERSITY_MODULES
 ].sort((a, b) => a.order - b.order)
 
 export const STUDY_MODULES: ModuleEntry[] = MODULES.filter(

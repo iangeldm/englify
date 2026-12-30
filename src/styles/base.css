@@ -184,6 +184,19 @@
   color: var(--text-strong);
 }
 
+/* La fuente no trae cursiva: el inglés se distingue por color. */
+.englify-prose em {
+  font-style: normal;
+  font-weight: 550;
+  color: var(--accent-strong);
+}
+
+.englify-prose em strong,
+.englify-prose strong em {
+  font-weight: 750;
+  color: inherit;
+}
+
 .englify-prose a {
   color: var(--accent);
   text-decoration: underline;
@@ -227,6 +240,7 @@
 .englify-prose table {
   width: 100%;
   border-collapse: collapse;
+  font-variant-numeric: normal;
   margin: 1.75rem 0;
   font-size: 0.94rem;
   display: block;

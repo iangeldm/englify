@@ -5,10 +5,10 @@ export const EXTRA_FOUNDATION_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ A1 */
   {
     slug: "a1-verb-to-be",
-    title: "El Verbo To Be (am, is, are): Identidad, Estados y Contracciones",
-    shortTitle: "Verbo To Be",
+    title: "Verbo to be: am, is, are",
+    shortTitle: "Verbo to be: am, is, are",
     summary:
-      "Domina am, is y are en afirmativo, negativo y pregunta, con contracciones reales y los usos donde el español emplea «tener» o «hacer».",
+      "Decir quién eres, cómo estás y dónde estás, en afirmativo, negativo y pregunta. Incluye contracciones y los casos donde el español usa «tener» o «hacer».",
     level: "A1",
     order: 0.5,
     category: "core-grammar",
@@ -157,11 +157,10 @@ export const EXTRA_FOUNDATION_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a1-pronouns-possessives",
-    title:
-      "Pronombres, Posesivos ('s / my / mine) y Demostrativos (this / that)",
-    shortTitle: "Pronombres y Posesivos",
+    title: "Pronombres, posesivos y demostrativos",
+    shortTitle: "Pronombres, posesivos y demostrativos",
     summary:
-      "Diferencia sujetos, objetos, posesivos con y sin sustantivo, el posesivo sajón ('s) y los demostrativos según cercanía y número.",
+      "Usar I y me, my y mine, la 's de posesión, y this, that, these y those.",
     level: "A1",
     order: 1.5,
     category: "core-grammar",
@@ -298,10 +297,10 @@ export const EXTRA_FOUNDATION_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a1-there-is-quantifiers",
-    title: "There is / There are, Some / Any y Cantidades (much, many, a lot)",
-    shortTitle: "There is & Cantidades",
+    title: "There is, there are y cantidades",
+    shortTitle: "There is, there are y cantidades",
     summary:
-      "Aprende a describir qué existe en un lugar con there is / there are y a elegir sin dudar entre some, any, much, many y a lot of.",
+      "Decir qué hay en un lugar y cuánto, con some, any, much, many y a lot of.",
     level: "A1",
     order: 2.5,
     category: "core-grammar",
@@ -437,10 +436,10 @@ export const EXTRA_FOUNDATION_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a1-present-continuous",
-    title: "Presente Continuo vs. Presente Simple: Ahora Mismo vs. Rutina",
-    shortTitle: "Presente Continuo",
+    title: "Presente continuo",
+    shortTitle: "Presente continuo",
     summary:
-      "Aprende cuándo usar am/is/are + -ing para acciones en curso o etapas temporales y qué verbos de estado nunca llevan -ing.",
+      "Contar qué pasa ahora con am, is, are + -ing. Incluye la diferencia con el presente simple y los verbos que no llevan -ing.",
     level: "A1",
     order: 3.5,
     category: "tenses",
@@ -584,10 +583,10 @@ export const EXTRA_FOUNDATION_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a1-can-time-routines",
-    title: "Can / Can't, La Hora, Fechas y Rutinas Diarias",
-    shortTitle: "Can, Hora y Rutinas",
+    title: "Can, la hora y la rutina diaria",
+    shortTitle: "Can, la hora y la rutina diaria",
     summary:
-      "Expresa habilidades y permisos con can/can't, di la hora y las fechas con seguridad y domina los verbos de tu rutina diaria.",
+      "Hablar de habilidades y permisos con can y can't, decir la hora y contar tu rutina.",
     level: "A1",
     order: 4.8,
     category: "core-grammar",
@@ -727,11 +726,10 @@ export const EXTRA_FOUNDATION_MODULES: ModuleEntry[] = [
   /* ------------------------------------------------------------------ A2 */
   {
     slug: "a2-past-continuous-when-while",
-    title:
-      "Pasado Continuo (was/were + -ing) vs. Pasado Simple con When y While",
-    shortTitle: "Pasado Continuo",
+    title: "Pasado continuo con when y while",
+    shortTitle: "Pasado continuo con when y while",
     summary:
-      "Cuenta anécdotas combinando la escena en progreso (was/were + -ing) con la acción que interrumpe (Past Simple) usando when y while.",
+      "Describir lo que estaba pasando con was, were + -ing, y la acción que lo interrumpió en pasado simple.",
     level: "A2",
     order: 5.5,
     category: "tenses",
@@ -862,10 +860,10 @@ export const EXTRA_FOUNDATION_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a2-adverbs-adjective-order",
-    title: "Adverbios de Frecuencia, Modo (-ly) y Orden Real de Adjetivos",
-    shortTitle: "Adverbios y Adjetivos",
+    title: "Adverbios y orden de los adjetivos",
+    shortTitle: "Adverbios y orden de los adjetivos",
     summary:
-      "Coloca always/never/usually en el sitio exacto, distingue good vs. well y ordena adjetivos antes del sustantivo sin sonar traducido.",
+      "Dónde van always, usually y never, cómo se usan los adverbios en -ly, good y well, y en qué orden van varios adjetivos.",
     level: "A2",
     order: 6.5,
     category: "core-grammar",
@@ -1005,11 +1003,10 @@ export const EXTRA_FOUNDATION_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a2-indefinite-reflexive-pronouns",
-    title:
-      "Someone, Anything, Nothing y Pronombres Reflexivos (myself, each other)",
-    shortTitle: "Indefinidos y Reflexivos",
+    title: "Pronombres indefinidos y reflexivos",
+    shortTitle: "Pronombres indefinidos y reflexivos",
     summary:
-      "Evita la doble negación con something/anything/nothing y usa correctamente myself, by myself y each other en conversaciones reales.",
+      "Usar someone, anything y nothing sin doble negación, y diferenciar myself, by myself y each other.",
     level: "A2",
     order: 7.5,
     category: "core-grammar",
@@ -1142,10 +1139,10 @@ export const EXTRA_FOUNDATION_MODULES: ModuleEntry[] = [
   },
   {
     slug: "a2-modals-obligation-advice",
-    title: "Must, Have to, Should y Need to: Obligación, Reglas y Consejos",
-    shortTitle: "Obligación y Consejos",
+    title: "Modales de obligación y consejo: must, have to, should",
+    shortTitle: "Modales de obligación y consejo: must, have to, should",
     summary:
-      "Domina la diferencia real entre don't have to (opcional) y mustn't (prohibido), además de should para aconsejar sin sonar mandón.",
+      "Hablar de reglas, necesidades y consejos, y diferenciar mustn't de don't have to.",
     level: "A2",
     order: 8.8,
     category: "verbs",

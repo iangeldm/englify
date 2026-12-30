@@ -3,11 +3,10 @@ import type { ModuleEntry } from "@/features/modules/types"
 export const B2_MODULES: ModuleEntry[] = [
   {
     "slug": "b2-colloquial-everyday",
-    "title":
-      "Expresiones Coloquiales, Idioms y Control de Registro (Formal vs. Diario vs. Slang)",
-    "shortTitle": "Expresiones Coloquiales",
+    "title": "Expresiones coloquiales y registro",
+    "shortTitle": "Expresiones coloquiales y registro",
     "summary":
-      "Deja de confundir expresiones reales de conversación: no worries, fair enough, heads up, play it by ear, on the same page y cuándo usar cada tono.",
+      "Usar frases como no worries, fair enough y play it by ear, y distinguir lo formal, lo cotidiano y el slang.",
     "level": "B2",
     "order": 15,
     "category": "colloquial",
@@ -52,7 +51,24 @@ export const B2_MODULES: ModuleEntry[] = [
           "Sonar nativo no es usar slang todo el tiempo, sino calibrar el registro correcto."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Aceptar una negativa",
+        "context": "Un compañero no puede cambiarte el turno.",
+        "en": "Fair enough. Thanks anyway!",
+        "es": "Entiendo, es razonable. ¡Gracias de todos modos!",
+        "takeaway":
+          "Fair enough acepta la razón del otro, aunque no te convenga."
+      },
+      {
+        "situation": "Avisar con tiempo",
+        "context": "El ascensor estará fuera de servicio.",
+        "en": "Just a heads up: the elevator won't work tomorrow.",
+        "es": "Solo un aviso: mañana no funcionará el ascensor.",
+        "takeaway":
+          "Heads up sirve en el trabajo y entre amigos. En un documento formal usa Please note that."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b2c-1",
@@ -160,11 +176,10 @@ export const B2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b2-gerunds-infinitives",
-    "title":
-      "Gerundio (-ing) vs. Infinitivo (to + verbo) y Cambios de Significado",
-    "shortTitle": "Gerundio vs. Infinitivo",
+    "title": "Gerundio e infinitivo",
+    "shortTitle": "Gerundio e infinitivo",
     "summary":
-      "Resuelve de una vez cuándo usar -ing vs. to + verbo y domina los 5 verbos que cambian radicalmente de sentido (stop, remember, forget, try, regret).",
+      "Cuándo usar -ing y cuándo to + verbo, y cómo cambia el sentido con stop, remember, forget, try y regret.",
     "level": "B2",
     "order": 16,
     "category": "core-grammar",
@@ -206,7 +221,22 @@ export const B2_MODULES: ModuleEntry[] = [
           "En inglés NUNCA va un verbo base después de preposición (for, without, before, after, by, about, of): siempre '-ing'."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Dar una disculpa por un olvido",
+        "context": "No cerraste la puerta.",
+        "en": "I'm sorry, I forgot to lock the door.",
+        "es": "Perdón, se me olvidó cerrar con llave.",
+        "takeaway": "Una tarea pendiente: forget + to."
+      },
+      {
+        "situation": "Proponer una solución",
+        "context": "Una app no funciona.",
+        "en": "Have you tried restarting it?",
+        "es": "¿Has probado a reiniciarla?",
+        "takeaway": "Try + -ing = probar un método a ver si funciona."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b2g-1",
@@ -291,10 +321,10 @@ export const B2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b2-passive-causative",
-    "title": "Voz Pasiva Natural y Causativos (have / get something done)",
-    "shortTitle": "Pasiva y Causativos",
+    "title": "Pasiva con get y causativos",
+    "shortTitle": "Pasiva con get y causativos",
     "summary":
-      "Aprende cuándo los nativos prefieren la pasiva (y la pasiva con 'get') y cómo decir 'me corté el pelo' o 'mandé arreglar el móvil' sin sonar raro.",
+      "Usar la voz pasiva, la pasiva con get, y have o get something done para los servicios que encargas.",
     "level": "B2",
     "order": 17,
     "category": "core-grammar",
@@ -339,7 +369,22 @@ export const B2_MODULES: ModuleEntry[] = [
           "El 'se impersonal' del español suele pasar a voz pasiva o sujeto 'you/they' en inglés."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Llevar algo a reparar",
+        "context": "Cuentas por qué no tienes computador.",
+        "en": "I'm getting my laptop fixed. It'll be ready on Friday.",
+        "es": "Estoy mandando arreglar mi portátil. Estará listo el viernes.",
+        "takeaway": "Get something done es la forma más común al hablar."
+      },
+      {
+        "situation": "Informe de avance",
+        "context": "Escribes a un cliente.",
+        "en": "The issue has been identified and is being fixed.",
+        "es": "El problema ya se identificó y se está corrigiendo.",
+        "takeaway": "La pasiva destaca el avance, no a la persona."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b2p-1",
@@ -422,10 +467,10 @@ export const B2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b2-conditionals-3-mixed",
-    "title": "Tercer Condicional, Condicionales Mixtos y Wish / If Only",
-    "shortTitle": "Condicionales 3 y Mixtos",
+    "title": "Tercer condicional y condicionales mixtos",
+    "shortTitle": "Tercer condicional y condicionales mixtos",
     "summary":
-      "Expresa arrepentimientos pasados, consecuencias presentes de decisiones pasadas y deseos reales con naturalidad (incluyendo shoulda / woulda).",
+      "Imaginar un pasado distinto y sus consecuencias en el presente, con would have, could have y should have.",
     "level": "B2",
     "order": 18,
     "category": "core-grammar",
@@ -467,7 +512,23 @@ export const B2_MODULES: ModuleEntry[] = [
           "'Wish' siempre da un paso atrás en el tiempo: deseo sobre hoy → Past Simple; arrepentimiento pasado → Past Perfect."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Lamentar una decisión",
+        "context": "Perdieron las entradas.",
+        "en": "If we'd bought the tickets earlier, we'd be at the concert right now.",
+        "es": "Si hubiéramos comprado las entradas antes, ahora estaríamos en el concierto.",
+        "takeaway": "Causa pasada, resultado presente: condicional mixto."
+      },
+      {
+        "situation": "Agradecer",
+        "context": "Un colega te ayudó con una entrega.",
+        "en": "I couldn't have done it without you.",
+        "es": "No lo habría logrado sin ti.",
+        "takeaway":
+          "El if puede estar escondido: without you = if you hadn't helped."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b2c3-1",
@@ -549,10 +610,10 @@ export const B2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b2-reported-speech-connectors",
-    "title": "Estilo Indirecto (Reported Speech) y Conectores de Alto Nivel",
-    "shortTitle": "Reported Speech y Conectores",
+    "title": "Estilo indirecto y conectores de contraste",
+    "shortTitle": "Estilo indirecto y conectores de contraste",
     "summary":
-      "Reporta lo que otros dijeron sin enredarte y conecta ideas con fluidez B2–C1 usando although, despite, whereas, however y nevertheless.",
+      "Contar lo que alguien dijo y unir ideas con although, despite, whereas, however y nevertheless.",
     "level": "B2",
     "order": 19,
     "category": "core-grammar",
@@ -596,7 +657,22 @@ export const B2_MODULES: ModuleEntry[] = [
           "Although + sujeto+verbo | Despite / In spite of + sustantivo o -ing."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Transmitir un recado",
+        "context": "Tu colega no estuvo en la llamada.",
+        "en": "The client said they needed more time and that they would call on Monday.",
+        "es": "El cliente dijo que necesitaba más tiempo y que llamaría el lunes.",
+        "takeaway": "Needed y would: un paso atrás desde need y will."
+      },
+      {
+        "situation": "Matizar una opinión",
+        "context": "Evalúas una propuesta.",
+        "en": "Although the price is high, the quality is excellent.",
+        "es": "Aunque el precio es alto, la calidad es excelente.",
+        "takeaway": "Pon al final la idea que quieres que recuerden."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b2rs-1",
@@ -682,11 +758,10 @@ export const B2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b2-false-friends-collocations",
-    "title":
-      "Falsos Amigos y Colocaciones Naturales (Las Trampas de Hispanohablantes)",
-    "shortTitle": "Falsos Amigos y Colocaciones",
+    "title": "Falsos amigos y colocaciones",
+    "shortTitle": "Falsos amigos y colocaciones",
     "summary":
-      "Corrige los fallos que delatan la traducción mental: actually, realize, sensible, assist, make vs. do, borrow vs. lend y heavy rain.",
+      "Palabras engañosas como actually, realize, sensible y assist, y combinaciones naturales como heavy rain.",
     "level": "B2",
     "order": 20,
     "category": "colloquial",
@@ -734,7 +809,22 @@ export const B2_MODULES: ModuleEntry[] = [
         "why": "'Borrow me' no existe; lluvia fuerte es 'heavy rain'."
       }
     ],
-    "useCases": [],
+    "useCases": [
+      {
+        "situation": "Aclarar un malentendido",
+        "context": "Creen que estás de vacaciones.",
+        "en": "Actually, I'm currently working on a new project.",
+        "es": "En realidad, ahora estoy trabajando en un proyecto nuevo.",
+        "takeaway": "Actually corrige; currently habla del momento."
+      },
+      {
+        "situation": "Avisar de un cambio",
+        "context": "Se mueve una reunión.",
+        "en": "I'll let you know if they make a decision today.",
+        "es": "Te aviso si toman una decisión hoy.",
+        "takeaway": "Avisar = let know. Tomar una decisión = make a decision."
+      }
+    ],
     "quickDrills": [
       {
         "id": "b2ff-1",
@@ -835,10 +925,10 @@ export const B2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b2-polite-softening-requests",
-    "title": "Tono Educado y Directo: Suavizar Peticiones, Dudas y Desacuerdos",
-    "shortTitle": "Tono y Cortesía B2",
+    "title": "Cortesía: suavizar peticiones y desacuerdos",
+    "shortTitle": "Cortesía: suavizar peticiones y desacuerdos",
     "summary":
-      "Domina el arte nativo de pedir favores, dar feedback y discrepar sin sonar agresivo ni inseguro usando 'Would you mind...', 'I was wondering if...' y matizadores.",
+      "Pedir favores, dar opiniones sobre un trabajo y discrepar con would you mind y I was wondering if.",
     "level": "B2",
     "order": 20.3,
     "category": "colloquial",
@@ -989,10 +1079,10 @@ export const B2_MODULES: ModuleEntry[] = [
   },
   {
     "slug": "b2-phrasal-verbs-work-tech",
-    "title": "Phrasal Verbs de Trabajo, Tecnología y Decisiones",
-    "shortTitle": "Phrasal Verbs Pro",
+    "title": "Phrasal verbs de trabajo y tecnología",
+    "shortTitle": "Phrasal verbs de trabajo y tecnología",
     "summary":
-      "Domina los phrasal verbs que realmente se escuchan en equipos de producto, ingeniería y reuniones: follow up, wrap up, push back, narrow down, roll out e iron out.",
+      "Verbos frecuentes en equipos y reuniones: follow up, wrap up, push back, narrow down, roll out e iron out.",
     "level": "B2",
     "order": 20.7,
     "category": "phrasal-particles",
