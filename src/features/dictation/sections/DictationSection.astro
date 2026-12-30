@@ -1,0 +1,15 @@
+---
+import PageHeader from "@/components/ui/PageHeader.astro"
+import DictationTrainer from "@/features/dictation/components/DictationTrainer"
+import { PHRASES } from "@/features/phrases/data"
+---
+
+<PageHeader
+  title="Dictado"
+  lead="Escucha y escribe lo que oyes. No importan las mayúsculas ni los signos."
+/>
+
+<DictationTrainer
+  client:load
+  phrases={PHRASES}
+/>
