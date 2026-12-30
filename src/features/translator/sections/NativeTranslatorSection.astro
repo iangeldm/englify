@@ -1,11 +1,5 @@
 ---
 import NativeTranslator from "@/features/translator/components/NativeTranslator"
-import { getUnifiedDictionary } from "@/libs/catalog"
-
-const entries = getUnifiedDictionary()
 ---
 
-<NativeTranslator
-  client:load
-  entries={entries}
-/>
+<NativeTranslator client:load />

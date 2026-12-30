@@ -14,6 +14,23 @@ import {
   X
 } from "lucide-preact"
 import { useEffect, useMemo, useRef, useState } from "preact/hooks"
+import type { TranslateDirection } from "@/features/translator/types"
+import { NATIVE_PHRASES } from "@/features/translator/data"
+import {
+  COMMON_MISTAKES,
+  reviewEnglish
+} from "@/features/translator/data/common-mistakes"
+import { translateOnline } from "@/features/translator/engines"
+import {
+  type RecentTranslation,
+  addRecent,
+  clearRecent,
+  loadRecent
+} from "@/features/translator/history"
+import {
+  findLocalMatch,
+  findMentionedEntries
+} from "@/features/translator/local-match"
 import {
   CEFR_COLOR_VAR,
   DICT_CATEGORY_LABELS,
@@ -22,409 +39,8 @@ import {
 import { type SpeechAccent, speakEnglish } from "@/libs/speech"
 import { loadProgress, saveCardToDeck, subscribeProgress } from "@/libs/storage"
 
-interface Props {
-  entries: UnifiedDictEntry[]
-}
-
-interface NativePhrasePair {
-  id: string
-  category: "trabajo" | "diario" | "viajes" | "reacciones"
-  es: string
-  literal: string
-  native: string
-  casual: string
-  note: string
-}
-
-interface EverydayExpression {
-  es: string
-  en: string
-  alternatives?: string[]
-  esAliases?: string[]
-  enAliases?: string[]
-}
-
 const MAX_CHARS = 480
-
-/** Expresiones cotidianas verificadas para evitar traducciones literales o ruidosas. */
-const EVERYDAY_EXPRESSIONS: EverydayExpression[] = [
-  {
-    es: "Te extraño",
-    en: "I miss you",
-    alternatives: ["I really miss you", "I've been missing you"],
-    esAliases: ["te extrano", "te echo de menos", "te extraño mucho"]
-  },
-  {
-    es: "Te extraño mucho",
-    en: "I miss you so much",
-    alternatives: ["I really miss you", "I miss you a lot"],
-    esAliases: ["te extrano mucho", "te echo mucho de menos"]
-  },
-  {
-    es: "Te quiero",
-    en: "I love you",
-    alternatives: ["I care about you a lot"],
-    esAliases: ["te quiero mucho"]
-  },
-  {
-    es: "Te amo",
-    en: "I love you",
-    alternatives: ["I love you so much"]
-  },
-  {
-    es: "Mucho gusto",
-    en: "Nice to meet you",
-    alternatives: ["Pleased to meet you", "Good to meet you"],
-    esAliases: ["encantado de conocerte", "un gusto"]
-  },
-  {
-    es: "¿Cómo estás?",
-    en: "How are you doing?",
-    alternatives: ["How are you?", "How's it going?"],
-    esAliases: ["como estas", "que tal", "como te va"]
-  },
-  {
-    es: "Estoy bien, gracias",
-    en: "I'm doing well, thanks",
-    alternatives: ["I'm good, thanks", "I'm fine, thank you"]
-  },
-  {
-    es: "No pasa nada",
-    en: "No worries",
-    alternatives: ["It's all good", "Don't worry about it"],
-    esAliases: ["no hay problema", "tranquilo"]
-  },
-  {
-    es: "No importa",
-    en: "Never mind",
-    alternatives: ["It doesn't matter", "No big deal"],
-    esAliases: ["da igual", "me da igual"]
-  },
-  {
-    es: "Tengo hambre",
-    en: "I'm hungry",
-    alternatives: ["I'm starving"],
-    esAliases: ["tengo mucha hambre"]
-  },
-  {
-    es: "Tengo sed",
-    en: "I'm thirsty"
-  },
-  {
-    es: "Tengo sueño",
-    en: "I'm sleepy",
-    alternatives: ["I'm tired", "I need some sleep"],
-    esAliases: ["tengo sueno"]
-  },
-  {
-    es: "Tengo frío",
-    en: "I'm cold",
-    alternatives: ["I'm freezing"],
-    esAliases: ["tengo frio"]
-  },
-  {
-    es: "Tengo calor",
-    en: "I'm hot",
-    alternatives: ["I'm warm"]
-  },
-  {
-    es: "Tengo prisa",
-    en: "I'm in a hurry",
-    alternatives: ["I'm in a rush"]
-  },
-  {
-    es: "Tengo miedo",
-    en: "I'm scared",
-    alternatives: ["I'm afraid"]
-  },
-  {
-    es: "Tengo razón",
-    en: "I'm right"
-  },
-  {
-    es: "Tienes razón",
-    en: "You're right",
-    alternatives: ["Fair point", "You have a point"]
-  },
-  {
-    es: "Estoy cansado",
-    en: "I'm tired",
-    alternatives: ["I'm exhausted", "I'm beat"],
-    esAliases: ["estoy cansada", "estoy agotado", "estoy agotada"]
-  },
-  {
-    es: "Estoy ocupado",
-    en: "I'm busy",
-    alternatives: ["I'm tied up right now"],
-    esAliases: ["estoy ocupada"]
-  },
-  {
-    es: "Estoy en camino",
-    en: "I'm on my way",
-    alternatives: ["I'm heading over now"],
-    esAliases: ["ya voy en camino", "voy en camino"]
-  },
-  {
-    es: "Avísame cuando llegues",
-    en: "Let me know when you get there",
-    alternatives: ["Text me when you make it home"],
-    esAliases: ["avisame cuando llegues"]
-  },
-  {
-    es: "Cuídate mucho",
-    en: "Take good care of yourself",
-    alternatives: ["Take care", "Stay safe"],
-    esAliases: ["cuidate", "cuidate mucho"]
-  },
-  {
-    es: "Nos vemos luego",
-    en: "See you later",
-    alternatives: ["Catch you later", "See you soon"],
-    esAliases: ["hasta luego", "nos vemos pronto"]
-  },
-  {
-    es: "Hasta mañana",
-    en: "See you tomorrow",
-    esAliases: ["hasta manana", "nos vemos manana"]
-  },
-  {
-    es: "Que descanses",
-    en: "Get some rest",
-    alternatives: ["Sleep well", "Have a good night"]
-  },
-  {
-    es: "Buen provecho",
-    en: "Enjoy your meal",
-    alternatives: ["Enjoy your food"]
-  },
-  {
-    es: "Lo siento mucho",
-    en: "I'm really sorry",
-    alternatives: ["I'm so sorry", "My apologies"],
-    esAliases: ["lo siento", "perdon"]
-  },
-  {
-    es: "Disculpa la molestia",
-    en: "Sorry to bother you",
-    alternatives: ["Sorry for the trouble"]
-  },
-  {
-    es: "¿Me puedes ayudar?",
-    en: "Could you help me?",
-    alternatives: ["Can you give me a hand?"],
-    esAliases: ["puedes ayudarme"]
-  },
-  {
-    es: "No entiendo",
-    en: "I don't understand",
-    alternatives: ["I don't get it"],
-    esAliases: ["no lo entiendo"]
-  },
-  {
-    es: "¿Puedes repetir eso, por favor?",
-    en: "Could you say that again, please?",
-    alternatives: ["Could you repeat that, please?"],
-    esAliases: ["puedes repetir eso", "puedes repetir"]
-  },
-  {
-    es: "Más despacio, por favor",
-    en: "A bit slower, please",
-    alternatives: ["Could you speak more slowly, please?"]
-  },
-  {
-    es: "¿Cuánto cuesta esto?",
-    en: "How much is this?",
-    alternatives: ["How much does this cost?"],
-    esAliases: ["cuanto cuesta", "cuanto vale"]
-  },
-  {
-    es: "La cuenta, por favor",
-    en: "Could we get the check, please?",
-    alternatives: ["The bill, please"]
-  },
-  {
-    es: "¿Dónde está el baño?",
-    en: "Where's the restroom?",
-    alternatives: ["Where is the bathroom?"]
-  },
-  {
-    es: "Me encanta",
-    en: "I love it",
-    alternatives: ["I'm really into it"]
-  },
-  {
-    es: "Qué lástima",
-    en: "What a shame",
-    alternatives: ["That's too bad", "That's a pity"]
-  },
-  {
-    es: "No tengo ni idea",
-    en: "I have no idea",
-    alternatives: ["Beats me", "I'm not sure at all"],
-    esAliases: ["no tengo idea", "ni idea"]
-  },
-  {
-    es: "Vale la pena",
-    en: "It's worth it",
-    alternatives: ["It's totally worth it"]
-  },
-  {
-    es: "Con mucho gusto",
-    en: "My pleasure",
-    alternatives: ["Happy to help", "You're very welcome"],
-    esAliases: ["con gusto"]
-  },
-  {
-    es: "De nada",
-    en: "You're welcome",
-    alternatives: ["No problem", "Anytime"]
-  },
-  {
-    es: "Por supuesto",
-    en: "Of course",
-    alternatives: ["Absolutely", "Sure thing"]
-  },
-  {
-    es: "¡Buena suerte!",
-    en: "Good luck!",
-    alternatives: ["Best of luck!", "Fingers crossed!"]
-  },
-  {
-    es: "¡Felicidades!",
-    en: "Congratulations!",
-    alternatives: ["Congrats!"],
-    esAliases: ["felicitaciones"]
-  },
-  {
-    es: "¡Buen viaje!",
-    en: "Have a safe trip!",
-    alternatives: ["Safe travels!"]
-  },
-  {
-    es: "Qué buena idea",
-    en: "What a great idea",
-    alternatives: ["That's a great idea", "Sounds like a plan"]
-  },
-  {
-    es: "Tiene sentido",
-    en: "That makes sense",
-    alternatives: ["Makes total sense"],
-    esAliases: ["tiene mucho sentido"]
-  }
-]
-
-const NATIVE_PHRASES: NativePhrasePair[] = [
-  {
-    id: "np-1",
-    category: "trabajo",
-    es: "Solo quería ponerme al día contigo antes de la reunión.",
-    literal:
-      "I only wanted to put myself to the day with you before the meeting.",
-    native: "I just wanted to catch up with you before the meeting.",
-    casual: "Just wanted to touch base real quick before the call.",
-    note: "'Catch up' y 'touch base' reemplazan el literal 'put up to date'."
-  },
-  {
-    id: "np-2",
-    category: "trabajo",
-    es: "¿Te importaría enviarme el enlace cuando tengas un minuto?",
-    literal: "Would you care to send me the link when you have a minute?",
-    native: "Would you mind sending me the link when you get a chance?",
-    casual: "Could you drop me the link whenever you get a sec?",
-    note: "Después de 'Would you mind' siempre va verbo en -ing."
-  },
-  {
-    id: "np-3",
-    category: "trabajo",
-    es: "Asegurémonos de estar alineados con el alcance.",
-    literal: "Let's make sure we are aligned with the reach.",
-    native: "Let's make sure we're on the same page about the scope.",
-    casual: "Let's sync up so we're all on the same page.",
-    note: "'On the same page' es la frase estándar para estar alineados."
-  },
-  {
-    id: "np-4",
-    category: "diario",
-    es: "Por fin entendí cómo funciona esto.",
-    literal: "Finally I understood how this works.",
-    native: "I finally figured out how this works.",
-    casual: "I finally got the hang of it!",
-    note: "'Figure out' = descifrar/resolver; 'get the hang of' = agarrarle el truco."
-  },
-  {
-    id: "np-5",
-    category: "diario",
-    es: "Llevo dos horas intentando arreglar este error.",
-    literal: "I carry two hours trying to fix this error.",
-    native: "I've been trying to fix this bug for two hours.",
-    casual: "I've been stuck on this bug for like two hours.",
-    note: "Para 'llevar + tiempo haciendo algo' usa Present Perfect Continuous."
-  },
-  {
-    id: "np-6",
-    category: "diario",
-    es: "Voy a dejarlo por hoy, estoy agotado.",
-    literal: "I'm going to leave it for today, I'm exhausted.",
-    native: "I'm going to call it a day—I'm exhausted.",
-    casual: "I'm gonna call it a night, I'm beat.",
-    note: "'Call it a day' = dar por terminada la jornada."
-  },
-  {
-    id: "np-7",
-    category: "viajes",
-    es: "¿Me puedes dar un café para llevar, por favor?",
-    literal: "Can you give me a coffee to take, please?",
-    native: "Could I get a coffee to go, please?",
-    casual: "Can I grab a coffee to go?",
-    note: "En cafés/restaurantes, 'Could I get...' o 'Can I grab...' suenan 100% nativos."
-  },
-  {
-    id: "np-8",
-    category: "viajes",
-    es: "Disculpa, ¿cómo llego a la estación central desde aquí?",
-    literal: "Excuse me, how do I arrive to the central station from here?",
-    native:
-      "Excuse me, what's the best way to get to Central Station from here?",
-    casual: "Hey, do you know how to get to Central Station from here?",
-    note: "Los nativos usan 'get to' en lugar de 'arrive to' para llegar a un lugar."
-  },
-  {
-    id: "np-9",
-    category: "reacciones",
-    es: "No te preocupes, nos pasa a todos.",
-    literal: "Don't worry yourself, it happens to all of us.",
-    native: "No worries, it happens to everyone.",
-    casual: "All good! Happens to the best of us.",
-    note: "'Happens to the best of us' quita tensión al instante."
-  },
-  {
-    id: "np-10",
-    category: "reacciones",
-    es: "Tiene sentido, hagámoslo a tu manera.",
-    literal: "It has sense, let's do it to your way.",
-    native: "That makes sense, let's do it your way.",
-    casual: "Fair enough, let's roll with your idea.",
-    note: "Nunca digas 'it has sense' — siempre es 'it makes sense'."
-  },
-  {
-    id: "np-11",
-    category: "diario",
-    es: "Te extraño muchísimo, tenemos que ponernos al día pronto.",
-    literal: "I strange you very much, we have to put us up to date soon.",
-    native: "I miss you so much—we need to catch up soon.",
-    casual: "Miss you tons! Let's catch up real soon.",
-    note: "'Extrañar' a alguien siempre es 'miss', nunca 'strange'."
-  },
-  {
-    id: "np-12",
-    category: "trabajo",
-    es: "Déjame revisarlo y te confirmo antes de las cinco.",
-    literal: "Let me revise it and I confirm you before five.",
-    native: "Let me look into it and I'll get back to you before five.",
-    casual: "Let me check on that and I'll circle back before five.",
-    note: "'Get back to you' es la frase real para 'te respondo luego'."
-  }
-]
+const NO_ENTRIES: UnifiedDictEntry[] = []
 
 const CATEGORY_TABS = [
   { key: "all", label: "Todos los casos" },
@@ -434,162 +50,8 @@ const CATEGORY_TABS = [
   { key: "reacciones", label: "Reacciones" }
 ] as const
 
-function normalizeQuery(input: string): string {
-  return input
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[¿¡?!.,;:"'()—–-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase()
-}
-
-function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/\s+/g, " ")
-    .trim()
-}
-
-function isReasonableTranslation(source: string, candidate: string): boolean {
-  const cleanOut = candidate.trim()
-  if (!cleanOut) return false
-  if (
-    /MYMEMORY WARNING|QUERY LENGTH LIMIT|PLEASE SELECT TWO DISTINCT/i.test(
-      cleanOut
-    )
-  ) {
-    return false
-  }
-  const srcWords = source.trim().split(/\s+/).filter(Boolean).length
-  const outWords = cleanOut.split(/\s+/).filter(Boolean).length
-  const maxAllowedWords = Math.max(srcWords * 3 + 3, 9)
-  return outWords <= maxAllowedWords
-}
-
-async function translateWithGoogle(
-  text: string,
-  dir: "es-en" | "en-es",
-  signal: AbortSignal
-): Promise<{ text: string; alternatives: string[] }> {
-  const sl = dir === "es-en" ? "es" : "en"
-  const tl = dir === "es-en" ? "en" : "es"
-  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&dt=at&q=${encodeURIComponent(
-    text
-  )}`
-
-  const res = await fetch(url, {
-    signal,
-    referrerPolicy: "no-referrer"
-  })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
-
-  const data = (await res.json()) as unknown[]
-  const segments = Array.isArray(data[0]) ? data[0] : []
-  const translated = decodeHtmlEntities(
-    segments
-      .map((seg) =>
-        Array.isArray(seg) && typeof seg[0] === "string" ? seg[0] : ""
-      )
-      .join("")
-  )
-
-  if (!translated || !isReasonableTranslation(text, translated)) {
-    throw new Error("Empty or noisy Google translation")
-  }
-
-  const alts: string[] = []
-  const seen = new Set<string>([normalizeQuery(translated)])
-  const rawAlts = Array.isArray(data[5]) ? data[5] : []
-  for (const block of rawAlts) {
-    if (!Array.isArray(block) || !Array.isArray(block[2])) continue
-    for (const option of block[2]) {
-      if (!Array.isArray(option) || typeof option[0] !== "string") continue
-      const candidate = decodeHtmlEntities(option[0])
-      const key = normalizeQuery(candidate)
-      if (
-        candidate &&
-        key &&
-        !seen.has(key) &&
-        isReasonableTranslation(text, candidate)
-      ) {
-        seen.add(key)
-        alts.push(candidate)
-        if (alts.length >= 3) break
-      }
-    }
-    if (alts.length >= 3) break
-  }
-
-  return { text: translated, alternatives: alts }
-}
-
-async function translateWithMyMemoryFallback(
-  text: string,
-  dir: "es-en" | "en-es",
-  signal: AbortSignal
-): Promise<{ text: string; alternatives: string[] }> {
-  const langpair = dir === "es-en" ? "es|en" : "en|es"
-  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
-    text
-  )}&langpair=${langpair}&mt=1`
-  const res = await fetch(url, { signal })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
-
-  const data = (await res.json()) as {
-    responseStatus?: number | string
-    responseData?: { translatedText?: string }
-    matches?: Array<{
-      translation?: string
-      quality?: number | string
-      match?: number
-      "created-by"?: string
-    }>
-  }
-
-  const apiStatus = Number(data.responseStatus ?? 200)
-  const matches = Array.isArray(data.matches) ? data.matches : []
-
-  // Priorizar traducción neuronal MT limpia sobre entradas comunitarias sin verificar.
-  const mtMatch = matches.find(
-    (m) =>
-      m["created-by"] === "MT!" &&
-      typeof m.translation === "string" &&
-      isReasonableTranslation(text, decodeHtmlEntities(m.translation))
-  )
-
-  const highQualityMatch = matches
-    .filter(
-      (m) =>
-        typeof m.translation === "string" &&
-        Number(m.quality ?? 0) >= 70 &&
-        Number(m.match ?? 0) >= 0.85 &&
-        isReasonableTranslation(text, decodeHtmlEntities(m.translation))
-    )
-    .sort((a, b) => Number(b.match ?? 0) - Number(a.match ?? 0))[0]
-
-  const primaryRaw =
-    mtMatch?.translation ??
-    highQualityMatch?.translation ??
-    data.responseData?.translatedText ??
-    ""
-  const out = decodeHtmlEntities(primaryRaw)
-
-  if (apiStatus !== 200 || !isReasonableTranslation(text, out)) {
-    throw new Error(
-      "El servicio de traducción alcanzó su límite temporal. Intenta de nuevo en unos momentos."
-    )
-  }
-
-  return { text: out, alternatives: [] }
-}
-
-export default function NativeTranslator({ entries }: Props) {
-  const [direction, setDirection] = useState<"es-en" | "en-es">("es-en")
+export default function NativeTranslator() {
+  const [direction, setDirection] = useState<TranslateDirection>("es-en")
   // Arranca con una frase curada local para no disparar peticiones externas al abrir la página.
   const [sourceText, setSourceText] = useState(NATIVE_PHRASES[3].es)
   const [translatedText, setTranslatedText] = useState(NATIVE_PHRASES[3].native)
@@ -602,113 +64,51 @@ export default function NativeTranslator({ entries }: Props) {
   const [errorDetail, setErrorDetail] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [savedCurrent, setSavedCurrent] = useState(false)
+  const [entries, setEntries] = useState(NO_ENTRIES)
+  const [recent, setRecent] = useState<RecentTranslation[]>([])
   const [accent, setAccent] = useState<SpeechAccent>("en-US")
-  const [viewTab, setViewTab] = useState<"translator" | "phrases">("translator")
+  const [viewTab, setViewTab] = useState<"translator" | "phrases" | "mistakes">(
+    "translator"
+  )
   const [phraseCat, setPhraseCat] = useState<string>("all")
 
   const abortRef = useRef<AbortController | null>(null)
   const didMountRef = useRef(false)
+  const editedRef = useRef(false)
 
   useEffect(() => {
     setAccent(loadProgress().preferences.accent)
+    setRecent(loadRecent())
     const unsub = subscribeProgress((p) => setAccent(p.preferences.accent))
+    // Sin diccionario el traductor sigue funcionando: solo faltan las fichas.
+    fetch("/dictionary.json")
+      .then((res) => (res.ok ? res.json() : NO_ENTRIES))
+      .then((data: UnifiedDictEntry[]) => setEntries(data))
+      .catch(() => {})
     return () => {
       unsub()
       abortRef.current?.abort()
     }
   }, [])
 
-  const matchedEntries = useMemo(() => {
-    const combined = `${sourceText} ${translatedText}`.toLowerCase()
-    if (!combined.trim()) return []
+  const englishText = direction === "es-en" ? translatedText : sourceText
+  const spanishText = direction === "es-en" ? sourceText : translatedText
 
-    const hits: UnifiedDictEntry[] = []
-    const seen = new Set<string>()
+  const matchedEntries = useMemo(
+    () => findMentionedEntries(englishText, spanishText, entries),
+    [entries, englishText, spanishText]
+  )
 
-    for (const entry of entries) {
-      const cleanTerm = entry.term
-        .split("(")[0]
-        .split("·")[0]
-        .trim()
-        .toLowerCase()
-      if (cleanTerm.length < 3) continue
-      const esCore = entry.es.split("/")[0].split("(")[0].trim().toLowerCase()
+  // Solo se revisa el inglés que escribe el usuario.
+  const review = useMemo(
+    () => (direction === "en-es" ? reviewEnglish(sourceText) : null),
+    [direction, sourceText]
+  )
 
-      const termMatch = cleanTerm.includes(" ")
-        ? combined.includes(cleanTerm)
-        : new RegExp(
-            `\\b${cleanTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
-            "i"
-          ).test(combined)
-
-      const esMatch = esCore.length >= 4 && combined.includes(esCore)
-
-      if ((termMatch || esMatch) && !seen.has(entry.id)) {
-        seen.add(entry.id)
-        hits.push(entry)
-        if (hits.length >= 6) break
-      }
-    }
-    return hits
-  }, [entries, sourceText, translatedText])
-
-  const findLocalMatch = (
-    text: string,
-    dir: "es-en" | "en-es"
-  ): { text: string; alternatives: string[] } | null => {
-    const q = normalizeQuery(text)
-    if (!q) return null
-
-    const exprHit = EVERYDAY_EXPRESSIONS.find((item) => {
-      if (dir === "es-en") {
-        return (
-          normalizeQuery(item.es) === q ||
-          (item.esAliases?.some((a) => normalizeQuery(a) === q) ?? false)
-        )
-      }
-      return (
-        normalizeQuery(item.en) === q ||
-        (item.enAliases?.some((a) => normalizeQuery(a) === q) ?? false) ||
-        (item.alternatives?.some((a) => normalizeQuery(a) === q) ?? false)
-      )
-    })
-    if (exprHit) {
-      return dir === "es-en"
-        ? { text: exprHit.en, alternatives: exprHit.alternatives ?? [] }
-        : { text: exprHit.es, alternatives: [] }
-    }
-
-    const phraseHit = NATIVE_PHRASES.find(
-      (p) =>
-        normalizeQuery(p.es) === q ||
-        normalizeQuery(p.native) === q ||
-        normalizeQuery(p.casual) === q
-    )
-    if (phraseHit) {
-      return dir === "es-en"
-        ? { text: phraseHit.native, alternatives: [phraseHit.casual] }
-        : { text: phraseHit.es, alternatives: [] }
-    }
-
-    const dictHit = entries.find((e) => {
-      const cleanTerm = normalizeQuery(e.term.split("(")[0].split("·")[0])
-      const cleanEs = normalizeQuery(e.es.split("/")[0].split("(")[0])
-      return (
-        (dir === "en-es" && cleanTerm === q) ||
-        (dir === "es-en" && cleanEs === q)
-      )
-    })
-    if (dictHit) {
-      return dir === "es-en"
-        ? { text: dictHit.term, alternatives: [] }
-        : { text: dictHit.es, alternatives: [] }
-    }
-
-    return null
-  }
-
-  const runTranslate = async (text: string, dir: "es-en" | "en-es") => {
+  const runTranslate = async (text: string, dir: TranslateDirection) => {
     const clean = text.trim().slice(0, MAX_CHARS)
+    // Una respuesta en curso ya no debe pisar lo que se escribió después.
+    abortRef.current?.abort()
     if (!clean) {
       setTranslatedText("")
       setAlternatives([])
@@ -720,7 +120,7 @@ export default function NativeTranslator({ entries }: Props) {
     setSavedCurrent(false)
     setErrorDetail(null)
 
-    const localHit = findLocalMatch(clean, dir)
+    const localHit = findLocalMatch(clean, dir, entries)
     if (localHit) {
       setTranslatedText(localHit.text)
       setAlternatives(localHit.alternatives)
@@ -728,29 +128,24 @@ export default function NativeTranslator({ entries }: Props) {
       return
     }
 
-    abortRef.current?.abort()
     const controller = new AbortController()
     abortRef.current = controller
     setStatus("loading")
 
     try {
-      let result: { text: string; alternatives: string[] }
-      try {
-        result = await translateWithGoogle(clean, dir, controller.signal)
-      } catch (googleErr) {
-        if ((googleErr as Error).name === "AbortError") throw googleErr
-        result = await translateWithMyMemoryFallback(
-          clean,
-          dir,
-          controller.signal
-        )
-      }
-
+      const result = await translateOnline(clean, dir, controller.signal)
       setTranslatedText(result.text)
       setAlternatives(result.alternatives)
       setStatus("online")
     } catch (err) {
       if ((err as Error).name === "AbortError") return
+      const fallback = findLocalMatch(clean, dir, entries, true)
+      if (fallback) {
+        setTranslatedText(fallback.text)
+        setAlternatives(fallback.alternatives)
+        setStatus("local")
+        return
+      }
       setTranslatedText("")
       setAlternatives([])
       setStatus("error")
@@ -767,11 +162,35 @@ export default function NativeTranslator({ entries }: Props) {
       didMountRef.current = true
       return
     }
+    editedRef.current = true
     const timer = window.setTimeout(() => {
       void runTranslate(sourceText, direction)
     }, 380)
     return () => window.clearTimeout(timer)
   }, [sourceText, direction])
+
+  // Se guarda cuando el texto deja de cambiar, no con cada letra.
+  useEffect(() => {
+    if (!editedRef.current || (status !== "online" && status !== "local")) {
+      return
+    }
+    const source = sourceText.trim()
+    const target = translatedText.trim()
+    if (!source || !target) return
+    const timer = window.setTimeout(
+      () => setRecent(addRecent({ source, target, direction })),
+      1800
+    )
+    return () => window.clearTimeout(timer)
+  }, [sourceText, translatedText, direction, status])
+
+  const openTranslation = (item: RecentTranslation) => {
+    abortRef.current?.abort()
+    setDirection(item.direction)
+    setSourceText(item.source)
+    setViewTab("translator")
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }
 
   const swapLanguages = () => {
     const nextDir = direction === "es-en" ? "en-es" : "es-en"
@@ -788,7 +207,6 @@ export default function NativeTranslator({ entries }: Props) {
   const hasValidOutput =
     translatedText.trim().length > 0 &&
     (status === "online" || status === "local")
-  const englishOutput = direction === "es-en" ? translatedText : sourceText
 
   const copyTranslation = async () => {
     if (!hasValidOutput) return
@@ -838,7 +256,7 @@ export default function NativeTranslator({ entries }: Props) {
         <div
           role="tablist"
           aria-label="Vistas del traductor"
-          class="flex shrink-0 items-center gap-1.5"
+          class="flex flex-wrap items-center gap-1.5"
         >
           <button
             type="button"
@@ -861,6 +279,17 @@ export default function NativeTranslator({ entries }: Props) {
             class={`chip ${viewTab === "phrases" ? "chip-active" : ""}`}
           >
             Literal vs. Nativo ({NATIVE_PHRASES.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tr-tab-mistakes"
+            aria-controls="tr-panel-mistakes"
+            aria-selected={viewTab === "mistakes"}
+            onClick={() => setViewTab("mistakes")}
+            class={`chip ${viewTab === "mistakes" ? "chip-active" : ""}`}
+          >
+            Errores comunes ({COMMON_MISTAKES.length})
           </button>
         </div>
       </header>
@@ -1003,12 +432,12 @@ export default function NativeTranslator({ entries }: Props) {
                       ? "Traducción en inglés"
                       : "Traducción al español"}
                   </span>
-                  {hasValidOutput && englishOutput && (
+                  {hasValidOutput && englishText && (
                     <div class="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() =>
-                          speakEnglish(englishOutput, { accent, rate: 1 })
+                          speakEnglish(englishText, { accent, rate: 1 })
                         }
                         class="btn btn-secondary btn-sm"
                       >
@@ -1018,7 +447,7 @@ export default function NativeTranslator({ entries }: Props) {
                       <button
                         type="button"
                         onClick={() =>
-                          speakEnglish(englishOutput, { accent, rate: 0.75 })
+                          speakEnglish(englishText, { accent, rate: 0.75 })
                         }
                         class="btn btn-outline btn-sm font-mono"
                       >
@@ -1134,6 +563,75 @@ export default function NativeTranslator({ entries }: Props) {
               </div>
             </div>
           </div>
+
+          <div aria-live="polite">
+            {review && review.hits.length > 0 && (
+              <div class="callout-note mt-4 space-y-3 p-4 sm:p-5">
+                <p class="text-sm font-semibold text-accent-strong">
+                  Mejor así
+                </p>
+                <p
+                  lang="en"
+                  class="text-[1.1rem] leading-relaxed font-medium text-strong"
+                >
+                  {review.corrected}
+                </p>
+                <ul class="space-y-1.5 text-[0.94rem] text-body">
+                  {review.hits.map(({ mistake, found }) => (
+                    <li key={mistake.id}>
+                      <s
+                        lang="en"
+                        class="mr-1.5 text-err"
+                      >
+                        {found}
+                      </s>
+                      {mistake.why}
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  onClick={() => setSourceText(review.corrected)}
+                  class="btn btn-secondary btn-sm"
+                >
+                  <Check class="h-3.5 w-3.5" />
+                  Corregir mi texto
+                </button>
+              </div>
+            )}
+          </div>
+
+          {recent.length > 0 && (
+            <div class="mt-6">
+              <div class="mb-1 flex items-center justify-between gap-3">
+                <h2 class="text-sm font-semibold text-strong">Recientes</h2>
+                <button
+                  type="button"
+                  onClick={() => setRecent(clearRecent())}
+                  class="btn btn-ghost btn-sm"
+                >
+                  Borrar
+                </button>
+              </div>
+              <ul class="flex flex-wrap gap-1.5">
+                {recent.map((item) => (
+                  <li
+                    key={`${item.direction}-${item.source}`}
+                    class="max-w-full"
+                  >
+                    <button
+                      type="button"
+                      title={item.target}
+                      onClick={() => openTranslation(item)}
+                      class="chip max-w-full"
+                    >
+                      <span class="max-w-[16rem] truncate">{item.source}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {matchedEntries.length > 0 && (
             <div class="mt-6">
@@ -1281,6 +779,50 @@ export default function NativeTranslator({ entries }: Props) {
                 </div>
 
                 <p class="text-xs text-faint">{p.note}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {viewTab === "mistakes" && (
+        <section
+          id="tr-panel-mistakes"
+          role="tabpanel"
+          aria-labelledby="tr-tab-mistakes"
+        >
+          <p class="mb-4 max-w-[60ch] text-muted">
+            Escribe en inglés en el traductor y estos errores se marcan solos.
+          </p>
+          <div class="strip-list">
+            {COMMON_MISTAKES.map((m) => (
+              <div
+                key={m.id}
+                class="strip-row flex items-start justify-between gap-3 py-4"
+              >
+                <div class="min-w-0">
+                  <p
+                    lang="en"
+                    class="text-sm text-muted line-through"
+                  >
+                    {m.wrong}
+                  </p>
+                  <p
+                    lang="en"
+                    class="mt-0.5 text-[1.05rem] font-semibold text-strong"
+                  >
+                    {m.right}
+                  </p>
+                  <p class="mt-1 text-[0.94rem] text-muted">{m.why}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => speakEnglish(m.right, { accent })}
+                  aria-label={`Escuchar: ${m.right}`}
+                  class="btn-icon shrink-0"
+                >
+                  <Volume2 class="h-3.5 w-3.5 text-accent" />
+                </button>
               </div>
             ))}
           </div>
