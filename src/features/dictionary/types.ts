@@ -1,4 +1,4 @@
-import type { CefrLevel } from "@/libs/cefr"
+import type { CefrLevel, DictTopic } from "@/libs/cefr"
 
 export type DictionaryCategory =
   | "phrasal-verb"
@@ -25,6 +25,7 @@ export interface DictionaryEntry {
   level: CefrLevel
   category: DictionaryCategory
   register: DictionaryRegister
+  topic?: DictTopic
   es: string
   enDefinition: string
   examples: DictionaryExample[]

@@ -20,6 +20,7 @@ export function getUnifiedDictionary(): UnifiedDictEntry[] {
       level: e.level,
       category: e.category,
       register: e.register,
+      topic: e.topic,
       es: e.es,
       detail: e.enDefinition,
       exampleEn: e.examples[0]?.en ?? "",

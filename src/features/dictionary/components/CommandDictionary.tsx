@@ -12,6 +12,7 @@ import {
   DICT_CATEGORY_LABELS,
   type UnifiedDictEntry
 } from "@/libs/cefr"
+import { searchDictionary } from "@/libs/dictionary-search"
 import { OPEN_DICTIONARY_EVENT } from "@/libs/events"
 import { type SpeechAccent, speakEnglish } from "@/libs/speech"
 import {
@@ -143,17 +144,7 @@ export default function CommandDictionary() {
   }, [open])
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return entries.slice(0, 14)
-    return entries
-      .filter(
-        (e) =>
-          e.term.toLowerCase().includes(q) ||
-          e.es.toLowerCase().includes(q) ||
-          e.detail.toLowerCase().includes(q) ||
-          (e.particle && e.particle.toLowerCase() === q)
-      )
-      .slice(0, 20)
+    return searchDictionary(entries, query).slice(0, query.trim() ? 20 : 14)
   }, [entries, query])
 
   useEffect(() => {

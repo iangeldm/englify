@@ -83,6 +83,26 @@ export const DICT_CATEGORY_LABELS: Record<string, string> = {
   vocabulary: "Vocabulario"
 }
 
+export const DICT_TOPIC_LABELS = {
+  food: "Comida",
+  home: "Casa",
+  body: "Cuerpo y salud",
+  clothes: "Ropa",
+  city: "Ciudad y transporte",
+  travel: "Viajes",
+  nature: "Clima y naturaleza",
+  work: "Trabajo",
+  study: "Estudio",
+  money: "Dinero",
+  tech: "Tecnología",
+  feelings: "Emociones y carácter",
+  people: "Familia y relaciones",
+  time: "Tiempo y frecuencia",
+  ideas: "Ideas y opiniones"
+} as const
+
+export type DictTopic = keyof typeof DICT_TOPIC_LABELS
+
 export const REGISTER_LABELS: Record<string, string> = {
   formal: "Formal",
   neutral: "Diario",
@@ -106,6 +126,7 @@ export interface UnifiedDictEntry {
     | "collocation"
     | "vocabulary"
   register: "formal" | "neutral" | "casual" | "slang"
+  topic?: DictTopic
   es: string
   detail: string
   exampleEn: string

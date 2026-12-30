@@ -14,9 +14,11 @@ import {
   CEFR_LEVELS,
   type CefrLevel,
   DICT_CATEGORY_LABELS,
+  DICT_TOPIC_LABELS,
   REGISTER_LABELS,
   type UnifiedDictEntry
 } from "@/libs/cefr"
+import { searchDictionary } from "@/libs/dictionary-search"
 import { type SpeechAccent, speakEnglish } from "@/libs/speech"
 import {
   loadProgress,
@@ -41,6 +43,7 @@ export default function DictionaryExplorer({ entries }: Props) {
   const [query, setQuery] = useState("")
   const [level, setLevel] = useState<CefrLevel | "ALL">("ALL")
   const [category, setCategory] = useState<string>("ALL")
+  const [topic, setTopic] = useState<string>("ALL")
   const [limit, setLimit] = useState(50)
   const [selectedId, setSelectedId] = useState<string>(entries[0]?.id ?? "")
   const [showIpaHelp, setShowIpaHelp] = useState(false)
@@ -66,23 +69,17 @@ export default function DictionaryExplorer({ entries }: Props) {
 
   useEffect(() => {
     setLimit(50)
-  }, [query, level, category])
+  }, [query, level, category, topic])
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    return entries.filter((e) => {
-      if (level !== "ALL" && e.level !== level) return false
-      if (category !== "ALL" && e.category !== category) return false
-      if (!q) return true
-      return (
-        e.term.toLowerCase().includes(q) ||
-        e.es.toLowerCase().includes(q) ||
-        e.detail.toLowerCase().includes(q) ||
-        e.exampleEn.toLowerCase().includes(q) ||
-        (e.particle && e.particle.toLowerCase() === q)
-      )
-    })
-  }, [entries, query, level, category])
+    const pool = entries.filter(
+      (e) =>
+        (level === "ALL" || e.level === level) &&
+        (category === "ALL" || e.category === category) &&
+        (topic === "ALL" || e.topic === topic)
+    )
+    return searchDictionary(pool, query)
+  }, [entries, query, level, category, topic])
 
   const selected = useMemo(
     () => filtered.find((e) => e.id === selectedId) ?? filtered[0] ?? null,
@@ -120,6 +117,7 @@ export default function DictionaryExplorer({ entries }: Props) {
   const jumpToRelated = (word: string) => {
     setLevel("ALL")
     setCategory("ALL")
+    setTopic("ALL")
     setQuery(word)
     const match = entries.find(
       (e) => e.term.toLowerCase() === word.toLowerCase()
@@ -134,8 +132,8 @@ export default function DictionaryExplorer({ entries }: Props) {
     <div class="space-y-7">
       <h1 class="page-title">¿Qué palabra buscas?</h1>
 
-      <section class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-        <div class="relative flex-1">
+      <section class="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:flex lg:items-center">
+        <div class="relative sm:col-span-3 lg:flex-1">
           <Search class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-accent" />
           <input
             type="text"
@@ -158,12 +156,29 @@ export default function DictionaryExplorer({ entries }: Props) {
         </div>
 
         <select
+          aria-label="Filtrar por tema"
+          value={topic}
+          onChange={(e) => setTopic((e.target as HTMLSelectElement).value)}
+          class="field lg:w-44"
+        >
+          <option value="ALL">Todos los temas</option>
+          {Object.entries(DICT_TOPIC_LABELS).map(([key, label]) => (
+            <option
+              key={key}
+              value={key}
+            >
+              {label}
+            </option>
+          ))}
+        </select>
+
+        <select
           aria-label="Filtrar por nivel CEFR"
           value={level}
           onChange={(e) =>
             setLevel((e.target as HTMLSelectElement).value as CefrLevel | "ALL")
           }
-          class="field sm:w-48"
+          class="field lg:w-44"
         >
           <option value="ALL">Todos los niveles</option>
           {CEFR_LEVELS.map((l) => (
@@ -180,7 +195,7 @@ export default function DictionaryExplorer({ entries }: Props) {
           aria-label="Filtrar por categoría"
           value={category}
           onChange={(e) => setCategory((e.target as HTMLSelectElement).value)}
-          class="field sm:w-48"
+          class="field lg:w-44"
         >
           <option value="ALL">Todos los tipos</option>
           {Object.entries(DICT_CATEGORY_LABELS).map(([key, label]) => (
@@ -212,6 +227,7 @@ export default function DictionaryExplorer({ entries }: Props) {
               setQuery("")
               setLevel("ALL")
               setCategory("ALL")
+              setTopic("ALL")
             }}
             class="btn btn-secondary btn-sm mt-4"
           >

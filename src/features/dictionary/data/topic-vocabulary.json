@@ -1,0 +1,5113 @@
+[
+  {
+    "id": "dict-a1-bread",
+    "term": "bread",
+    "ipa": "/bred/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "pan",
+    "enDefinition": "A basic food made from flour and baked.",
+    "examples": [
+      {
+        "en": "Can you buy some bread on your way home?",
+        "es": "¿Puedes comprar pan de camino a casa?"
+      }
+    ],
+    "tip": "Incontable: 'some bread' o 'a loaf of bread', nunca 'a bread'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-cheese",
+    "term": "cheese",
+    "ipa": "/tʃiːz/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "queso",
+    "enDefinition": "A food made from milk.",
+    "examples": [
+      {
+        "en": "I'd like a sandwich with extra cheese.",
+        "es": "Quiero un sándwich con queso extra."
+      }
+    ],
+    "tip": "Incontable: 'a slice of cheese' para una tajada.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-chicken",
+    "term": "chicken",
+    "ipa": "/ˈtʃɪkɪn/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "pollo",
+    "enDefinition": "A farm bird, or its meat.",
+    "examples": [
+      {
+        "en": "We're having chicken and rice tonight.",
+        "es": "Esta noche comemos pollo con arroz."
+      }
+    ],
+    "tip": "No lo confundas con 'kitchen' (cocina): cambia el orden de los sonidos.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-beef",
+    "term": "beef",
+    "ipa": "/biːf/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "carne de res",
+    "enDefinition": "Meat from a cow.",
+    "examples": [
+      {
+        "en": "Is this beef or pork?",
+        "es": "¿Esto es carne de res o de cerdo?"
+      }
+    ],
+    "tip": "El animal es 'cow', la carne es 'beef'. Con cerdo pasa igual: 'pig' y 'pork'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-vegetables",
+    "term": "vegetables",
+    "ipa": "/ˈvedʒtəbəlz/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "verduras",
+    "enDefinition": "Plants that you eat, like carrots or spinach.",
+    "examples": [
+      {
+        "en": "Try to eat more vegetables.",
+        "es": "Intenta comer más verduras."
+      }
+    ],
+    "tip": "Se dice en tres sílabas: VECH-ta-bols. La segunda 'e' no suena.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-fruit",
+    "term": "fruit",
+    "ipa": "/fruːt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "fruta",
+    "enDefinition": "Sweet food that grows on trees or plants.",
+    "examples": [
+      {
+        "en": "There's some fresh fruit on the table.",
+        "es": "Hay fruta fresca en la mesa."
+      }
+    ],
+    "tip": "Como grupo es incontable: 'some fruit'. La 'i' no suena.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-egg",
+    "term": "egg",
+    "ipa": "/eɡ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "huevo",
+    "enDefinition": "An oval food laid by a hen.",
+    "examples": [
+      {
+        "en": "How do you like your eggs?",
+        "es": "¿Cómo te gustan los huevos?"
+      }
+    ],
+    "tip": "Respuestas típicas: 'scrambled' (revueltos), 'fried' (fritos), 'boiled' (cocidos).",
+    "related": []
+  },
+  {
+    "id": "dict-a1-dinner",
+    "term": "dinner",
+    "ipa": "/ˈdɪnər/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "cena",
+    "enDefinition": "The main meal of the evening.",
+    "examples": [
+      {
+        "en": "What's for dinner?",
+        "es": "¿Qué hay de cenar?"
+      }
+    ],
+    "tip": "Con las comidas se usa 'have' y no lleva artículo: 'have dinner'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-snack",
+    "term": "snack",
+    "ipa": "/snæk/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "refrigerio / merienda",
+    "enDefinition": "A small amount of food between meals.",
+    "examples": [
+      {
+        "en": "I brought some snacks for the trip.",
+        "es": "Traje algo de picar para el viaje."
+      }
+    ],
+    "tip": "También es verbo: 'Stop snacking!' (¡Deja de picar!).",
+    "related": []
+  },
+  {
+    "id": "dict-a1-delicious",
+    "term": "delicious",
+    "ipa": "/dɪˈlɪʃəs/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "delicioso",
+    "enDefinition": "Having a very pleasant taste.",
+    "examples": [
+      {
+        "en": "This soup is delicious!",
+        "es": "¡Esta sopa está deliciosa!"
+      }
+    ],
+    "tip": "Ya es fuerte: di 'absolutely delicious', no 'very delicious'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-spicy",
+    "term": "spicy",
+    "ipa": "/ˈspaɪsi/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "picante",
+    "enDefinition": "Having a strong, hot flavor.",
+    "examples": [
+      {
+        "en": "Is it very spicy?",
+        "es": "¿Pica mucho?"
+      }
+    ],
+    "tip": "'Hot' también puede ser picante. 'Spicy' evita la duda con caliente.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-raw",
+    "term": "raw",
+    "ipa": "/rɔː/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "crudo",
+    "enDefinition": "Not cooked.",
+    "examples": [
+      {
+        "en": "I don't eat raw fish.",
+        "es": "No como pescado crudo."
+      }
+    ],
+    "tip": "Para carne poco hecha usa 'rare'; 'raw' es sin cocinar.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-leftovers",
+    "term": "leftovers",
+    "ipa": "/ˈleftoʊvərz/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "sobras",
+    "enDefinition": "Food that remains after a meal.",
+    "examples": [
+      {
+        "en": "Let's have the leftovers for lunch.",
+        "es": "Almorcemos las sobras."
+      }
+    ],
+    "tip": "Casi siempre en plural.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-boil",
+    "term": "boil",
+    "ipa": "/bɔɪl/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "food",
+    "es": "hervir",
+    "enDefinition": "To heat a liquid until it bubbles.",
+    "examples": [
+      {
+        "en": "Boil the pasta for ten minutes.",
+        "es": "Hierve la pasta diez minutos."
+      }
+    ],
+    "tip": "'Boiled water' ya hirvió; 'boiling water' está hirviendo.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-bake",
+    "term": "bake",
+    "ipa": "/beɪk/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "food",
+    "es": "hornear",
+    "enDefinition": "To cook in an oven with dry heat.",
+    "examples": [
+      {
+        "en": "My sister bakes bread every Sunday.",
+        "es": "Mi hermana hornea pan todos los domingos."
+      }
+    ],
+    "tip": "Pan y postres: 'bake'. Carne y verduras al horno: 'roast'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-fry",
+    "term": "fry",
+    "ipa": "/fraɪ/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "food",
+    "es": "freír",
+    "enDefinition": "To cook in hot oil.",
+    "examples": [
+      {
+        "en": "Fry the onions until they're soft.",
+        "es": "Fríe las cebollas hasta que estén blandas."
+      }
+    ],
+    "tip": "La 'y' cambia: 'fries', 'fried'. 'French fries' son las papas fritas.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-slice",
+    "term": "slice",
+    "ipa": "/slaɪs/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "rebanada / tajada",
+    "enDefinition": "A thin, flat piece of food.",
+    "examples": [
+      {
+        "en": "Do you want a slice of pizza?",
+        "es": "¿Quieres un trozo de pizza?"
+      }
+    ],
+    "tip": "Sirve para contar comida incontable: 'two slices of bread'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-dessert",
+    "term": "dessert",
+    "ipa": "/dɪˈzɜːrt/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "postre",
+    "enDefinition": "Sweet food eaten after a meal.",
+    "examples": [
+      {
+        "en": "I always save room for dessert.",
+        "es": "Siempre dejo espacio para el postre."
+      }
+    ],
+    "tip": "DesSERT es postre; DEsert es desierto. Cambia la sílaba fuerte.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-taste-like",
+    "term": "taste like",
+    "ipa": "/teɪst laɪk/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "food",
+    "es": "saber a (sabor)",
+    "enDefinition": "To have the same flavor as something.",
+    "examples": [
+      {
+        "en": "It tastes like chicken.",
+        "es": "Sabe a pollo."
+      }
+    ],
+    "tip": "Nunca 'It knows like'. 'Know' es saber de conocimiento.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-kitchen",
+    "term": "kitchen",
+    "ipa": "/ˈkɪtʃɪn/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "cocina (lugar)",
+    "enDefinition": "The room where you cook.",
+    "examples": [
+      {
+        "en": "Mom is in the kitchen.",
+        "es": "Mamá está en la cocina."
+      }
+    ],
+    "tip": "El aparato para cocinar es 'stove'; 'cook' es la persona o el verbo.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-bedroom",
+    "term": "bedroom",
+    "ipa": "/ˈbedruːm/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "dormitorio / habitación",
+    "enDefinition": "A room for sleeping.",
+    "examples": [
+      {
+        "en": "It's a two-bedroom apartment.",
+        "es": "Es un apartamento de dos habitaciones."
+      }
+    ],
+    "tip": "Unido por guion como adjetivo va en singular: 'two-bedroom'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-bathroom",
+    "term": "bathroom",
+    "ipa": "/ˈbæθruːm/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "baño",
+    "enDefinition": "A room with a toilet and sink.",
+    "examples": [
+      {
+        "en": "Where's the bathroom?",
+        "es": "¿Dónde está el baño?"
+      }
+    ],
+    "tip": "En un lugar público de EE. UU. se dice 'restroom'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-living-room",
+    "term": "living room",
+    "ipa": "/ˈlɪvɪŋ ruːm/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "sala",
+    "enDefinition": "The main room for relaxing at home.",
+    "examples": [
+      {
+        "en": "The kids are in the living room.",
+        "es": "Los niños están en la sala."
+      }
+    ],
+    "tip": "En inglés británico también oirás 'lounge' o 'sitting room'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-furniture",
+    "term": "furniture",
+    "ipa": "/ˈfɜːrnɪtʃər/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "muebles",
+    "enDefinition": "Things like tables, chairs and beds.",
+    "examples": [
+      {
+        "en": "We need to buy some furniture.",
+        "es": "Tenemos que comprar muebles."
+      }
+    ],
+    "tip": "Incontable: nunca 'furnitures'. Uno solo es 'a piece of furniture'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-stairs",
+    "term": "stairs",
+    "ipa": "/sterz/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "escaleras (fijas)",
+    "enDefinition": "A set of steps inside a building.",
+    "examples": [
+      {
+        "en": "Take the stairs to the second floor.",
+        "es": "Sube por las escaleras al segundo piso."
+      }
+    ],
+    "tip": "La escalera portátil es 'ladder'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-floor",
+    "term": "floor",
+    "ipa": "/flɔːr/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "piso / suelo",
+    "enDefinition": "The surface you walk on, or a level of a building.",
+    "examples": [
+      {
+        "en": "My office is on the third floor.",
+        "es": "Mi oficina está en el tercer piso."
+      }
+    ],
+    "tip": "En EE. UU. 'first floor' es la planta baja; en Reino Unido es el piso de arriba.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-key",
+    "term": "key",
+    "ipa": "/kiː/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "llave",
+    "enDefinition": "A metal object that opens a lock.",
+    "examples": [
+      {
+        "en": "I can't find my keys.",
+        "es": "No encuentro mis llaves."
+      }
+    ],
+    "tip": "También es 'clave' y 'tecla'. La llave del agua es 'faucet'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-fridge",
+    "term": "fridge",
+    "ipa": "/frɪdʒ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "nevera / refrigerador",
+    "enDefinition": "A machine that keeps food cold.",
+    "examples": [
+      {
+        "en": "There's some juice in the fridge.",
+        "es": "Hay jugo en la nevera."
+      }
+    ],
+    "tip": "Forma corta de 'refrigerator', y la que se usa al hablar.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-trash",
+    "term": "trash",
+    "ipa": "/træʃ/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "basura",
+    "enDefinition": "Things you throw away.",
+    "examples": [
+      {
+        "en": "Can you take out the trash?",
+        "es": "¿Puedes sacar la basura?"
+      }
+    ],
+    "tip": "En Reino Unido se dice 'rubbish'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-laundry",
+    "term": "laundry",
+    "ipa": "/ˈlɔːndri/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "ropa para lavar / lavado",
+    "enDefinition": "Clothes that need washing or have just been washed.",
+    "examples": [
+      {
+        "en": "I do my laundry on Saturdays.",
+        "es": "Lavo la ropa los sábados."
+      }
+    ],
+    "tip": "Siempre 'do the laundry', nunca 'make'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-do-the-dishes",
+    "term": "do the dishes",
+    "ipa": "/duː ðə ˈdɪʃɪz/",
+    "level": "A2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "home",
+    "es": "lavar los platos",
+    "enDefinition": "To wash plates and cutlery after a meal.",
+    "examples": [
+      {
+        "en": "You cook and I'll do the dishes.",
+        "es": "Tú cocinas y yo lavo los platos."
+      }
+    ],
+    "tip": "También vale 'wash the dishes'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-sweep",
+    "term": "sweep",
+    "ipa": "/swiːp/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "home",
+    "es": "barrer",
+    "enDefinition": "To clean a floor with a broom.",
+    "examples": [
+      {
+        "en": "He swept the floor before the guests arrived.",
+        "es": "Barrió el piso antes de que llegaran los invitados."
+      }
+    ],
+    "tip": "Irregular: sweep, swept, swept.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-turn-off-the-light",
+    "term": "turn off the light",
+    "ipa": "/tɜːrn ɔːf ðə laɪt/",
+    "level": "A2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "home",
+    "es": "apagar la luz",
+    "enDefinition": "To make a light stop working.",
+    "examples": [
+      {
+        "en": "Turn off the light before you leave.",
+        "es": "Apaga la luz antes de salir."
+      }
+    ],
+    "tip": "'Close the light' es un calco. Con luces y aparatos, 'turn off'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-roommate",
+    "term": "roommate",
+    "ipa": "/ˈruːmmeɪt/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "compañero de casa / compañero de piso",
+    "enDefinition": "A person you share a home with.",
+    "examples": [
+      {
+        "en": "My roommate is from Brazil.",
+        "es": "Mi compañero de casa es de Brasil."
+      }
+    ],
+    "tip": "En Reino Unido se dice 'flatmate'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-rent",
+    "term": "rent",
+    "ipa": "/rent/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "alquiler / arriendo",
+    "enDefinition": "Money you pay to live in a place.",
+    "examples": [
+      {
+        "en": "The rent is due on the first.",
+        "es": "El arriendo se paga el día primero."
+      }
+    ],
+    "tip": "También es verbo: 'We rent a small house'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-landlord",
+    "term": "landlord",
+    "ipa": "/ˈlændlɔːrd/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "propietario / casero",
+    "enDefinition": "The person who owns the home you rent.",
+    "examples": [
+      {
+        "en": "My landlord fixed the heater.",
+        "es": "Mi casero arregló la calefacción."
+      }
+    ],
+    "tip": "Quien alquila y vive ahí es el 'tenant'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-move-in",
+    "term": "move in",
+    "ipa": "/muːv ɪn/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "home",
+    "es": "mudarse a (entrar a vivir)",
+    "enDefinition": "To start living in a new home.",
+    "examples": [
+      {
+        "en": "We're moving in next weekend.",
+        "es": "Nos mudamos el próximo fin de semana."
+      }
+    ],
+    "tip": "Entrar es 'move in', salir es 'move out', cambiarse en general es 'move'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-head",
+    "term": "head",
+    "ipa": "/hed/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "cabeza",
+    "enDefinition": "The part of the body with your brain and face.",
+    "examples": [
+      {
+        "en": "My head hurts.",
+        "es": "Me duele la cabeza."
+      }
+    ],
+    "tip": "Con el cuerpo se usa posesivo: 'my head', no 'the head'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-stomach",
+    "term": "stomach",
+    "ipa": "/ˈstʌmək/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "estómago",
+    "enDefinition": "The organ where food goes.",
+    "examples": [
+      {
+        "en": "I have a stomachache.",
+        "es": "Tengo dolor de estómago."
+      }
+    ],
+    "tip": "La 'ch' suena /k/: STO-mak.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-back",
+    "term": "back",
+    "ipa": "/bæk/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "espalda / atrás",
+    "enDefinition": "The rear part of your body.",
+    "examples": [
+      {
+        "en": "My back is killing me.",
+        "es": "La espalda me está matando."
+      }
+    ],
+    "tip": "'Come back' es volver: ahí significa de regreso.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-tooth",
+    "term": "tooth",
+    "ipa": "/tuːθ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "diente",
+    "enDefinition": "One of the hard white things in your mouth.",
+    "examples": [
+      {
+        "en": "I broke a tooth.",
+        "es": "Me rompí un diente."
+      }
+    ],
+    "tip": "Plural irregular: 'teeth'. Igual que 'foot' y 'feet'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-knee",
+    "term": "knee",
+    "ipa": "/niː/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "rodilla",
+    "enDefinition": "The joint in the middle of your leg.",
+    "examples": [
+      {
+        "en": "I hurt my knee playing soccer.",
+        "es": "Me lastimé la rodilla jugando fútbol."
+      }
+    ],
+    "tip": "La 'k' no suena, igual que en 'know' y 'knife'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-throat",
+    "term": "throat",
+    "ipa": "/θroʊt/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "garganta",
+    "enDefinition": "The front part of your neck, inside and out.",
+    "examples": [
+      {
+        "en": "I have a sore throat.",
+        "es": "Me duele la garganta."
+      }
+    ],
+    "tip": "'Sore throat' es la forma fija para dolor de garganta.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-sick",
+    "term": "sick",
+    "ipa": "/sɪk/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "enfermo",
+    "enDefinition": "Not healthy.",
+    "examples": [
+      {
+        "en": "I'm sick, so I'm staying home.",
+        "es": "Estoy enfermo, así que me quedo en casa."
+      }
+    ],
+    "tip": "En Reino Unido 'be sick' suele ser vomitar; allí 'enfermo' es 'ill'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-pain",
+    "term": "pain",
+    "ipa": "/peɪn/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "dolor",
+    "enDefinition": "A bad feeling in your body.",
+    "examples": [
+      {
+        "en": "I have a pain in my chest.",
+        "es": "Tengo un dolor en el pecho."
+      }
+    ],
+    "tip": "'Pain' es el sustantivo; el verbo doler es 'hurt'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-fever",
+    "term": "fever",
+    "ipa": "/ˈfiːvər/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "fiebre",
+    "enDefinition": "A high body temperature.",
+    "examples": [
+      {
+        "en": "She has a fever.",
+        "es": "Tiene fiebre."
+      }
+    ],
+    "tip": "Lleva artículo: 'have a fever'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-cough",
+    "term": "cough",
+    "ipa": "/kɔːf/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "tos / toser",
+    "enDefinition": "To push air noisily out of your throat.",
+    "examples": [
+      {
+        "en": "I've had this cough for a week.",
+        "es": "Llevo una semana con esta tos."
+      }
+    ],
+    "tip": "La 'gh' suena /f/, como en 'enough' y 'laugh'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-flu",
+    "term": "flu",
+    "ipa": "/fluː/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "gripe",
+    "enDefinition": "A common illness with fever and aches.",
+    "examples": [
+      {
+        "en": "Half the office has the flu.",
+        "es": "Media oficina tiene gripe."
+      }
+    ],
+    "tip": "Se dice 'the flu', pero 'a cold' para resfriado.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-have-a-cold",
+    "term": "have a cold",
+    "ipa": "/hæv ə koʊld/",
+    "level": "A2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "body",
+    "es": "estar resfriado",
+    "enDefinition": "To have a mild illness with a runny nose.",
+    "examples": [
+      {
+        "en": "I have a cold.",
+        "es": "Estoy resfriado."
+      }
+    ],
+    "tip": "'I have a cold' es resfriado; 'I'm cold' es tengo frío.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-constipated",
+    "term": "constipated",
+    "ipa": "/ˈkɑːnstɪpeɪtɪd/",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "topic": "body",
+    "es": "estreñido",
+    "enDefinition": "Unable to empty your bowels easily.",
+    "examples": [
+      {
+        "en": "The medicine made me constipated.",
+        "es": "El medicamento me dejó estreñido."
+      }
+    ],
+    "tip": "Si tienes la nariz tapada di 'I'm congested' o 'I have a cold'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-prescription",
+    "term": "prescription",
+    "ipa": "/prɪˈskrɪpʃən/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "receta médica",
+    "enDefinition": "A doctor's written order for medicine.",
+    "examples": [
+      {
+        "en": "You need a prescription for that.",
+        "es": "Necesitas receta para eso."
+      }
+    ],
+    "tip": "'Recipe' es la receta de cocina; 'receipt' es el recibo.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-injury",
+    "term": "injury",
+    "ipa": "/ˈɪndʒəri/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "lesión",
+    "enDefinition": "Physical damage to the body.",
+    "examples": [
+      {
+        "en": "He's out with a knee injury.",
+        "es": "Está de baja por una lesión de rodilla."
+      }
+    ],
+    "tip": "'Injure' es lesionar. 'Injuria' en español es 'insult'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-faint",
+    "term": "faint",
+    "ipa": "/feɪnt/",
+    "level": "B1",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "body",
+    "es": "desmayarse",
+    "enDefinition": "To lose consciousness for a short time.",
+    "examples": [
+      {
+        "en": "She nearly fainted from the heat.",
+        "es": "Casi se desmaya del calor."
+      }
+    ],
+    "tip": "Más coloquial: 'pass out'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-healthy",
+    "term": "healthy",
+    "ipa": "/ˈhelθi/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "sano / saludable",
+    "enDefinition": "In good physical condition, or good for you.",
+    "examples": [
+      {
+        "en": "I'm trying to eat healthy food.",
+        "es": "Intento comer sano."
+      }
+    ],
+    "tip": "El sustantivo es 'health' (salud).",
+    "related": []
+  },
+  {
+    "id": "dict-a2-get-better",
+    "term": "get better",
+    "ipa": "/ɡet ˈbetər/",
+    "level": "A2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "body",
+    "es": "mejorarse",
+    "enDefinition": "To recover, or to improve.",
+    "examples": [
+      {
+        "en": "I hope you get better soon.",
+        "es": "Espero que te mejores pronto."
+      }
+    ],
+    "tip": "Lo contrario es 'get worse'. En una tarjeta: 'Get well soon!'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-shirt",
+    "term": "shirt",
+    "ipa": "/ʃɜːrt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "camisa",
+    "enDefinition": "A piece of clothing for the upper body.",
+    "examples": [
+      {
+        "en": "I like your shirt.",
+        "es": "Me gusta tu camisa."
+      }
+    ],
+    "tip": "Camiseta es 'T-shirt'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-pants",
+    "term": "pants",
+    "ipa": "/pænts/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "pantalón",
+    "enDefinition": "Clothing that covers each leg.",
+    "examples": [
+      {
+        "en": "These pants are too long.",
+        "es": "Este pantalón es muy largo."
+      }
+    ],
+    "tip": "Siempre plural. En Reino Unido 'pants' es ropa interior; allí di 'trousers'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-shoes",
+    "term": "shoes",
+    "ipa": "/ʃuːz/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "zapatos",
+    "enDefinition": "What you wear on your feet.",
+    "examples": [
+      {
+        "en": "Take off your shoes, please.",
+        "es": "Quítate los zapatos, por favor."
+      }
+    ],
+    "tip": "Uno solo es 'a shoe'; el par es 'a pair of shoes'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-coat",
+    "term": "coat",
+    "ipa": "/koʊt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "abrigo",
+    "enDefinition": "A warm piece of outer clothing.",
+    "examples": [
+      {
+        "en": "Bring a coat; it's cold.",
+        "es": "Trae un abrigo, hace frío."
+      }
+    ],
+    "tip": "Más ligera es 'jacket'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-dress",
+    "term": "dress",
+    "ipa": "/dres/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "vestido",
+    "enDefinition": "A one-piece item covering the body and part of the legs.",
+    "examples": [
+      {
+        "en": "She bought a red dress.",
+        "es": "Se compró un vestido rojo."
+      }
+    ],
+    "tip": "'Get dressed' es vestirse.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-socks",
+    "term": "socks",
+    "ipa": "/sɑːks/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "medias / calcetines",
+    "enDefinition": "Soft clothing for your feet.",
+    "examples": [
+      {
+        "en": "I need a clean pair of socks.",
+        "es": "Necesito un par de medias limpias."
+      }
+    ],
+    "tip": "Las medias de mujer son 'stockings' o 'tights'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-size",
+    "term": "size",
+    "ipa": "/saɪz/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "talla / tamaño",
+    "enDefinition": "How big something is.",
+    "examples": [
+      {
+        "en": "What size are you?",
+        "es": "¿Qué talla usas?"
+      }
+    ],
+    "tip": "Se pregunta con 'be' o 'wear': 'I'm a medium', 'I wear a medium'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-try-on",
+    "term": "try on",
+    "ipa": "/traɪ ɑːn/",
+    "level": "A2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "probarse (ropa)",
+    "enDefinition": "To put on clothes to see if they fit.",
+    "examples": [
+      {
+        "en": "Can I try this on?",
+        "es": "¿Me lo puedo probar?"
+      }
+    ],
+    "tip": "El pronombre va en medio: 'try it on'. Para comida usa solo 'try'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-fit",
+    "term": "fit",
+    "ipa": "/fɪt/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "quedar bien (de talla) / caber",
+    "enDefinition": "To be the right size.",
+    "examples": [
+      {
+        "en": "These jeans don't fit me anymore.",
+        "es": "Estos jeans ya no me quedan."
+      }
+    ],
+    "tip": "'Fit' es la talla; 'suit' es si te favorece.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-suit",
+    "term": "suit",
+    "ipa": "/suːt/",
+    "level": "B1",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "favorecer / quedar bien (de estilo)",
+    "enDefinition": "To look good on someone.",
+    "examples": [
+      {
+        "en": "That color really suits you.",
+        "es": "Ese color te queda muy bien."
+      }
+    ],
+    "tip": "Como sustantivo, 'a suit' es un traje.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-tight",
+    "term": "tight",
+    "ipa": "/taɪt/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "ajustado / apretado",
+    "enDefinition": "Fitting very closely.",
+    "examples": [
+      {
+        "en": "These shoes are too tight.",
+        "es": "Estos zapatos aprietan mucho."
+      }
+    ],
+    "tip": "Lo contrario es 'loose' /luːs/ (suelto).",
+    "related": []
+  },
+  {
+    "id": "dict-b1-sleeve",
+    "term": "sleeve",
+    "ipa": "/sliːv/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "manga",
+    "enDefinition": "The part of a shirt that covers your arm.",
+    "examples": [
+      {
+        "en": "I prefer short sleeves.",
+        "es": "Prefiero manga corta."
+      }
+    ],
+    "tip": "'A long-sleeved shirt' es una camisa de manga larga.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-wallet",
+    "term": "wallet",
+    "ipa": "/ˈwɑːlɪt/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "billetera / cartera",
+    "enDefinition": "A small case for money and cards.",
+    "examples": [
+      {
+        "en": "I left my wallet at home.",
+        "es": "Dejé la billetera en casa."
+      }
+    ],
+    "tip": "El bolso de mujer es 'purse' en EE. UU. y 'handbag' en Reino Unido.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-get-dressed",
+    "term": "get dressed",
+    "ipa": "/ɡet drest/",
+    "level": "A2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "clothes",
+    "es": "vestirse",
+    "enDefinition": "To put your clothes on.",
+    "examples": [
+      {
+        "en": "Give me five minutes to get dressed.",
+        "es": "Dame cinco minutos para vestirme."
+      }
+    ],
+    "tip": "No digas 'dress myself' para la rutina diaria.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-street",
+    "term": "street",
+    "ipa": "/striːt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "calle",
+    "enDefinition": "A public road in a town.",
+    "examples": [
+      {
+        "en": "I live on this street.",
+        "es": "Vivo en esta calle."
+      }
+    ],
+    "tip": "'On the street'; en Reino Unido, 'in the street'. No agregues una 'e' al principio.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-corner",
+    "term": "corner",
+    "ipa": "/ˈkɔːrnər/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "esquina / rincón",
+    "enDefinition": "The place where two streets or walls meet.",
+    "examples": [
+      {
+        "en": "The bank is on the corner.",
+        "es": "El banco está en la esquina."
+      }
+    ],
+    "tip": "'On the corner' en la calle, 'in the corner' dentro de un cuarto.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-traffic",
+    "term": "traffic",
+    "ipa": "/ˈtræfɪk/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "tráfico",
+    "enDefinition": "Vehicles moving on the road.",
+    "examples": [
+      {
+        "en": "Sorry, I got stuck in traffic.",
+        "es": "Perdón, me quedé atascado en el tráfico."
+      }
+    ],
+    "tip": "Incontable. Un atasco es 'a traffic jam'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-traffic-light",
+    "term": "traffic light",
+    "ipa": "/ˈtræfɪk laɪt/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "semáforo",
+    "enDefinition": "A light that controls cars.",
+    "examples": [
+      {
+        "en": "Turn left at the traffic light.",
+        "es": "Gira a la izquierda en el semáforo."
+      }
+    ],
+    "tip": "Al hablar basta con 'the light'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-sidewalk",
+    "term": "sidewalk",
+    "ipa": "/ˈsaɪdwɔːk/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "acera / andén",
+    "enDefinition": "The path for walking beside a street.",
+    "examples": [
+      {
+        "en": "Please stay on the sidewalk.",
+        "es": "Por favor, quédate en la acera."
+      }
+    ],
+    "tip": "En Reino Unido es 'pavement'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-subway",
+    "term": "subway",
+    "ipa": "/ˈsʌbweɪ/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "metro (transporte)",
+    "enDefinition": "An underground train system.",
+    "examples": [
+      {
+        "en": "Let's take the subway.",
+        "es": "Tomemos el metro."
+      }
+    ],
+    "tip": "En Londres es 'the Tube' o 'the Underground'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-ticket",
+    "term": "ticket",
+    "ipa": "/ˈtɪkɪt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "boleto / tiquete / entrada",
+    "enDefinition": "A paper or code that lets you travel or enter.",
+    "examples": [
+      {
+        "en": "How much is a ticket to Boston?",
+        "es": "¿Cuánto cuesta un boleto a Boston?"
+      }
+    ],
+    "tip": "También es una multa de tránsito: 'a parking ticket'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-driver-s-license",
+    "term": "driver's license",
+    "ipa": "/ˈdraɪvərz ˈlaɪsəns/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "licencia de conducir",
+    "enDefinition": "The document that lets you drive.",
+    "examples": [
+      {
+        "en": "Can I see your driver's license?",
+        "es": "¿Me muestra su licencia de conducir?"
+      }
+    ],
+    "tip": "En Reino Unido: 'driving licence'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-park",
+    "term": "park",
+    "ipa": "/pɑːrk/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "city",
+    "es": "estacionar / parquear",
+    "enDefinition": "To leave a car somewhere for a time.",
+    "examples": [
+      {
+        "en": "You can't park here.",
+        "es": "No puedes estacionar aquí."
+      }
+    ],
+    "tip": "El lugar es 'parking lot', no 'a parking'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-cross",
+    "term": "cross",
+    "ipa": "/krɔːs/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "city",
+    "es": "cruzar",
+    "enDefinition": "To go from one side to the other.",
+    "examples": [
+      {
+        "en": "Look both ways before you cross.",
+        "es": "Mira a ambos lados antes de cruzar."
+      }
+    ],
+    "tip": "'Across' es la preposición: 'walk across the street'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-downtown",
+    "term": "downtown",
+    "ipa": "/ˌdaʊnˈtaʊn/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "centro de la ciudad",
+    "enDefinition": "The central business part of a city.",
+    "examples": [
+      {
+        "en": "She works downtown.",
+        "es": "Trabaja en el centro."
+      }
+    ],
+    "tip": "Va sin 'to' ni 'in': 'go downtown', 'work downtown'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-suburb",
+    "term": "suburb",
+    "ipa": "/ˈsʌbɜːrb/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "barrio residencial a las afueras",
+    "enDefinition": "A residential area outside the city center.",
+    "examples": [
+      {
+        "en": "They moved to the suburbs.",
+        "es": "Se mudaron a las afueras."
+      }
+    ],
+    "tip": "No significa barrio pobre: suele ser una zona tranquila de casas.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-landmark",
+    "term": "landmark",
+    "ipa": "/ˈlændmɑːrk/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "punto de referencia / lugar emblemático",
+    "enDefinition": "A building or place that is easy to recognize.",
+    "examples": [
+      {
+        "en": "The clock tower is a famous landmark.",
+        "es": "La torre del reloj es un lugar emblemático."
+      }
+    ],
+    "tip": "También se usa para un hecho histórico: 'a landmark decision'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-trip",
+    "term": "trip",
+    "ipa": "/trɪp/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "viaje",
+    "enDefinition": "A journey to a place and back.",
+    "examples": [
+      {
+        "en": "How was your trip?",
+        "es": "¿Cómo te fue en el viaje?"
+      }
+    ],
+    "tip": "'Travel' es viajar en general; un viaje concreto es 'a trip'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-flight",
+    "term": "flight",
+    "ipa": "/flaɪt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "vuelo",
+    "enDefinition": "A journey by plane.",
+    "examples": [
+      {
+        "en": "My flight leaves at seven.",
+        "es": "Mi vuelo sale a las siete."
+      }
+    ],
+    "tip": "Perder un vuelo es 'miss a flight', no 'lose'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-luggage",
+    "term": "luggage",
+    "ipa": "/ˈlʌɡɪdʒ/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "equipaje",
+    "enDefinition": "The bags you travel with.",
+    "examples": [
+      {
+        "en": "Do you have any luggage?",
+        "es": "¿Lleva equipaje?"
+      }
+    ],
+    "tip": "Incontable: 'a piece of luggage'. En EE. UU. también 'baggage'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-boarding-pass",
+    "term": "boarding pass",
+    "ipa": "/ˈbɔːrdɪŋ pæs/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "pase de abordar",
+    "enDefinition": "The document you need to get on a plane.",
+    "examples": [
+      {
+        "en": "Have your boarding pass ready.",
+        "es": "Ten listo tu pase de abordar."
+      }
+    ],
+    "tip": "'Board' es abordar; por eso 'boarding'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-delay",
+    "term": "delay",
+    "ipa": "/dɪˈleɪ/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "retraso / demora",
+    "enDefinition": "A period when you have to wait longer.",
+    "examples": [
+      {
+        "en": "There's a two-hour delay.",
+        "es": "Hay un retraso de dos horas."
+      }
+    ],
+    "tip": "'The flight is delayed' es la frase que verás en pantalla.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-abroad",
+    "term": "abroad",
+    "ipa": "/əˈbrɔːd/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "en el extranjero / al extranjero",
+    "enDefinition": "In or to another country.",
+    "examples": [
+      {
+        "en": "She studied abroad for a year.",
+        "es": "Estudió un año en el extranjero."
+      }
+    ],
+    "tip": "Sin preposición: 'live abroad', no 'live in abroad'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-book",
+    "term": "book",
+    "ipa": "/bʊk/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "reservar",
+    "enDefinition": "To arrange to have a seat, room or table.",
+    "examples": [
+      {
+        "en": "I booked a hotel near the beach.",
+        "es": "Reservé un hotel cerca de la playa."
+      }
+    ],
+    "tip": "En EE. UU. para restaurantes es común 'make a reservation'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-sightseeing",
+    "term": "sightseeing",
+    "ipa": "/ˈsaɪtsiːɪŋ/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "turismo (visitar lugares)",
+    "enDefinition": "Visiting interesting places as a tourist.",
+    "examples": [
+      {
+        "en": "We spent the day sightseeing.",
+        "es": "Pasamos el día haciendo turismo."
+      }
+    ],
+    "tip": "Se usa con 'go': 'go sightseeing'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-customs",
+    "term": "customs",
+    "ipa": "/ˈkʌstəmz/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "aduana / costumbres",
+    "enDefinition": "The place where bags are checked at a border.",
+    "examples": [
+      {
+        "en": "It took an hour to get through customs.",
+        "es": "Tardamos una hora en pasar la aduana."
+      }
+    ],
+    "tip": "En plural es aduana; 'a custom' es una costumbre.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-one-way",
+    "term": "one-way",
+    "ipa": "/ˌwʌn ˈweɪ/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "solo ida",
+    "enDefinition": "Going to a place but not back.",
+    "examples": [
+      {
+        "en": "One-way or round trip?",
+        "es": "¿Solo ida o ida y vuelta?"
+      }
+    ],
+    "tip": "Ida y vuelta es 'round trip' en EE. UU. y 'return' en Reino Unido.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-jet-lag",
+    "term": "jet lag",
+    "ipa": "/ˈdʒet læɡ/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "desfase horario",
+    "enDefinition": "Tiredness after a long flight across time zones.",
+    "examples": [
+      {
+        "en": "I still have jet lag.",
+        "es": "Todavía tengo desfase horario."
+      }
+    ],
+    "tip": "Como adjetivo: 'I'm jet-lagged'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-off-the-beaten-path",
+    "term": "off the beaten path",
+    "ipa": "/ɔːf ðə ˈbiːtən pæθ/",
+    "level": "B2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "lejos de las rutas turísticas",
+    "enDefinition": "In a place few tourists visit.",
+    "examples": [
+      {
+        "en": "We found a café off the beaten path.",
+        "es": "Encontramos un café fuera de las rutas turísticas."
+      }
+    ],
+    "tip": "En Reino Unido: 'off the beaten track'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-rain",
+    "term": "rain",
+    "ipa": "/reɪn/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "lluvia / llover",
+    "enDefinition": "Water that falls from the clouds.",
+    "examples": [
+      {
+        "en": "It's raining, so take an umbrella.",
+        "es": "Está lloviendo, así que lleva paraguas."
+      }
+    ],
+    "tip": "Siempre con 'it': 'It's raining', nunca 'Is raining'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-sunny",
+    "term": "sunny",
+    "ipa": "/ˈsʌni/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "soleado",
+    "enDefinition": "With a lot of sun.",
+    "examples": [
+      {
+        "en": "It's sunny today.",
+        "es": "Hoy hace sol."
+      }
+    ],
+    "tip": "El clima va con 'be': 'It's sunny', no 'It makes sun'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-wind",
+    "term": "wind",
+    "ipa": "/wɪnd/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "viento",
+    "enDefinition": "Moving air.",
+    "examples": [
+      {
+        "en": "The wind is really strong.",
+        "es": "El viento está muy fuerte."
+      }
+    ],
+    "tip": "El verbo 'wind' (enrollar) se escribe igual pero suena /waɪnd/.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-snow",
+    "term": "snow",
+    "ipa": "/snoʊ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "nieve / nevar",
+    "enDefinition": "Soft white ice that falls from the sky.",
+    "examples": [
+      {
+        "en": "It snowed all night.",
+        "es": "Nevó toda la noche."
+      }
+    ],
+    "tip": "Sin 'e' al principio: sss-nou.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-storm",
+    "term": "storm",
+    "ipa": "/stɔːrm/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "tormenta",
+    "enDefinition": "Very bad weather with wind and rain.",
+    "examples": [
+      {
+        "en": "A storm is coming.",
+        "es": "Viene una tormenta."
+      }
+    ],
+    "tip": "'Thunder' es el trueno y 'lightning' el rayo.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-humid",
+    "term": "humid",
+    "ipa": "/ˈhjuːmɪd/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "húmedo (clima)",
+    "enDefinition": "With a lot of water in the air.",
+    "examples": [
+      {
+        "en": "It's hot and humid here.",
+        "es": "Aquí hace calor y hay humedad."
+      }
+    ],
+    "tip": "Solo para el aire. Una pared o ropa húmeda está 'damp'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-beach",
+    "term": "beach",
+    "ipa": "/biːtʃ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "playa",
+    "enDefinition": "An area of sand next to the sea.",
+    "examples": [
+      {
+        "en": "Let's go to the beach.",
+        "es": "Vamos a la playa."
+      }
+    ],
+    "tip": "Alarga la 'i': /biːtʃ/. Con la vocal corta suena a un insulto.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-forest",
+    "term": "forest",
+    "ipa": "/ˈfɔːrɪst/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "bosque",
+    "enDefinition": "A large area covered with trees.",
+    "examples": [
+      {
+        "en": "We went for a walk in the forest.",
+        "es": "Fuimos a caminar por el bosque."
+      }
+    ],
+    "tip": "Más pequeño: 'woods', siempre con 's'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-river",
+    "term": "river",
+    "ipa": "/ˈrɪvər/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "río",
+    "enDefinition": "A long, moving body of water.",
+    "examples": [
+      {
+        "en": "The river is very deep here.",
+        "es": "El río es muy profundo aquí."
+      }
+    ],
+    "tip": "Los ríos llevan 'the': 'the Amazon'. Los lagos no: 'Lake Titicaca'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-earthquake",
+    "term": "earthquake",
+    "ipa": "/ˈɜːrθkweɪk/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "terremoto / temblor",
+    "enDefinition": "A sudden shaking of the ground.",
+    "examples": [
+      {
+        "en": "Did you feel the earthquake?",
+        "es": "¿Sentiste el temblor?"
+      }
+    ],
+    "tip": "Literalmente, 'tierra' más 'temblar'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-drought",
+    "term": "drought",
+    "ipa": "/draʊt/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "sequía",
+    "enDefinition": "A long period without rain.",
+    "examples": [
+      {
+        "en": "The drought destroyed the crops.",
+        "es": "La sequía destruyó los cultivos."
+      }
+    ],
+    "tip": "Rima con 'out': la 'gh' no suena.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-sustainable",
+    "term": "sustainable",
+    "ipa": "/səˈsteɪnəbəl/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "sostenible",
+    "enDefinition": "Able to continue without damaging the environment.",
+    "examples": [
+      {
+        "en": "We need more sustainable transport.",
+        "es": "Necesitamos un transporte más sostenible."
+      }
+    ],
+    "tip": "También se usa para ritmos de trabajo: 'This pace isn't sustainable'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-waste",
+    "term": "waste",
+    "ipa": "/weɪst/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "desperdicio / desperdiciar",
+    "enDefinition": "Careless use of something, or unwanted material.",
+    "examples": [
+      {
+        "en": "Don't waste water.",
+        "es": "No desperdicies agua."
+      }
+    ],
+    "tip": "'What a waste of time!' es ¡Qué pérdida de tiempo!",
+    "related": []
+  },
+  {
+    "id": "dict-b1-wildlife",
+    "term": "wildlife",
+    "ipa": "/ˈwaɪldlaɪf/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "nature",
+    "es": "fauna silvestre",
+    "enDefinition": "Animals living in natural conditions.",
+    "examples": [
+      {
+        "en": "The park protects local wildlife.",
+        "es": "El parque protege la fauna local."
+      }
+    ],
+    "tip": "Incontable: no existe 'wildlifes'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-job",
+    "term": "job",
+    "ipa": "/dʒɑːb/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "empleo / trabajo",
+    "enDefinition": "Work that you do for money.",
+    "examples": [
+      {
+        "en": "She got a new job.",
+        "es": "Consiguió un nuevo trabajo."
+      }
+    ],
+    "tip": "'Job' es contable; 'work' no: 'a job', pero 'some work'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-boss",
+    "term": "boss",
+    "ipa": "/bɔːs/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "jefe",
+    "enDefinition": "The person in charge at work.",
+    "examples": [
+      {
+        "en": "My boss is on vacation.",
+        "es": "Mi jefe está de vacaciones."
+      }
+    ],
+    "tip": "En algo formal usa 'manager' o 'supervisor'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-coworker",
+    "term": "coworker",
+    "ipa": "/ˈkoʊwɜːrkər/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "compañero de trabajo",
+    "enDefinition": "A person you work with.",
+    "examples": [
+      {
+        "en": "I had lunch with my coworkers.",
+        "es": "Almorcé con mis compañeros de trabajo."
+      }
+    ],
+    "tip": "'Colleague' es más formal y común en Reino Unido.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-hire",
+    "term": "hire",
+    "ipa": "/ˈhaɪər/",
+    "level": "B1",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "work",
+    "es": "contratar",
+    "enDefinition": "To give someone a job.",
+    "examples": [
+      {
+        "en": "They hired two new designers.",
+        "es": "Contrataron a dos diseñadores nuevos."
+      }
+    ],
+    "tip": "En Reino Unido 'hire a car' es alquilar un auto.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-get-fired",
+    "term": "get fired",
+    "ipa": "/ɡet ˈfaɪərd/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "work",
+    "es": "ser despedido",
+    "enDefinition": "To lose your job because of something you did.",
+    "examples": [
+      {
+        "en": "He got fired for being late.",
+        "es": "Lo despidieron por llegar tarde."
+      }
+    ],
+    "tip": "Si es por recorte y no por culpa tuya: 'be laid off'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-salary",
+    "term": "salary",
+    "ipa": "/ˈsæləri/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "salario / sueldo",
+    "enDefinition": "Fixed money you earn, usually per year.",
+    "examples": [
+      {
+        "en": "The salary is good, but the hours are long.",
+        "es": "El sueldo es bueno, pero el horario es largo."
+      }
+    ],
+    "tip": "En inglés se suele hablar del salario anual. Por hora es 'wage'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-raise",
+    "term": "raise",
+    "ipa": "/reɪz/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "aumento de sueldo",
+    "enDefinition": "An increase in pay.",
+    "examples": [
+      {
+        "en": "I asked for a raise.",
+        "es": "Pedí un aumento."
+      }
+    ],
+    "tip": "En Reino Unido es 'a pay rise'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-skill",
+    "term": "skill",
+    "ipa": "/skɪl/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "habilidad",
+    "enDefinition": "Something you can do well.",
+    "examples": [
+      {
+        "en": "What skills do you need for this job?",
+        "es": "¿Qué habilidades se necesitan para este trabajo?"
+      }
+    ],
+    "tip": "Sin 'e' al principio. 'Soft skills' son las habilidades personales.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-experience",
+    "term": "experience",
+    "ipa": "/ɪkˈspɪriəns/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "experiencia",
+    "enDefinition": "Knowledge you get from doing something.",
+    "examples": [
+      {
+        "en": "I have five years of experience.",
+        "es": "Tengo cinco años de experiencia."
+      }
+    ],
+    "tip": "Laboral es incontable; 'an experience' es una vivencia.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-workload",
+    "term": "workload",
+    "ipa": "/ˈwɜːrkloʊd/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "carga de trabajo",
+    "enDefinition": "The amount of work you have to do.",
+    "examples": [
+      {
+        "en": "My workload doubled this month.",
+        "es": "Mi carga de trabajo se duplicó este mes."
+      }
+    ],
+    "tip": "Se describe con 'heavy' y 'light'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-meet-a-deadline",
+    "term": "meet a deadline",
+    "ipa": "/miːt ə ˈdedlaɪn/",
+    "level": "B2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "work",
+    "es": "cumplir un plazo",
+    "enDefinition": "To finish something on time.",
+    "examples": [
+      {
+        "en": "We worked late to meet the deadline.",
+        "es": "Trabajamos hasta tarde para cumplir el plazo."
+      }
+    ],
+    "tip": "Lo contrario es 'miss a deadline'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-take-a-day-off",
+    "term": "take a day off",
+    "ipa": "/teɪk ə deɪ ɔːf/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "work",
+    "es": "tomarse un día libre",
+    "enDefinition": "To not work on a normal work day.",
+    "examples": [
+      {
+        "en": "I'm taking Friday off.",
+        "es": "Me tomo libre el viernes."
+      }
+    ],
+    "tip": "'I'm off today' es hoy no trabajo.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-self-employed",
+    "term": "self-employed",
+    "ipa": "/ˌself ɪmˈplɔɪd/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "trabajador independiente / autónomo",
+    "enDefinition": "Working for yourself, not for a company.",
+    "examples": [
+      {
+        "en": "I've been self-employed since 2020.",
+        "es": "Trabajo por mi cuenta desde 2020."
+      }
+    ],
+    "tip": "Parecido: 'freelancer', más usado en trabajos creativos.",
+    "related": []
+  },
+  {
+    "id": "dict-c1-stakeholder",
+    "term": "stakeholder",
+    "ipa": "/ˈsteɪkhoʊldər/",
+    "level": "C1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "parte interesada",
+    "enDefinition": "A person affected by a decision or project.",
+    "examples": [
+      {
+        "en": "We need approval from all stakeholders.",
+        "es": "Necesitamos la aprobación de todas las partes interesadas."
+      }
+    ],
+    "tip": "No es lo mismo que 'shareholder' (accionista).",
+    "related": []
+  },
+  {
+    "id": "dict-b2-burnout",
+    "term": "burnout",
+    "ipa": "/ˈbɜːrnaʊt/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "agotamiento laboral",
+    "enDefinition": "Exhaustion caused by too much work for too long.",
+    "examples": [
+      {
+        "en": "She left her job because of burnout.",
+        "es": "Dejó el trabajo por agotamiento."
+      }
+    ],
+    "tip": "El sustantivo va junto; el verbo separado: 'burn out'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-teacher",
+    "term": "teacher",
+    "ipa": "/ˈtiːtʃər/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "study",
+    "es": "profesor / maestro",
+    "enDefinition": "A person who teaches in a school.",
+    "examples": [
+      {
+        "en": "Our teacher is very patient.",
+        "es": "Nuestro profesor es muy paciente."
+      }
+    ],
+    "tip": "'Professor' es solo de universidad.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-homework",
+    "term": "homework",
+    "ipa": "/ˈhoʊmwɜːrk/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "study",
+    "es": "tarea",
+    "enDefinition": "School work you do at home.",
+    "examples": [
+      {
+        "en": "I have a lot of homework.",
+        "es": "Tengo mucha tarea."
+      }
+    ],
+    "tip": "Incontable: nunca 'homeworks'. Se dice 'do homework'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-test",
+    "term": "test",
+    "ipa": "/test/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "study",
+    "es": "prueba / examen",
+    "enDefinition": "A set of questions to check what you know.",
+    "examples": [
+      {
+        "en": "We have a test on Monday.",
+        "es": "Tenemos examen el lunes."
+      }
+    ],
+    "tip": "Presentar un examen es 'take a test', no 'present' ni 'make'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-pass",
+    "term": "pass",
+    "ipa": "/pæs/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "study",
+    "es": "aprobar (un examen) / pasar",
+    "enDefinition": "To succeed in a test.",
+    "examples": [
+      {
+        "en": "I passed my driving test!",
+        "es": "¡Aprobé el examen de conducir!"
+      }
+    ],
+    "tip": "'Approve' es dar el visto bueno, no aprobar un examen.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-fail",
+    "term": "fail",
+    "ipa": "/feɪl/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "study",
+    "es": "reprobar / fallar",
+    "enDefinition": "To not succeed.",
+    "examples": [
+      {
+        "en": "He failed the exam twice.",
+        "es": "Reprobó el examen dos veces."
+      }
+    ],
+    "tip": "'Failure' es el fracaso.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-grade",
+    "term": "grade",
+    "ipa": "/ɡreɪd/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "study",
+    "es": "nota / curso escolar",
+    "enDefinition": "A mark for school work, or a school year.",
+    "examples": [
+      {
+        "en": "What grade did you get?",
+        "es": "¿Qué nota sacaste?"
+      }
+    ],
+    "tip": "En Reino Unido la nota es 'mark' y el curso es 'year'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-college",
+    "term": "college",
+    "ipa": "/ˈkɑːlɪdʒ/",
+    "level": "A2",
+    "category": "false-friend",
+    "register": "neutral",
+    "topic": "study",
+    "es": "universidad",
+    "enDefinition": "A place for study after high school.",
+    "examples": [
+      {
+        "en": "She's going to college in the fall.",
+        "es": "Va a la universidad en otoño."
+      }
+    ],
+    "tip": "El colegio es 'school'. 'College' es después de graduarte.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-subject",
+    "term": "subject",
+    "ipa": "/ˈsʌbdʒɪkt/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "study",
+    "es": "materia / asunto",
+    "enDefinition": "An area of study, or a topic.",
+    "examples": [
+      {
+        "en": "History is my favorite subject.",
+        "es": "Historia es mi materia favorita."
+      }
+    ],
+    "tip": "En un correo, 'subject' es el asunto.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-degree",
+    "term": "degree",
+    "ipa": "/dɪˈɡriː/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "study",
+    "es": "título universitario / grado",
+    "enDefinition": "A qualification from a university.",
+    "examples": [
+      {
+        "en": "I have a degree in biology.",
+        "es": "Tengo un título en biología."
+      }
+    ],
+    "tip": "También son los grados de temperatura: 'thirty degrees'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-lecture",
+    "term": "lecture",
+    "ipa": "/ˈlektʃər/",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "topic": "study",
+    "es": "clase magistral / conferencia",
+    "enDefinition": "A formal talk to a group of students.",
+    "examples": [
+      {
+        "en": "The lecture lasted two hours.",
+        "es": "La clase magistral duró dos horas."
+      }
+    ],
+    "tip": "'Lectura' es 'reading'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-take-notes",
+    "term": "take notes",
+    "ipa": "/teɪk noʊts/",
+    "level": "A2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "study",
+    "es": "tomar apuntes",
+    "enDefinition": "To write down key information.",
+    "examples": [
+      {
+        "en": "I take notes by hand.",
+        "es": "Tomo apuntes a mano."
+      }
+    ],
+    "tip": "'Note' es un apunte; la nota de un examen es 'grade'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-scholarship",
+    "term": "scholarship",
+    "ipa": "/ˈskɑːlərʃɪp/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "study",
+    "es": "beca",
+    "enDefinition": "Money given to help pay for studies.",
+    "examples": [
+      {
+        "en": "She won a scholarship.",
+        "es": "Ganó una beca."
+      }
+    ],
+    "tip": "Se usa con 'win', 'get' o 'be awarded'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-drop-out",
+    "term": "drop out",
+    "ipa": "/drɑːp aʊt/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "study",
+    "es": "abandonar los estudios",
+    "enDefinition": "To leave school before finishing.",
+    "examples": [
+      {
+        "en": "He dropped out of college.",
+        "es": "Abandonó la universidad."
+      }
+    ],
+    "tip": "Lleva 'of' antes del lugar.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-background",
+    "term": "background",
+    "ipa": "/ˈbækɡraʊnd/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "study",
+    "es": "trayectoria / formación / fondo",
+    "enDefinition": "Your education, experience and origin.",
+    "examples": [
+      {
+        "en": "She has a background in law.",
+        "es": "Tiene formación en derecho."
+      }
+    ],
+    "tip": "También es el fondo de una imagen.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-cash",
+    "term": "cash",
+    "ipa": "/kæʃ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "efectivo",
+    "enDefinition": "Money in coins and notes.",
+    "examples": [
+      {
+        "en": "Do you take cash?",
+        "es": "¿Aceptan efectivo?"
+      }
+    ],
+    "tip": "'Pay in cash', pero 'pay by card'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-change",
+    "term": "change",
+    "ipa": "/tʃeɪndʒ/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "cambio / vueltas",
+    "enDefinition": "The money you get back when you pay too much.",
+    "examples": [
+      {
+        "en": "Keep the change.",
+        "es": "Quédese con el cambio."
+      }
+    ],
+    "tip": "Incontable en este sentido: 'some change'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-bill",
+    "term": "bill",
+    "ipa": "/bɪl/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "factura / billete",
+    "enDefinition": "A paper that shows how much you owe.",
+    "examples": [
+      {
+        "en": "I need to pay the electricity bill.",
+        "es": "Tengo que pagar la factura de la luz."
+      }
+    ],
+    "tip": "En EE. UU. también es un billete: 'a ten-dollar bill'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-save",
+    "term": "save",
+    "ipa": "/seɪv/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "money",
+    "es": "ahorrar / guardar / salvar",
+    "enDefinition": "To keep money for later.",
+    "examples": [
+      {
+        "en": "I'm saving for a trip.",
+        "es": "Estoy ahorrando para un viaje."
+      }
+    ],
+    "tip": "Para archivos también: 'Save your work'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-owe",
+    "term": "owe",
+    "ipa": "/oʊ/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "money",
+    "es": "deber (dinero)",
+    "enDefinition": "To need to pay someone back.",
+    "examples": [
+      {
+        "en": "How much do I owe you?",
+        "es": "¿Cuánto te debo?"
+      }
+    ],
+    "tip": "Suena igual que la letra 'O'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-earn",
+    "term": "earn",
+    "ipa": "/ɜːrn/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "money",
+    "es": "ganar (dinero trabajando)",
+    "enDefinition": "To get money for work.",
+    "examples": [
+      {
+        "en": "She earns more than I do.",
+        "es": "Ella gana más que yo."
+      }
+    ],
+    "tip": "'Win' es ganar un premio; 'earn' es ganar trabajando.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-loan",
+    "term": "loan",
+    "ipa": "/loʊn/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "préstamo",
+    "enDefinition": "Money you borrow and pay back.",
+    "examples": [
+      {
+        "en": "They took out a loan to buy the house.",
+        "es": "Pidieron un préstamo para comprar la casa."
+      }
+    ],
+    "tip": "Pedirlo a un banco es 'take out a loan'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-debt",
+    "term": "debt",
+    "ipa": "/det/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "deuda",
+    "enDefinition": "Money that you owe.",
+    "examples": [
+      {
+        "en": "He's finally out of debt.",
+        "es": "Por fin salió de deudas."
+      }
+    ],
+    "tip": "La 'b' no suena, igual que en 'doubt'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-budget",
+    "term": "budget",
+    "ipa": "/ˈbʌdʒɪt/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "presupuesto",
+    "enDefinition": "A plan for how to spend money.",
+    "examples": [
+      {
+        "en": "We're on a tight budget.",
+        "es": "Tenemos un presupuesto ajustado."
+      }
+    ],
+    "tip": "'On a budget' es gastando poco.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-fee",
+    "term": "fee",
+    "ipa": "/fiː/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "tarifa / cuota",
+    "enDefinition": "Money you pay for a service.",
+    "examples": [
+      {
+        "en": "Is there a fee for that?",
+        "es": "¿Eso tiene algún costo?"
+      }
+    ],
+    "tip": "'Fee' es por un servicio, 'fare' por transporte y 'price' por un objeto.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-tax",
+    "term": "tax",
+    "ipa": "/tæks/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "impuesto",
+    "enDefinition": "Money you pay to the government.",
+    "examples": [
+      {
+        "en": "Does the price include tax?",
+        "es": "¿El precio incluye impuestos?"
+      }
+    ],
+    "tip": "En EE. UU. el precio de la etiqueta casi nunca lo incluye.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-bargain",
+    "term": "bargain",
+    "ipa": "/ˈbɑːrɡən/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "ganga / regatear",
+    "enDefinition": "Something sold for less than its real value.",
+    "examples": [
+      {
+        "en": "At that price, it's a bargain.",
+        "es": "A ese precio es una ganga."
+      }
+    ],
+    "tip": "Más coloquial: 'It's a steal!'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-invest",
+    "term": "invest",
+    "ipa": "/ɪnˈvest/",
+    "level": "B2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "money",
+    "es": "invertir",
+    "enDefinition": "To put money or time into something to gain more.",
+    "examples": [
+      {
+        "en": "She invested in her own company.",
+        "es": "Invirtió en su propia empresa."
+      }
+    ],
+    "tip": "Lleva 'in'. 'Invert' es poner al revés.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-make-ends-meet",
+    "term": "make ends meet",
+    "ipa": "/meɪk endz miːt/",
+    "level": "B2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "money",
+    "es": "llegar a fin de mes",
+    "enDefinition": "To have just enough money to live.",
+    "examples": [
+      {
+        "en": "They have two jobs to make ends meet.",
+        "es": "Tienen dos trabajos para llegar a fin de mes."
+      }
+    ],
+    "tip": "Casi siempre con 'struggle to' o 'manage to'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-wealthy",
+    "term": "wealthy",
+    "ipa": "/ˈwelθi/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "adinerado",
+    "enDefinition": "Having a lot of money.",
+    "examples": [
+      {
+        "en": "He comes from a wealthy family.",
+        "es": "Viene de una familia adinerada."
+      }
+    ],
+    "tip": "Suena más discreto que 'rich'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-screen",
+    "term": "screen",
+    "ipa": "/skriːn/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "pantalla",
+    "enDefinition": "The flat part of a device that shows images.",
+    "examples": [
+      {
+        "en": "My phone screen is broken.",
+        "es": "La pantalla de mi teléfono está rota."
+      }
+    ],
+    "tip": "Compartir pantalla: 'share your screen'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-password",
+    "term": "password",
+    "ipa": "/ˈpæswɜːrd/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "contraseña",
+    "enDefinition": "A secret word that lets you sign in.",
+    "examples": [
+      {
+        "en": "I forgot my password.",
+        "es": "Olvidé mi contraseña."
+      }
+    ],
+    "tip": "Restablecerla es 'reset your password'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-charge",
+    "term": "charge",
+    "ipa": "/tʃɑːrdʒ/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "cargar (batería) / cobrar",
+    "enDefinition": "To put power in a device, or ask for money.",
+    "examples": [
+      {
+        "en": "Can I charge my phone here?",
+        "es": "¿Puedo cargar el teléfono aquí?"
+      }
+    ],
+    "tip": "'They charged me twice' es me cobraron dos veces.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-battery",
+    "term": "battery",
+    "ipa": "/ˈbætəri/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "batería / pila",
+    "enDefinition": "The part that gives power to a device.",
+    "examples": [
+      {
+        "en": "My battery is almost dead.",
+        "es": "Casi no tengo batería."
+      }
+    ],
+    "tip": "'My phone died' es se me descargó el teléfono.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-link",
+    "term": "link",
+    "ipa": "/lɪŋk/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "enlace",
+    "enDefinition": "Text you click to open a page.",
+    "examples": [
+      {
+        "en": "I'll send you the link.",
+        "es": "Te envío el enlace."
+      }
+    ],
+    "tip": "También es verbo: 'link two ideas'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-file",
+    "term": "file",
+    "ipa": "/faɪl/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "archivo",
+    "enDefinition": "A document saved on a computer.",
+    "examples": [
+      {
+        "en": "I can't open the file.",
+        "es": "No puedo abrir el archivo."
+      }
+    ],
+    "tip": "'Archive' es guardar algo antiguo, no un archivo normal.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-download",
+    "term": "download",
+    "ipa": "/ˈdaʊnloʊd/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "descargar",
+    "enDefinition": "To copy something from the internet to your device.",
+    "examples": [
+      {
+        "en": "Download the app for free.",
+        "es": "Descarga la aplicación gratis."
+      }
+    ],
+    "tip": "Lo contrario es 'upload' (subir).",
+    "related": []
+  },
+  {
+    "id": "dict-a2-log-in",
+    "term": "log in",
+    "ipa": "/lɔːɡ ɪn/",
+    "level": "A2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "iniciar sesión",
+    "enDefinition": "To enter an account with your details.",
+    "examples": [
+      {
+        "en": "I can't log in to my account.",
+        "es": "No puedo entrar a mi cuenta."
+      }
+    ],
+    "tip": "Verbo separado: 'log in'. Sustantivo junto: 'login'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-settings",
+    "term": "settings",
+    "ipa": "/ˈsetɪŋz/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "ajustes / configuración",
+    "enDefinition": "The options you can change in a device.",
+    "examples": [
+      {
+        "en": "Check the privacy settings.",
+        "es": "Revisa los ajustes de privacidad."
+      }
+    ],
+    "tip": "En singular, 'setting' es el escenario de una historia.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-crash",
+    "term": "crash",
+    "ipa": "/kræʃ/",
+    "level": "B1",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "bloquearse (un programa) / chocar",
+    "enDefinition": "To suddenly stop working.",
+    "examples": [
+      {
+        "en": "The app keeps crashing.",
+        "es": "La aplicación se cierra a cada rato."
+      }
+    ],
+    "tip": "Si queda quieta pero no se cierra: 'freeze'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-bug",
+    "term": "bug",
+    "ipa": "/bʌɡ/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "error (de software) / bicho",
+    "enDefinition": "A mistake in a program.",
+    "examples": [
+      {
+        "en": "We fixed the bug this morning.",
+        "es": "Arreglamos el error esta mañana."
+      }
+    ],
+    "tip": "Fuera de la tecnología es un insecto.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-backup",
+    "term": "backup",
+    "ipa": "/ˈbækʌp/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "copia de seguridad / respaldo",
+    "enDefinition": "An extra copy of your data.",
+    "examples": [
+      {
+        "en": "Make a backup before you update.",
+        "es": "Haz una copia de seguridad antes de actualizar."
+      }
+    ],
+    "tip": "El verbo va separado: 'back up your files'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-device",
+    "term": "device",
+    "ipa": "/dɪˈvaɪs/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "dispositivo",
+    "enDefinition": "A machine or tool for a purpose.",
+    "examples": [
+      {
+        "en": "It works on any device.",
+        "es": "Funciona en cualquier dispositivo."
+      }
+    ],
+    "tip": "'Device' /s/ es la cosa; 'devise' /z/ es idear.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-user-friendly",
+    "term": "user-friendly",
+    "ipa": "/ˌjuːzər ˈfrendli/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "fácil de usar",
+    "enDefinition": "Easy to understand and use.",
+    "examples": [
+      {
+        "en": "The new site is more user-friendly.",
+        "es": "El nuevo sitio es más fácil de usar."
+      }
+    ],
+    "tip": "El patrón '-friendly' se combina: 'eco-friendly', 'kid-friendly'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-troubleshoot",
+    "term": "troubleshoot",
+    "ipa": "/ˈtrʌbəlʃuːt/",
+    "level": "B2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "diagnosticar y resolver fallas",
+    "enDefinition": "To find and fix problems in a system.",
+    "examples": [
+      {
+        "en": "I'm troubleshooting the printer.",
+        "es": "Estoy buscando la falla de la impresora."
+      }
+    ],
+    "tip": "El sustantivo es 'troubleshooting'.",
+    "related": []
+  },
+  {
+    "id": "dict-c1-cutting-edge",
+    "term": "cutting-edge",
+    "ipa": "/ˌkʌtɪŋ ˈedʒ/",
+    "level": "C1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "tech",
+    "es": "de vanguardia / de última generación",
+    "enDefinition": "Using the newest methods or technology.",
+    "examples": [
+      {
+        "en": "They use cutting-edge equipment.",
+        "es": "Usan equipos de última generación."
+      }
+    ],
+    "tip": "Parecido: 'state-of-the-art'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-happy",
+    "term": "happy",
+    "ipa": "/ˈhæpi/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "feliz / contento",
+    "enDefinition": "Feeling pleasure.",
+    "examples": [
+      {
+        "en": "I'm so happy to see you!",
+        "es": "¡Qué alegría verte!"
+      }
+    ],
+    "tip": "'Happy with' algo, 'happy for' alguien.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-sad",
+    "term": "sad",
+    "ipa": "/sæd/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "triste",
+    "enDefinition": "Not happy.",
+    "examples": [
+      {
+        "en": "Why are you sad?",
+        "es": "¿Por qué estás triste?"
+      }
+    ],
+    "tip": "Más coloquial: 'feel down'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-angry",
+    "term": "angry",
+    "ipa": "/ˈæŋɡri/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "enojado / enfadado",
+    "enDefinition": "Feeling strong displeasure.",
+    "examples": [
+      {
+        "en": "She's angry with me.",
+        "es": "Está enojada conmigo."
+      }
+    ],
+    "tip": "En EE. UU. también 'mad'. 'Angry at' o 'angry with' una persona.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-worried",
+    "term": "worried",
+    "ipa": "/ˈwɜːrid/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "preocupado",
+    "enDefinition": "Thinking about possible problems.",
+    "examples": [
+      {
+        "en": "I'm worried about my exam.",
+        "es": "Me preocupa mi examen."
+      }
+    ],
+    "tip": "Siempre 'worried about'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-bored",
+    "term": "bored",
+    "ipa": "/bɔːrd/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "aburrido (sentirse)",
+    "enDefinition": "Feeling that something is not interesting.",
+    "examples": [
+      {
+        "en": "I'm bored. Let's go out.",
+        "es": "Estoy aburrido. Salgamos."
+      }
+    ],
+    "tip": "'I'm bored' es me aburro; 'I'm boring' es soy una persona aburrida.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-excited",
+    "term": "excited",
+    "ipa": "/ɪkˈsaɪtɪd/",
+    "level": "A2",
+    "category": "false-friend",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "emocionado / entusiasmado",
+    "enDefinition": "Very happy about something coming.",
+    "examples": [
+      {
+        "en": "I'm excited about the concert.",
+        "es": "Estoy emocionado por el concierto."
+      }
+    ],
+    "tip": "No tiene sentido sexual por sí solo: es entusiasmo normal.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-shy",
+    "term": "shy",
+    "ipa": "/ʃaɪ/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "tímido",
+    "enDefinition": "Nervous with other people.",
+    "examples": [
+      {
+        "en": "He's shy at first.",
+        "es": "Al principio es tímido."
+      }
+    ],
+    "tip": "Lo contrario: 'outgoing' (sociable).",
+    "related": []
+  },
+  {
+    "id": "dict-a2-kind",
+    "term": "kind",
+    "ipa": "/kaɪnd/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "amable",
+    "enDefinition": "Caring and helpful.",
+    "examples": [
+      {
+        "en": "That's very kind of you.",
+        "es": "Es muy amable de tu parte."
+      }
+    ],
+    "tip": "Como sustantivo es 'tipo': 'What kind of music?'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-nice",
+    "term": "nice",
+    "ipa": "/naɪs/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "agradable / simpático",
+    "enDefinition": "Pleasant or friendly.",
+    "examples": [
+      {
+        "en": "Your parents are really nice.",
+        "es": "Tus padres son muy simpáticos."
+      }
+    ],
+    "tip": "'Sympathetic' no es simpático: es comprensivo.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-jealous",
+    "term": "jealous",
+    "ipa": "/ˈdʒeləs/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "celoso / envidioso",
+    "enDefinition": "Unhappy because someone has what you want.",
+    "examples": [
+      {
+        "en": "He gets jealous easily.",
+        "es": "Se pone celoso con facilidad."
+      }
+    ],
+    "tip": "Lleva 'of': 'jealous of her'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-stubborn",
+    "term": "stubborn",
+    "ipa": "/ˈstʌbərn/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "terco / testarudo",
+    "enDefinition": "Refusing to change your mind.",
+    "examples": [
+      {
+        "en": "My dad is as stubborn as a mule.",
+        "es": "Mi papá es terco como una mula."
+      }
+    ],
+    "tip": "En positivo se dice 'determined'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-disappointed",
+    "term": "disappointed",
+    "ipa": "/ˌdɪsəˈpɔɪntɪd/",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "decepcionado",
+    "enDefinition": "Sad because something was not as good as you hoped.",
+    "examples": [
+      {
+        "en": "I was disappointed with the ending.",
+        "es": "El final me decepcionó."
+      }
+    ],
+    "tip": "'Deception' es engaño; la decepción es 'disappointment'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-relieved",
+    "term": "relieved",
+    "ipa": "/rɪˈliːvd/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "aliviado",
+    "enDefinition": "Happy that something bad didn't happen.",
+    "examples": [
+      {
+        "en": "I was relieved to hear your voice.",
+        "es": "Me alivió oír tu voz."
+      }
+    ],
+    "tip": "El sustantivo es 'relief': 'What a relief!'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-upset",
+    "term": "upset",
+    "ipa": "/ʌpˈset/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "disgustado / alterado",
+    "enDefinition": "Unhappy or worried about something.",
+    "examples": [
+      {
+        "en": "She's upset about the news.",
+        "es": "Está afectada por la noticia."
+      }
+    ],
+    "tip": "Mezcla tristeza y enojo. 'An upset stomach' es malestar estomacal.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-annoying",
+    "term": "annoying",
+    "ipa": "/əˈnɔɪɪŋ/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "molesto / fastidioso",
+    "enDefinition": "Making you a little angry.",
+    "examples": [
+      {
+        "en": "That noise is so annoying.",
+        "es": "Ese ruido es muy molesto."
+      }
+    ],
+    "tip": "'Molest' en inglés es abusar: nunca la uses para molestar.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-cheer-up",
+    "term": "cheer up",
+    "ipa": "/tʃɪr ʌp/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "animar / animarse",
+    "enDefinition": "To become or make someone happier.",
+    "examples": [
+      {
+        "en": "Cheer up! It's not that bad.",
+        "es": "¡Anímate! No es tan grave."
+      }
+    ],
+    "tip": "Separable: 'I tried to cheer her up'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-homesick",
+    "term": "homesick",
+    "ipa": "/ˈhoʊmsɪk/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "nostálgico (de tu hogar)",
+    "enDefinition": "Sad because you are far from home.",
+    "examples": [
+      {
+        "en": "I felt homesick the first month.",
+        "es": "El primer mes extrañé mucho mi casa."
+      }
+    ],
+    "tip": "Va con 'feel' o 'be', no con 'have'.",
+    "related": []
+  },
+  {
+    "id": "dict-c1-resilient",
+    "term": "resilient",
+    "ipa": "/rɪˈzɪliənt/",
+    "level": "C1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "resiliente",
+    "enDefinition": "Able to recover after difficulties.",
+    "examples": [
+      {
+        "en": "Children are surprisingly resilient.",
+        "es": "Los niños son sorprendentemente resilientes."
+      }
+    ],
+    "tip": "El sustantivo es 'resilience'.",
+    "related": []
+  },
+  {
+    "id": "dict-c1-bittersweet",
+    "term": "bittersweet",
+    "ipa": "/ˌbɪtərˈswiːt/",
+    "level": "C1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "feelings",
+    "es": "agridulce",
+    "enDefinition": "Happy and sad at the same time.",
+    "examples": [
+      {
+        "en": "Leaving was bittersweet.",
+        "es": "Irme fue agridulce."
+      }
+    ],
+    "tip": "Para emociones y recuerdos. La comida agridulce es 'sweet and sour'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-parents",
+    "term": "parents",
+    "ipa": "/ˈperənts/",
+    "level": "A1",
+    "category": "false-friend",
+    "register": "neutral",
+    "topic": "people",
+    "es": "padres (papá y mamá)",
+    "enDefinition": "Your mother and father.",
+    "examples": [
+      {
+        "en": "My parents live in Cali.",
+        "es": "Mis padres viven en Cali."
+      }
+    ],
+    "tip": "Parientes es 'relatives'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-relative",
+    "term": "relative",
+    "ipa": "/ˈrelətɪv/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "people",
+    "es": "pariente / familiar",
+    "enDefinition": "A member of your family.",
+    "examples": [
+      {
+        "en": "We have relatives in Spain.",
+        "es": "Tenemos parientes en España."
+      }
+    ],
+    "tip": "'Familiar' en inglés significa conocido.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-siblings",
+    "term": "siblings",
+    "ipa": "/ˈsɪblɪŋz/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "people",
+    "es": "hermanos (hermanos y hermanas)",
+    "enDefinition": "Brothers and sisters.",
+    "examples": [
+      {
+        "en": "Do you have any siblings?",
+        "es": "¿Tienes hermanos?"
+      }
+    ],
+    "tip": "'Brothers' son solo los varones.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-kid",
+    "term": "kid",
+    "ipa": "/kɪd/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "people",
+    "es": "niño / hijo",
+    "enDefinition": "A child, in everyday speech.",
+    "examples": [
+      {
+        "en": "They have three kids.",
+        "es": "Tienen tres hijos."
+      }
+    ],
+    "tip": "En algo formal usa 'child', plural 'children'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-friend",
+    "term": "friend",
+    "ipa": "/frend/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "people",
+    "es": "amigo",
+    "enDefinition": "A person you know well and like.",
+    "examples": [
+      {
+        "en": "She's a friend of mine.",
+        "es": "Es amiga mía."
+      }
+    ],
+    "tip": "La 'i' no suena. 'A friend of mine', no 'a friend of me'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-guest",
+    "term": "guest",
+    "ipa": "/ɡest/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "people",
+    "es": "invitado / huésped",
+    "enDefinition": "A person who visits your home or hotel.",
+    "examples": [
+      {
+        "en": "We have guests this weekend.",
+        "es": "Este fin de semana tenemos invitados."
+      }
+    ],
+    "tip": "La 'u' no suena: /ɡest/. Quien recibe es el 'host'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-couple",
+    "term": "couple",
+    "ipa": "/ˈkʌpəl/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "people",
+    "es": "pareja",
+    "enDefinition": "Two people in a relationship, or two things.",
+    "examples": [
+      {
+        "en": "They're a lovely couple.",
+        "es": "Son una pareja encantadora."
+      }
+    ],
+    "tip": "'A couple of days' es un par de días. Tu pareja es 'my partner'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-get-along",
+    "term": "get along",
+    "ipa": "/ɡet əˈlɔːŋ/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "people",
+    "es": "llevarse bien",
+    "enDefinition": "To have a friendly relationship.",
+    "examples": [
+      {
+        "en": "I get along with my in-laws.",
+        "es": "Me llevo bien con mis suegros."
+      }
+    ],
+    "tip": "Lleva 'with'. En Reino Unido: 'get on with'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-break-up",
+    "term": "break up",
+    "ipa": "/breɪk ʌp/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "people",
+    "es": "terminar (una relación)",
+    "enDefinition": "To end a romantic relationship.",
+    "examples": [
+      {
+        "en": "They broke up last month.",
+        "es": "Terminaron el mes pasado."
+      }
+    ],
+    "tip": "Lleva 'with': 'She broke up with him'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-ask-out",
+    "term": "ask out",
+    "ipa": "/æsk aʊt/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "people",
+    "es": "invitar a salir",
+    "enDefinition": "To invite someone on a date.",
+    "examples": [
+      {
+        "en": "He finally asked her out.",
+        "es": "Por fin la invitó a salir."
+      }
+    ],
+    "tip": "La persona va en medio: 'ask her out'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-trust",
+    "term": "trust",
+    "ipa": "/trʌst/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "people",
+    "es": "confianza / confiar",
+    "enDefinition": "The belief that someone is honest.",
+    "examples": [
+      {
+        "en": "I trust you.",
+        "es": "Confío en ti."
+      }
+    ],
+    "tip": "Sin preposición: 'trust you', no 'trust in you'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-rely-on",
+    "term": "rely on",
+    "ipa": "/rɪˈlaɪ ɑːn/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "people",
+    "es": "contar con / depender de",
+    "enDefinition": "To need or trust someone.",
+    "examples": [
+      {
+        "en": "You can rely on me.",
+        "es": "Puedes contar conmigo."
+      }
+    ],
+    "tip": "De aquí sale 'reliable' (confiable).",
+    "related": []
+  },
+  {
+    "id": "dict-b2-acquaintance",
+    "term": "acquaintance",
+    "ipa": "/əˈkweɪntəns/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "people",
+    "es": "conocido (persona)",
+    "enDefinition": "Someone you know, but not well.",
+    "examples": [
+      {
+        "en": "He's an acquaintance, not a friend.",
+        "es": "Es un conocido, no un amigo."
+      }
+    ],
+    "tip": "'A known' no existe en este sentido.",
+    "related": []
+  },
+  {
+    "id": "dict-c1-upbringing",
+    "term": "upbringing",
+    "ipa": "/ˈʌpbrɪŋɪŋ/",
+    "level": "C1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "people",
+    "es": "crianza",
+    "enDefinition": "The way a child is raised.",
+    "examples": [
+      {
+        "en": "She had a strict upbringing.",
+        "es": "Tuvo una crianza estricta."
+      }
+    ],
+    "tip": "El verbo es 'bring up': 'I was brought up in Lima'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-have-a-lot-in-common",
+    "term": "have a lot in common",
+    "ipa": "/hæv ə lɑːt ɪn ˈkɑːmən/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "people",
+    "es": "tener mucho en común",
+    "enDefinition": "To share interests or experiences.",
+    "examples": [
+      {
+        "en": "We have a lot in common.",
+        "es": "Tenemos mucho en común."
+      }
+    ],
+    "tip": "Lo contrario: 'have nothing in common'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-yesterday",
+    "term": "yesterday",
+    "ipa": "/ˈjestərdeɪ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "ayer",
+    "enDefinition": "The day before today.",
+    "examples": [
+      {
+        "en": "I saw her yesterday.",
+        "es": "La vi ayer."
+      }
+    ],
+    "tip": "Anoche es 'last night', no 'yesterday night'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-tomorrow",
+    "term": "tomorrow",
+    "ipa": "/təˈmɑːroʊ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "mañana (día siguiente)",
+    "enDefinition": "The day after today.",
+    "examples": [
+      {
+        "en": "See you tomorrow morning.",
+        "es": "Nos vemos mañana por la mañana."
+      }
+    ],
+    "tip": "Sin preposición: 'tomorrow morning'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-tonight",
+    "term": "tonight",
+    "ipa": "/təˈnaɪt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "esta noche",
+    "enDefinition": "The evening or night of today.",
+    "examples": [
+      {
+        "en": "What are you doing tonight?",
+        "es": "¿Qué haces esta noche?"
+      }
+    ],
+    "tip": "Una sola palabra: no 'this night'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-always",
+    "term": "always",
+    "ipa": "/ˈɔːlweɪz/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "siempre",
+    "enDefinition": "At all times.",
+    "examples": [
+      {
+        "en": "She always arrives early.",
+        "es": "Siempre llega temprano."
+      }
+    ],
+    "tip": "Va antes del verbo, pero después de 'be': 'He is always late'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-sometimes",
+    "term": "sometimes",
+    "ipa": "/ˈsʌmtaɪmz/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "a veces",
+    "enDefinition": "On some occasions.",
+    "examples": [
+      {
+        "en": "Sometimes I work from home.",
+        "es": "A veces trabajo desde casa."
+      }
+    ],
+    "tip": "'Sometime', sin 's', es en algún momento.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-twice",
+    "term": "twice",
+    "ipa": "/twaɪs/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "dos veces",
+    "enDefinition": "Two times.",
+    "examples": [
+      {
+        "en": "I go to the gym twice a week.",
+        "es": "Voy al gimnasio dos veces por semana."
+      }
+    ],
+    "tip": "'Once', 'twice' y después 'three times'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-weekday",
+    "term": "weekday",
+    "ipa": "/ˈwiːkdeɪ/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "día entre semana",
+    "enDefinition": "Any day from Monday to Friday.",
+    "examples": [
+      {
+        "en": "I get up early on weekdays.",
+        "es": "Entre semana me levanto temprano."
+      }
+    ],
+    "tip": "'On weekdays' y 'on weekends', con 'on'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-as-soon-as",
+    "term": "as soon as",
+    "ipa": "/æz suːn æz/",
+    "level": "B1",
+    "category": "connector",
+    "register": "neutral",
+    "topic": "time",
+    "es": "tan pronto como / en cuanto",
+    "enDefinition": "Immediately after something happens.",
+    "examples": [
+      {
+        "en": "Call me as soon as you arrive.",
+        "es": "Llámame en cuanto llegues."
+      }
+    ],
+    "tip": "Para el futuro usa presente después: 'as soon as you arrive', no 'will arrive'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-until",
+    "term": "until",
+    "ipa": "/ənˈtɪl/",
+    "level": "A2",
+    "category": "connector",
+    "register": "neutral",
+    "topic": "time",
+    "es": "hasta (tiempo)",
+    "enDefinition": "Up to a point in time.",
+    "examples": [
+      {
+        "en": "I work until six.",
+        "es": "Trabajo hasta las seis."
+      }
+    ],
+    "tip": "Solo para tiempo. Para distancia: 'as far as'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-while",
+    "term": "while",
+    "ipa": "/waɪl/",
+    "level": "A2",
+    "category": "connector",
+    "register": "neutral",
+    "topic": "time",
+    "es": "mientras",
+    "enDefinition": "During the time that.",
+    "examples": [
+      {
+        "en": "I listen to podcasts while I cook.",
+        "es": "Escucho pódcast mientras cocino."
+      }
+    ],
+    "tip": "'While' va con una frase; 'during' con un sustantivo.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-nowadays",
+    "term": "nowadays",
+    "ipa": "/ˈnaʊədeɪz/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "hoy en día",
+    "enDefinition": "At the present time, compared with the past.",
+    "examples": [
+      {
+        "en": "Nowadays everyone has a phone.",
+        "es": "Hoy en día todos tienen teléfono."
+      }
+    ],
+    "tip": "Más natural que 'actually', que significa en realidad.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-from-now-on",
+    "term": "from now on",
+    "ipa": "/frəm naʊ ɑːn/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "time",
+    "es": "de ahora en adelante",
+    "enDefinition": "Starting now and continuing.",
+    "examples": [
+      {
+        "en": "From now on, I'll be on time.",
+        "es": "De ahora en adelante seré puntual."
+      }
+    ],
+    "tip": "Para el pasado: 'from then on'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-upcoming",
+    "term": "upcoming",
+    "ipa": "/ˈʌpkʌmɪŋ/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "próximo",
+    "enDefinition": "Happening soon.",
+    "examples": [
+      {
+        "en": "She's nervous about the upcoming interview.",
+        "es": "Está nerviosa por la próxima entrevista."
+      }
+    ],
+    "tip": "Va antes del sustantivo: 'the upcoming event'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-in-a-row",
+    "term": "in a row",
+    "ipa": "/ɪn ə roʊ/",
+    "level": "B2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "time",
+    "es": "seguidos / consecutivos",
+    "enDefinition": "One after another without a break.",
+    "examples": [
+      {
+        "en": "It rained five days in a row.",
+        "es": "Llovió cinco días seguidos."
+      }
+    ],
+    "tip": "'Row' aquí rima con 'go'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-agree",
+    "term": "agree",
+    "ipa": "/əˈɡriː/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "estar de acuerdo",
+    "enDefinition": "To have the same opinion.",
+    "examples": [
+      {
+        "en": "I agree with you.",
+        "es": "Estoy de acuerdo contigo."
+      }
+    ],
+    "tip": "Ya es verbo: 'I agree', nunca 'I am agree'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-believe",
+    "term": "believe",
+    "ipa": "/bɪˈliːv/",
+    "level": "A2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "creer",
+    "enDefinition": "To think something is true.",
+    "examples": [
+      {
+        "en": "I don't believe you.",
+        "es": "No te creo."
+      }
+    ],
+    "tip": "'Believe you' es creerte; 'believe in you' es tener fe en ti.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-maybe",
+    "term": "maybe",
+    "ipa": "/ˈmeɪbi/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "quizás / tal vez",
+    "enDefinition": "Possibly.",
+    "examples": [
+      {
+        "en": "Maybe we should wait.",
+        "es": "Quizás deberíamos esperar."
+      }
+    ],
+    "tip": "Va al inicio. 'May be', separado, es verbo: 'It may be true'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-because",
+    "term": "because",
+    "ipa": "/bɪˈkɔːz/",
+    "level": "A1",
+    "category": "connector",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "porque",
+    "enDefinition": "For the reason that.",
+    "examples": [
+      {
+        "en": "I stayed home because I was tired.",
+        "es": "Me quedé en casa porque estaba cansado."
+      }
+    ],
+    "tip": "Con sustantivo usa 'because of': 'because of the rain'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-useful",
+    "term": "useful",
+    "ipa": "/ˈjuːsfəl/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "útil",
+    "enDefinition": "Helping you do something.",
+    "examples": [
+      {
+        "en": "This app is really useful.",
+        "es": "Esta aplicación es muy útil."
+      }
+    ],
+    "tip": "Empieza con sonido /j/: 'a useful tip', no 'an'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-issue",
+    "term": "issue",
+    "ipa": "/ˈɪʃuː/",
+    "level": "B1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "problema / tema",
+    "enDefinition": "A problem, or a topic people discuss.",
+    "examples": [
+      {
+        "en": "We have an issue with the payment.",
+        "es": "Tenemos un problema con el pago."
+      }
+    ],
+    "tip": "Suena más neutro que 'problem', por eso se usa tanto en el trabajo.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-support",
+    "term": "support",
+    "ipa": "/səˈpɔːrt/",
+    "level": "B1",
+    "category": "false-friend",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "apoyar",
+    "enDefinition": "To help or agree with someone.",
+    "examples": [
+      {
+        "en": "My family supports my decision.",
+        "es": "Mi familia apoya mi decisión."
+      }
+    ],
+    "tip": "Soportar algo desagradable es 'stand': 'I can't stand it'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-achieve",
+    "term": "achieve",
+    "ipa": "/əˈtʃiːv/",
+    "level": "B1",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "lograr / alcanzar",
+    "enDefinition": "To succeed in reaching a goal.",
+    "examples": [
+      {
+        "en": "She achieved everything she wanted.",
+        "es": "Logró todo lo que quería."
+      }
+    ],
+    "tip": "Va con metas. Para 'lograr hacer algo' usa 'manage to'.",
+    "related": []
+  },
+  {
+    "id": "dict-b1-manage-to",
+    "term": "manage to",
+    "ipa": "/ˈmænɪdʒ tu/",
+    "level": "B1",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "lograr (hacer algo difícil)",
+    "enDefinition": "To succeed in doing something difficult.",
+    "examples": [
+      {
+        "en": "I managed to finish on time.",
+        "es": "Logré terminar a tiempo."
+      }
+    ],
+    "tip": "Lleva verbo base después de 'to'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-evidence",
+    "term": "evidence",
+    "ipa": "/ˈevɪdəns/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "pruebas / evidencia",
+    "enDefinition": "Facts that show something is true.",
+    "examples": [
+      {
+        "en": "There's no evidence of that.",
+        "es": "No hay pruebas de eso."
+      }
+    ],
+    "tip": "Incontable: 'a piece of evidence'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-bias",
+    "term": "bias",
+    "ipa": "/ˈbaɪəs/",
+    "level": "B2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "sesgo / prejuicio",
+    "enDefinition": "An unfair preference for or against something.",
+    "examples": [
+      {
+        "en": "The study has a clear bias.",
+        "es": "El estudio tiene un sesgo claro."
+      }
+    ],
+    "tip": "El adjetivo es 'biased': 'a biased opinion'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-tackle",
+    "term": "tackle",
+    "ipa": "/ˈtækəl/",
+    "level": "B2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "abordar / enfrentar",
+    "enDefinition": "To start dealing with a problem.",
+    "examples": [
+      {
+        "en": "Let's tackle the hardest part first.",
+        "es": "Abordemos primero lo más difícil."
+      }
+    ],
+    "tip": "Va directo con el problema: 'tackle an issue'.",
+    "related": []
+  },
+  {
+    "id": "dict-c1-insight",
+    "term": "insight",
+    "ipa": "/ˈɪnsaɪt/",
+    "level": "C1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "perspectiva / comprensión profunda",
+    "enDefinition": "A clear understanding of something complex.",
+    "examples": [
+      {
+        "en": "The book offers real insight into the industry.",
+        "es": "El libro da una comprensión real de la industria."
+      }
+    ],
+    "tip": "Suele llevar 'into'.",
+    "related": []
+  },
+  {
+    "id": "dict-c1-undermine",
+    "term": "undermine",
+    "ipa": "/ˌʌndərˈmaɪn/",
+    "level": "C1",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "socavar / debilitar",
+    "enDefinition": "To make something weaker gradually.",
+    "examples": [
+      {
+        "en": "Constant criticism undermines confidence.",
+        "es": "La crítica constante mina la confianza."
+      }
+    ],
+    "tip": "Va mucho con 'confidence', 'authority' y 'efforts'.",
+    "related": []
+  },
+  {
+    "id": "dict-c1-flawed",
+    "term": "flawed",
+    "ipa": "/flɔːd/",
+    "level": "C1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "defectuoso / con fallas",
+    "enDefinition": "Having a mistake or weakness.",
+    "examples": [
+      {
+        "en": "The argument is deeply flawed.",
+        "es": "El argumento tiene fallas profundas."
+      }
+    ],
+    "tip": "El sustantivo es 'flaw'. Lo contrario: 'flawless'.",
+    "related": []
+  },
+  {
+    "id": "dict-b2-jump-to-conclusions",
+    "term": "jump to conclusions",
+    "ipa": "/dʒʌmp tu kənˈkluːʒənz/",
+    "level": "B2",
+    "category": "collocation",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "sacar conclusiones apresuradas",
+    "enDefinition": "To decide something without enough facts.",
+    "examples": [
+      {
+        "en": "Let's not jump to conclusions.",
+        "es": "No saquemos conclusiones apresuradas."
+      }
+    ],
+    "tip": "Siempre en plural.",
+    "related": []
+  },
+  {
+    "id": "dict-c1-far-fetched",
+    "term": "far-fetched",
+    "ipa": "/ˌfɑːr ˈfetʃt/",
+    "level": "C1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "inverosímil / rebuscado",
+    "enDefinition": "Very unlikely to be true.",
+    "examples": [
+      {
+        "en": "Your theory sounds far-fetched.",
+        "es": "Tu teoría suena inverosímil."
+      }
+    ],
+    "tip": "Para historias, excusas y teorías.",
+    "related": []
+  },
+  {
+    "id": "dict-c2-ambivalent",
+    "term": "ambivalent",
+    "ipa": "/æmˈbɪvələnt/",
+    "level": "C2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "ambivalente",
+    "enDefinition": "Having mixed feelings about something.",
+    "examples": [
+      {
+        "en": "I'm ambivalent about moving back.",
+        "es": "Tengo sentimientos encontrados sobre volver."
+      }
+    ],
+    "tip": "No es indiferente: es sentir dos cosas opuestas a la vez.",
+    "related": []
+  },
+  {
+    "id": "dict-c2-mitigate",
+    "term": "mitigate",
+    "ipa": "/ˈmɪtɪɡeɪt/",
+    "level": "C2",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "mitigar",
+    "enDefinition": "To make something less harmful.",
+    "examples": [
+      {
+        "en": "We took steps to mitigate the risk.",
+        "es": "Tomamos medidas para mitigar el riesgo."
+      }
+    ],
+    "tip": "Registro formal. En una charla basta con 'reduce'.",
+    "related": []
+  },
+  {
+    "id": "dict-c2-conundrum",
+    "term": "conundrum",
+    "ipa": "/kəˈnʌndrəm/",
+    "level": "C2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "dilema / enigma",
+    "enDefinition": "A confusing and difficult problem.",
+    "examples": [
+      {
+        "en": "Housing is a conundrum for every big city.",
+        "es": "La vivienda es un dilema para toda gran ciudad."
+      }
+    ],
+    "tip": "Más elegante que 'problem'; usa 'puzzle' si quieres algo simple.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-water",
+    "term": "water",
+    "ipa": "/ˈwɔːtər/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "agua",
+    "enDefinition": "The clear liquid that you drink.",
+    "examples": [
+      {
+        "en": "Can I have a glass of water?",
+        "es": "¿Me da un vaso de agua?"
+      }
+    ],
+    "tip": "En EE. UU. la 't' suena como una 'r' suave: 'wa-der'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-coffee",
+    "term": "coffee",
+    "ipa": "/ˈkɔːfi/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "café",
+    "enDefinition": "A hot drink made from roasted beans.",
+    "examples": [
+      {
+        "en": "I drink coffee every morning.",
+        "es": "Tomo café todas las mañanas."
+      }
+    ],
+    "tip": "'A coffee' es una taza de café. El lugar es 'coffee shop' o 'café'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-milk",
+    "term": "milk",
+    "ipa": "/mɪlk/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "leche",
+    "enDefinition": "A white drink that comes from cows.",
+    "examples": [
+      {
+        "en": "Do you take milk in your coffee?",
+        "es": "¿Tomas el café con leche?"
+      }
+    ],
+    "tip": "Incontable: 'some milk' o 'a glass of milk'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-rice",
+    "term": "rice",
+    "ipa": "/raɪs/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "arroz",
+    "enDefinition": "Small white or brown grains that you cook.",
+    "examples": [
+      {
+        "en": "We eat rice almost every day.",
+        "es": "Comemos arroz casi todos los días."
+      }
+    ],
+    "tip": "Incontable. Termina en /s/, no en /z/.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-meat",
+    "term": "meat",
+    "ipa": "/miːt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "food",
+    "es": "carne",
+    "enDefinition": "Food that comes from animals.",
+    "examples": [
+      {
+        "en": "She doesn't eat meat.",
+        "es": "Ella no come carne."
+      }
+    ],
+    "tip": "Suena igual que 'meet' (conocer).",
+    "related": []
+  },
+  {
+    "id": "dict-a1-house",
+    "term": "house",
+    "ipa": "/haʊs/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "casa",
+    "enDefinition": "A building where people live.",
+    "examples": [
+      {
+        "en": "They have a small house by the sea.",
+        "es": "Tienen una casa pequeña junto al mar."
+      }
+    ],
+    "tip": "'House' es el edificio; 'home' es tu hogar: 'I'm going home'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-door",
+    "term": "door",
+    "ipa": "/dɔːr/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "puerta",
+    "enDefinition": "What you open to enter a room.",
+    "examples": [
+      {
+        "en": "Please close the door.",
+        "es": "Cierra la puerta, por favor."
+      }
+    ],
+    "tip": "'Answer the door' es abrir a quien toca.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-window",
+    "term": "window",
+    "ipa": "/ˈwɪndoʊ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "ventana",
+    "enDefinition": "A glass opening in a wall.",
+    "examples": [
+      {
+        "en": "Can you open the window?",
+        "es": "¿Puedes abrir la ventana?"
+      }
+    ],
+    "tip": "'Window shopping' es mirar vitrinas sin comprar.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-bed",
+    "term": "bed",
+    "ipa": "/bed/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "cama",
+    "enDefinition": "The furniture you sleep on.",
+    "examples": [
+      {
+        "en": "I went to bed late.",
+        "es": "Me acosté tarde."
+      }
+    ],
+    "tip": "Sin artículo para dormir: 'go to bed', 'in bed'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-table",
+    "term": "table",
+    "ipa": "/ˈteɪbəl/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "mesa",
+    "enDefinition": "Furniture with a flat top and legs.",
+    "examples": [
+      {
+        "en": "Dinner is on the table.",
+        "es": "La cena está en la mesa."
+      }
+    ],
+    "tip": "'Set the table' es poner la mesa.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-chair",
+    "term": "chair",
+    "ipa": "/tʃer/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "home",
+    "es": "silla",
+    "enDefinition": "A seat for one person.",
+    "examples": [
+      {
+        "en": "Is this chair free?",
+        "es": "¿Esta silla está libre?"
+      }
+    ],
+    "tip": "Con brazos y cómoda es 'armchair'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-hand",
+    "term": "hand",
+    "ipa": "/hænd/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "mano",
+    "enDefinition": "The part of your body at the end of your arm.",
+    "examples": [
+      {
+        "en": "Wash your hands before dinner.",
+        "es": "Lávate las manos antes de cenar."
+      }
+    ],
+    "tip": "'Give me a hand' es échame una mano.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-eye",
+    "term": "eye",
+    "ipa": "/aɪ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "ojo",
+    "enDefinition": "The part of your body that you see with.",
+    "examples": [
+      {
+        "en": "She has green eyes.",
+        "es": "Tiene los ojos verdes."
+      }
+    ],
+    "tip": "Suena igual que 'I' (yo).",
+    "related": []
+  },
+  {
+    "id": "dict-a1-foot",
+    "term": "foot",
+    "ipa": "/fʊt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "pie",
+    "enDefinition": "The part of your body that you stand on.",
+    "examples": [
+      {
+        "en": "My left foot hurts.",
+        "es": "Me duele el pie izquierdo."
+      }
+    ],
+    "tip": "Plural irregular: 'feet'. A pie se dice 'on foot'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-hair",
+    "term": "hair",
+    "ipa": "/her/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "body",
+    "es": "pelo / cabello",
+    "enDefinition": "What grows on your head.",
+    "examples": [
+      {
+        "en": "Her hair is really long.",
+        "es": "Tiene el pelo muy largo."
+      }
+    ],
+    "tip": "Incontable: 'her hair is', no 'are'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-car",
+    "term": "car",
+    "ipa": "/kɑːr/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "carro / auto / coche",
+    "enDefinition": "A vehicle with four wheels.",
+    "examples": [
+      {
+        "en": "My car is in the garage.",
+        "es": "Mi carro está en el garaje."
+      }
+    ],
+    "tip": "'Get in the car', pero 'get on the bus'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-bank",
+    "term": "bank",
+    "ipa": "/bæŋk/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "banco (de dinero)",
+    "enDefinition": "A place that keeps and lends money.",
+    "examples": [
+      {
+        "en": "The bank closes at four.",
+        "es": "El banco cierra a las cuatro."
+      }
+    ],
+    "tip": "El banco para sentarse es 'bench'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-store",
+    "term": "store",
+    "ipa": "/stɔːr/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "tienda",
+    "enDefinition": "A place where you buy things.",
+    "examples": [
+      {
+        "en": "The store opens at nine.",
+        "es": "La tienda abre a las nueve."
+      }
+    ],
+    "tip": "En Reino Unido es más común 'shop'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-bookstore",
+    "term": "bookstore",
+    "ipa": "/ˈbʊkstɔːr/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "city",
+    "es": "librería",
+    "enDefinition": "A store that sells books.",
+    "examples": [
+      {
+        "en": "I bought it at a bookstore.",
+        "es": "Lo compré en una librería."
+      }
+    ],
+    "tip": "'Library' es la biblioteca, donde prestan libros.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-airport",
+    "term": "airport",
+    "ipa": "/ˈerpɔːrt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "aeropuerto",
+    "enDefinition": "A place where planes take off and land.",
+    "examples": [
+      {
+        "en": "We got to the airport early.",
+        "es": "Llegamos temprano al aeropuerto."
+      }
+    ],
+    "tip": "Dentro usa 'at': 'I'm at the airport'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-arrive",
+    "term": "arrive",
+    "ipa": "/əˈraɪv/",
+    "level": "A1",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "llegar",
+    "enDefinition": "To reach a place.",
+    "examples": [
+      {
+        "en": "What time does the train arrive?",
+        "es": "¿A qué hora llega el tren?"
+      }
+    ],
+    "tip": "'Arrive at' un lugar, 'arrive in' una ciudad. Nunca 'arrive to'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-travel",
+    "term": "travel",
+    "ipa": "/ˈtrævəl/",
+    "level": "A1",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "travel",
+    "es": "viajar",
+    "enDefinition": "To go from one place to another.",
+    "examples": [
+      {
+        "en": "I love to travel.",
+        "es": "Me encanta viajar."
+      }
+    ],
+    "tip": "Un viaje es 'a trip', no 'a travel'.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-meeting",
+    "term": "meeting",
+    "ipa": "/ˈmiːtɪŋ/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "work",
+    "es": "reunión",
+    "enDefinition": "An occasion when people talk about work.",
+    "examples": [
+      {
+        "en": "I have a meeting at ten.",
+        "es": "Tengo una reunión a las diez."
+      }
+    ],
+    "tip": "'Reunion' es un reencuentro de familia o de antiguos compañeros.",
+    "related": []
+  },
+  {
+    "id": "dict-a2-account",
+    "term": "account",
+    "ipa": "/əˈkaʊnt/",
+    "level": "A2",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "money",
+    "es": "cuenta (bancaria o de usuario)",
+    "enDefinition": "A record with a bank, or a profile on a site.",
+    "examples": [
+      {
+        "en": "I opened a savings account.",
+        "es": "Abrí una cuenta de ahorros."
+      }
+    ],
+    "tip": "La cuenta del restaurante es 'check' o 'bill'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-today",
+    "term": "today",
+    "ipa": "/təˈdeɪ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "hoy",
+    "enDefinition": "This day.",
+    "examples": [
+      {
+        "en": "What are you doing today?",
+        "es": "¿Qué haces hoy?"
+      }
+    ],
+    "tip": "Esta mañana es 'this morning', no 'today morning'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-week",
+    "term": "week",
+    "ipa": "/wiːk/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "semana",
+    "enDefinition": "A period of seven days.",
+    "examples": [
+      {
+        "en": "See you next week.",
+        "es": "Nos vemos la próxima semana."
+      }
+    ],
+    "tip": "'Next week' va sin 'the'. Suena igual que 'weak' (débil).",
+    "related": []
+  },
+  {
+    "id": "dict-a1-month",
+    "term": "month",
+    "ipa": "/mʌnθ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "time",
+    "es": "mes",
+    "enDefinition": "One of the twelve parts of a year.",
+    "examples": [
+      {
+        "en": "I'm moving next month.",
+        "es": "Me mudo el próximo mes."
+      }
+    ],
+    "tip": "El plural 'months' se suele decir /mʌnts/ al hablar rápido.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-help",
+    "term": "help",
+    "ipa": "/help/",
+    "level": "A1",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "ayudar",
+    "enDefinition": "To make something easier for someone.",
+    "examples": [
+      {
+        "en": "Can you help me with this?",
+        "es": "¿Me ayudas con esto?"
+      }
+    ],
+    "tip": "'Help me do it' y 'help me to do it' son correctas.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-use",
+    "term": "use",
+    "ipa": "/juːz/",
+    "level": "A1",
+    "category": "verb",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "usar",
+    "enDefinition": "To do something with an object.",
+    "examples": [
+      {
+        "en": "Can I use your phone?",
+        "es": "¿Puedo usar tu teléfono?"
+      }
+    ],
+    "tip": "El verbo termina en /z/; el sustantivo 'use' en /s/.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-beautiful",
+    "term": "beautiful",
+    "ipa": "/ˈbjuːtɪfəl/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "hermoso / bonito",
+    "enDefinition": "Very nice to look at.",
+    "examples": [
+      {
+        "en": "What a beautiful day!",
+        "es": "¡Qué día tan bonito!"
+      }
+    ],
+    "tip": "Para un hombre se usa más 'handsome'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-big",
+    "term": "big",
+    "ipa": "/bɪɡ/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "grande",
+    "enDefinition": "Large in size.",
+    "examples": [
+      {
+        "en": "They live in a big city.",
+        "es": "Viven en una ciudad grande."
+      }
+    ],
+    "tip": "Comparativo con doble 'g': 'bigger', 'biggest'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-small",
+    "term": "small",
+    "ipa": "/smɔːl/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "pequeño",
+    "enDefinition": "Not large in size.",
+    "examples": [
+      {
+        "en": "It's a small world.",
+        "es": "El mundo es un pañuelo."
+      }
+    ],
+    "tip": "'Small' es tamaño; 'little' suele sumar cariño: 'a little house'.",
+    "related": []
+  },
+  {
+    "id": "dict-a1-difficult",
+    "term": "difficult",
+    "ipa": "/ˈdɪfɪkəlt/",
+    "level": "A1",
+    "category": "vocabulary",
+    "register": "neutral",
+    "topic": "ideas",
+    "es": "difícil",
+    "enDefinition": "Not easy.",
+    "examples": [
+      {
+        "en": "The exam was really difficult.",
+        "es": "El examen fue muy difícil."
+      }
+    ],
+    "tip": "Más coloquial: 'hard' o 'tough'.",
+    "related": []
+  }
+]
