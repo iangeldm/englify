@@ -1,10 +1,4 @@
-import {
-  ArrowRight,
-  CheckCircle2,
-  Sparkles,
-  Volume2,
-  XCircle
-} from "lucide-preact"
+import { ArrowRight, CheckCircle2, Volume2, XCircle } from "lucide-preact"
 import { useEffect, useMemo, useState } from "preact/hooks"
 import type { CefrLevel } from "@/libs/cefr"
 import { type SpeechAccent, speakEnglish } from "@/libs/speech"
@@ -192,22 +186,15 @@ export default function VerbTrainer({ verbs, initialMode = "table" }: Props) {
   return (
     <div class="space-y-7">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <Sparkles class="h-4 w-4 text-ok" />
-          <h2 class="text-lg font-semibold text-strong">
-            Entrenador de Verbos ({verbs.length})
-          </h2>
-        </div>
-
         <div
-          class="flex flex-wrap gap-1.5"
+          class="segmented"
           role="group"
           aria-label="Modo de verbos"
         >
           {(
             [
-              { key: "table", label: "Familias Fonéticas" },
-              { key: "conjugator", label: "Speed Conjugator" },
+              { key: "table", label: "Lista" },
+              { key: "conjugator", label: "Conjugar" },
               { key: "ed-sorter", label: "Sonido -ed" }
             ] as const
           ).map((t) => (
@@ -216,7 +203,6 @@ export default function VerbTrainer({ verbs, initialMode = "table" }: Props) {
               type="button"
               aria-pressed={mode === t.key}
               onClick={() => setMode(t.key)}
-              class={`chip ${mode === t.key ? "chip-active" : ""}`}
             >
               {t.label}
             </button>
@@ -406,9 +392,9 @@ export default function VerbTrainer({ verbs, initialMode = "table" }: Props) {
                   >
                     <div class="flex items-center justify-center gap-1.5 font-mono text-lg font-semibold text-strong">
                       <span>{opt.s}</span>
-                      <kbd class="kbd text-[10px]">{opt.key}</kbd>
+                      <kbd class="kbd text-xs">{opt.key}</kbd>
                     </div>
-                    <div class="mt-1 text-[11px] leading-snug text-muted">
+                    <div class="mt-1 text-xs leading-snug text-muted">
                       {opt.desc}
                     </div>
                   </button>
@@ -442,8 +428,12 @@ export default function VerbTrainer({ verbs, initialMode = "table" }: Props) {
         </div>
       ) : (
         <div class="space-y-8">
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-3">
+            <div
+              class="segmented"
+              role="group"
+              aria-label="Tipo de verbo"
+            >
               <button
                 type="button"
                 aria-pressed={kindFilter === "irregular"}
@@ -451,9 +441,8 @@ export default function VerbTrainer({ verbs, initialMode = "table" }: Props) {
                   setKindFilter("irregular")
                   setGroupFilter("")
                 }}
-                class={`chip ${kindFilter === "irregular" ? "chip-active" : ""}`}
               >
-                Irregulares ({irregulars.length})
+                Irregulares
               </button>
               <button
                 type="button"
@@ -462,25 +451,28 @@ export default function VerbTrainer({ verbs, initialMode = "table" }: Props) {
                   setKindFilter("regular")
                   setGroupFilter("")
                 }}
-                class={`chip ${kindFilter === "regular" ? "chip-active" : ""}`}
               >
-                Regulares -ed ({regulars.length})
+                Regulares
               </button>
             </div>
 
-            <div class="flex flex-wrap gap-1.5">
+            <select
+              aria-label="Familia de verbos"
+              value={activeGroup}
+              onChange={(e) =>
+                setGroupFilter((e.target as HTMLSelectElement).value)
+              }
+              class="field block sm:max-w-md"
+            >
               {groups.map((g) => (
-                <button
+                <option
                   key={g}
-                  type="button"
-                  aria-pressed={activeGroup === g}
-                  onClick={() => setGroupFilter(g)}
-                  class={`chip text-xs ${activeGroup === g ? "chip-active" : ""}`}
+                  value={g}
                 >
-                  {g === "ALL" ? "Ver todas las familias" : g}
-                </button>
+                  {g === "ALL" ? "Todas las familias" : g}
+                </option>
               ))}
-            </div>
+            </select>
           </div>
 
           {/* Vista por familias fonéticas en franjas limpias (sin tabla densa) */}
@@ -526,7 +518,7 @@ export default function VerbTrainer({ verbs, initialMode = "table" }: Props) {
                             {v.ipa}
                           </span>
                         </div>
-                        <p class="mt-0.5 text-xs text-muted">
+                        <p class="mt-0.5 text-sm text-muted">
                           {v.example}{" "}
                           <span class="text-faint">— {v.exampleEs}</span>
                         </p>

@@ -1,10 +1,5 @@
 import gsap from "gsap"
-import {
-  Bookmark,
-  BookmarkCheck,
-  MessageSquareQuote,
-  Volume2
-} from "lucide-preact"
+import { Bookmark, BookmarkCheck, Volume2 } from "lucide-preact"
 import { useEffect, useMemo, useRef, useState } from "preact/hooks"
 import { CEFR_COLOR_VAR, type CefrLevel } from "@/libs/cefr"
 import { type SpeechAccent, speakEnglish } from "@/libs/speech"
@@ -117,23 +112,16 @@ export default function ColloquialExplorer({
   return (
     <section class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <MessageSquareQuote class="h-4 w-4 text-nuance" />
-          <h2 class="text-lg font-semibold text-strong">
-            Escalera de 3 Registros (Formal · Diario · Street)
-          </h2>
-        </div>
-
         <div
           role="tablist"
           aria-label="Registro de tono"
-          class="inline-flex rounded-md border border-control-border bg-panel p-0.5"
+          class="segmented"
         >
           {(
             [
               { key: "formal", label: "Formal" },
-              { key: "natural", label: "Natural Diario" },
-              { key: "casual", label: "Casual / Street" }
+              { key: "natural", label: "Diario" },
+              { key: "casual", label: "Casual" }
             ] as const
           ).map((tab) => (
             <button
@@ -142,37 +130,31 @@ export default function ColloquialExplorer({
               role="tab"
               aria-selected={registerView === tab.key}
               onClick={() => switchRegister(tab.key)}
-              class={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${
-                registerView === tab.key
-                  ? "bg-active text-accent-strong"
-                  : "text-muted hover:text-strong"
-              }`}
             >
               {tab.label}
             </button>
           ))}
         </div>
+        {!compact && (
+          <select
+            aria-label="Situación"
+            value={situation}
+            onChange={(e) =>
+              setSituation((e.target as HTMLSelectElement).value)
+            }
+            class="field sm:w-60"
+          >
+            {Object.entries(SITUATION_LABELS).map(([key, label]) => (
+              <option
+                key={key}
+                value={key}
+              >
+                {label}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
-
-      {!compact && (
-        <div
-          class="flex flex-wrap gap-1.5"
-          role="group"
-          aria-label="Filtrar por situación"
-        >
-          {Object.entries(SITUATION_LABELS).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={situation === key}
-              onClick={() => setSituation(key)}
-              class={`chip ${situation === key ? "chip-active" : ""}`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
 
       {/* Franjas editoriales abiertas sin sobrecarga de cuadros */}
       <div
@@ -204,7 +186,7 @@ export default function ColloquialExplorer({
                     {item.expression}
                   </h3>
                   <span class="font-mono text-xs text-info">{item.ipa}</span>
-                  <span class="text-xs text-faint">
+                  <span class="text-sm text-faint">
                     · {SITUATION_LABELS[item.situation]}
                   </span>
                 </div>
@@ -218,12 +200,12 @@ export default function ColloquialExplorer({
                   {activeText}
                 </div>
 
-                <p class="text-xs leading-relaxed text-muted">
+                <p class="text-sm leading-relaxed text-muted">
                   <strong class="font-semibold text-strong">Escena: </strong>
                   {item.example}{" "}
                   <span class="text-faint">({item.exampleEs})</span>
                 </p>
-                <p class="text-xs text-faint">{item.note}</p>
+                <p class="text-sm text-faint">{item.note}</p>
               </div>
 
               <div class="flex shrink-0 items-center gap-1.5">

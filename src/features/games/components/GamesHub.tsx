@@ -78,15 +78,7 @@ export default function GamesHub({ phrasals, verbs, reductions }: Props) {
 
   return (
     <div class="space-y-7">
-      <header class="border-b border-line pb-6">
-        <h1 class="font-display text-[1.85rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2.15rem]">
-          Laboratorios y Retos Interactivos
-        </h1>
-        <p class="mt-2 max-w-[58ch] text-[0.95rem] leading-relaxed text-muted">
-          Cinco entrenadores cortos para convertir reglas de inglés en reflejos
-          automáticos.
-        </p>
-      </header>
+      <h1 class="page-title">Retos rápidos</h1>
 
       <div class="space-y-3">
         <div

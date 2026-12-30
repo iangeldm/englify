@@ -3,7 +3,6 @@ import {
   Bookmark,
   BookmarkCheck,
   CheckCircle2,
-  GitBranch,
   RotateCcw,
   Timer,
   Volume2,
@@ -42,10 +41,19 @@ interface Props {
   startInGame?: boolean
 }
 
-const PARTICLE_GROUPS: Array<{ label: string; particles: string[] }> = [
-  { label: "Dirección", particles: ["up", "down", "back", "away"] },
-  { label: "Contacto y espacio", particles: ["in", "out", "on", "off"] },
-  { label: "Cruce", particles: ["over", "through"] }
+const PAGE_SIZE = 6
+
+const PARTICLES = [
+  "up",
+  "down",
+  "in",
+  "out",
+  "on",
+  "off",
+  "back",
+  "away",
+  "over",
+  "through"
 ]
 
 export default function ParticleLab({ items, startInGame = false }: Props) {
@@ -55,6 +63,7 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
   // Enfocado en una partícula a la vez para captar su lógica espacial sin ruido.
   const [particle, setParticle] = useState("up")
   const [verbFilter, setVerbFilter] = useState("ALL")
+  const [limit, setLimit] = useState(PAGE_SIZE)
   const [showPronounMode, setShowPronounMode] = useState(true)
   const [savedIds, setSavedIds] = useState<Record<string, boolean>>({})
   const [accent, setAccent] = useState<SpeechAccent>("en-US")
@@ -109,6 +118,10 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
         .map(([v]) => v)
     ]
   }, [items])
+
+  useEffect(() => {
+    setLimit(PAGE_SIZE)
+  }, [particle, verbFilter])
 
   const filtered = useMemo(() => {
     return items.filter((i) => {
@@ -269,15 +282,8 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
   return (
     <div class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <GitBranch class="h-4 w-4 text-accent" />
-          <h2 class="text-lg font-semibold text-strong">
-            Explorador de Partículas ({items.length})
-          </h2>
-        </div>
-
         <div
-          class="flex items-center gap-1.5"
+          class="segmented"
           role="group"
           aria-label="Modo de phrasal verbs"
         >
@@ -285,7 +291,6 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
             type="button"
             aria-pressed={tab === "explore"}
             onClick={() => setTab("explore")}
-            class={`chip ${tab === "explore" ? "chip-active" : ""}`}
           >
             Explorar
           </button>
@@ -293,10 +298,9 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
             type="button"
             aria-pressed={tab === "rush"}
             onClick={() => setTab("rush")}
-            class={`chip ${tab === "rush" ? "chip-active" : ""}`}
           >
             <Timer class="h-3.5 w-3.5 text-accent" />
-            Particle Rush 60s
+            Reto de 60 s
           </button>
         </div>
       </div>
@@ -351,8 +355,8 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
                       >
                         <Bookmark class="h-4 w-4 text-accent" />
                         {savedMissed
-                          ? "Fallos guardados en SRS"
-                          : `Enviar ${missedRushItems.length} fallos a SRS`}
+                          ? "Guardados en tus tarjetas"
+                          : `Enviar ${missedRushItems.length} fallos a tus tarjetas`}
                       </button>
                     )}
                   </div>
@@ -360,7 +364,7 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
               ) : (
                 rushItem && (
                   <div class="space-y-4">
-                    <p class="text-xs text-muted">{rushItem.particleLogic}</p>
+                    <p class="text-sm text-muted">{rushItem.particleLogic}</p>
                     <p class="text-3xl font-semibold tracking-tight text-strong">
                       {rushItem.verb} <span class="text-accent">___</span>
                     </p>
@@ -449,7 +453,7 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
                         {m.phrase}{" "}
                         <span class="font-normal text-muted">— {m.es}</span>
                       </p>
-                      <p class="mt-0.5 text-xs text-faint">{m.example}</p>
+                      <p class="mt-0.5 text-sm text-faint">{m.example}</p>
                     </div>
                     <button
                       type="button"
@@ -468,40 +472,22 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
       ) : (
         <div class="space-y-5">
           <div class="space-y-3">
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-              {PARTICLE_GROUPS.map((group) => (
-                <div
-                  key={group.label}
-                  class="flex flex-wrap items-center gap-1.5"
-                  role="group"
-                  aria-label={`Partículas de ${group.label}`}
+            <div
+              role="group"
+              aria-label="Partícula"
+              class="flex flex-wrap gap-1.5"
+            >
+              {[...PARTICLES, "ALL"].map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  aria-pressed={particle === p}
+                  onClick={() => setParticle(p)}
+                  class={`chip ${particle === p ? "chip-active" : ""}`}
                 >
-                  <span class="text-[11px] font-medium text-faint">
-                    {group.label}:
-                  </span>
-                  {group.particles.map((p) => (
-                    <button
-                      key={p}
-                      type="button"
-                      aria-pressed={particle === p}
-                      onClick={() => setParticle(p)}
-                      class={`chip font-mono uppercase ${
-                        particle === p ? "chip-active" : ""
-                      }`}
-                    >
-                      {p}
-                    </button>
-                  ))}
-                </div>
+                  {p === "ALL" ? "Todas" : p}
+                </button>
               ))}
-              <button
-                type="button"
-                aria-pressed={particle === "ALL"}
-                onClick={() => setParticle("ALL")}
-                class={`chip ${particle === "ALL" ? "chip-active" : ""}`}
-              >
-                Todas ({items.length})
-              </button>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -512,7 +498,7 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
                   onChange={(e) =>
                     setVerbFilter((e.target as HTMLSelectElement).value)
                   }
-                  class="field h-8 w-44 text-xs"
+                  class="field w-48"
                 >
                   {coreVerbs.map((v) => (
                     <option
@@ -523,12 +509,12 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
                     </option>
                   ))}
                 </select>
-                <span class="font-mono text-xs text-faint">
+                <span class="text-sm text-muted">
                   {filtered.length} resultados
                 </span>
               </div>
 
-              <label class="flex cursor-pointer items-center gap-2 text-xs font-medium text-muted select-none">
+              <label class="flex cursor-pointer items-center gap-2 text-sm text-muted select-none">
                 <input
                   type="checkbox"
                   checked={showPronounMode}
@@ -543,7 +529,7 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
           </div>
 
           <div class="strip-list">
-            {filtered.map((item) => {
+            {filtered.slice(0, limit).map((item) => {
               const saved = Boolean(savedIds[item.id])
               return (
                 <article
@@ -564,10 +550,10 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
                       <span class="font-mono text-xs text-info">
                         {item.ipa}
                       </span>
-                      <span class="rounded bg-active px-1.5 py-0.5 font-mono text-[11px] font-semibold text-accent-strong uppercase">
+                      <span class="rounded bg-active px-1.5 py-0.5 font-mono text-xs font-semibold text-accent-strong uppercase">
                         {item.particle}
                       </span>
-                      <span class="text-xs text-faint">
+                      <span class="text-sm text-faint">
                         {item.separable === "separable"
                           ? "Separable"
                           : item.separable === "three-word"
@@ -579,11 +565,11 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
                     <p class="text-[0.94rem] font-medium text-strong">
                       {item.es}
                     </p>
-                    <p class="text-xs text-muted">{item.particleLogic}</p>
+                    <p class="text-sm text-muted">{item.particleLogic}</p>
 
                     <div class="voice-quote text-sm">
                       <p class="font-medium text-strong">{item.example}</p>
-                      <p class="mt-0.5 text-xs text-muted">{item.exampleEs}</p>
+                      <p class="mt-0.5 text-sm text-muted">{item.exampleEs}</p>
                     </div>
 
                     {showPronounMode && (
@@ -632,6 +618,15 @@ export default function ParticleLab({ items, startInGame = false }: Props) {
               )
             })}
           </div>
+          {filtered.length > limit && (
+            <button
+              type="button"
+              onClick={() => setLimit((n) => n + PAGE_SIZE)}
+              class="btn btn-outline w-full"
+            >
+              Ver más
+            </button>
+          )}
         </div>
       )}
     </div>

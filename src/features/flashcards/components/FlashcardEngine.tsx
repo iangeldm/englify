@@ -204,16 +204,11 @@ export default function FlashcardEngine({ starterDecks }: Props) {
 
   return (
     <div class="space-y-7">
-      <header class="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
+      <header class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 class="text-[1.7rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2rem]">
-            Flashcards con Repaso Inteligente
-          </h1>
-          <p class="mt-2 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">
-            Lee el contexto en español, di la frase en inglés en voz alta y
-            voltea con <kbd class="kbd">Espacio</kbd>. Califica con teclas{" "}
-            <kbd class="kbd">1</kbd>–<kbd class="kbd">4</kbd> o escucha con{" "}
-            <kbd class="kbd">R</kbd>.
+          <h1 class="page-title">Tarjetas</h1>
+          <p class="page-lead">
+            Lee la pista, di la frase en voz alta y voltea la tarjeta.
           </p>
         </div>
 
@@ -227,7 +222,7 @@ export default function FlashcardEngine({ starterDecks }: Props) {
           class="btn btn-secondary btn-sm shrink-0"
         >
           <Plus class="h-3.5 w-3.5 text-accent" />
-          Nueva tarjeta personal
+          Nueva tarjeta
         </button>
       </header>
 
@@ -559,7 +554,7 @@ export default function FlashcardEngine({ starterDecks }: Props) {
                     <span class={btn.labelCls}>{btn.label}</span>
                     <kbd class="kbd">{btn.key}</kbd>
                   </div>
-                  <div class="mt-1 font-mono text-[11px] text-faint">
+                  <div class="mt-1 font-mono text-xs text-faint">
                     {formatNextInterval(current, btn.grade)}
                   </div>
                 </button>

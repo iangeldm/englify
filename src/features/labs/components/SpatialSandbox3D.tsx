@@ -613,7 +613,7 @@ export default function SpatialSandbox3D({
             />
           )}
 
-          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line-soft bg-panel px-3 py-2 text-[11px] text-faint">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line-soft bg-panel px-3 py-2 text-xs text-faint">
             <span class="font-mono">
               Arrastra o usa los controles para girar la escena
             </span>
@@ -654,7 +654,7 @@ export default function SpatialSandbox3D({
 
         <div class="flex flex-col justify-between gap-4 lg:col-span-5">
           <div class="space-y-3">
-            <p class="text-xs font-medium text-muted">
+            <p class="text-sm font-medium text-muted">
               {quizMode
                 ? "¿Qué preposición o partícula representa el movimiento 3D?"
                 : "Selecciona para animar en 3D:"}
@@ -663,7 +663,7 @@ export default function SpatialSandbox3D({
               <div class="space-y-3">
                 {prepositionGroups.map((g) => (
                   <div key={g.label}>
-                    <p class="mb-1.5 text-[11px] font-medium text-faint">
+                    <p class="mb-1.5 text-sm font-medium text-faint">
                       {g.label}
                     </p>
                     <div class="flex flex-wrap gap-1.5">
@@ -705,13 +705,13 @@ export default function SpatialSandbox3D({
                   <Volume2 class="h-3.5 w-3.5 text-accent" />
                 </button>
               </div>
-              <p class="mt-2 text-[0.84rem] leading-relaxed text-muted">
+              <p class="mt-2 text-sm leading-relaxed text-muted">
                 {activeItem.rule}
               </p>
-              <p class="mt-3 text-[0.875rem] font-semibold text-strong">
+              <p class="mt-3 text-sm font-semibold text-strong">
                 {activeItem.example}
               </p>
-              <p class="mt-0.5 text-xs text-muted">{activeItem.exampleEs}</p>
+              <p class="mt-0.5 text-sm text-muted">{activeItem.exampleEs}</p>
               {quizMode && (
                 <button
                   type="button"

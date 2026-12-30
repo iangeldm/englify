@@ -5,8 +5,7 @@ import {
   BookmarkCheck,
   CheckCircle2,
   Volume2,
-  XCircle,
-  Zap
+  XCircle
 } from "lucide-preact"
 import { useEffect, useMemo, useRef, useState } from "preact/hooks"
 import { CEFR_COLOR_VAR, type CefrLevel } from "@/libs/cefr"
@@ -136,17 +135,10 @@ export default function ReductionDecoder({
   return (
     <section class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <Zap class="h-4 w-4 text-warn" />
-          <h2 class="text-lg font-semibold text-strong">
-            Libro de Texto ↔ Inglés Hablado Real
-          </h2>
-        </div>
-
         <div class="flex flex-wrap items-center gap-2">
           {!quizMode && (
             <div
-              class="inline-flex rounded-md border border-control-border bg-panel p-0.5"
+              class="segmented"
               role="group"
               aria-label="Estilo de frase"
             >
@@ -154,25 +146,15 @@ export default function ReductionDecoder({
                 type="button"
                 aria-pressed={!streetMode}
                 onClick={() => toggleStreetMode(false)}
-                class={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${
-                  !streetMode
-                    ? "bg-active text-accent-strong"
-                    : "text-muted hover:text-strong"
-                }`}
               >
-                Estándar
+                Escrito
               </button>
               <button
                 type="button"
                 aria-pressed={streetMode}
                 onClick={() => toggleStreetMode(true)}
-                class={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${
-                  streetMode
-                    ? "bg-active text-accent-strong"
-                    : "text-muted hover:text-strong"
-                }`}
               >
-                Hablado Real
+                Hablado
               </button>
             </div>
           )}
@@ -186,7 +168,7 @@ export default function ReductionDecoder({
             }}
             class={`btn btn-sm ${quizMode ? "btn-primary" : "btn-outline"}`}
           >
-            {quizMode ? "Volver al explorador" : "Street Decoder Quiz"}
+            {quizMode ? "Volver al explorador" : "Ponme a prueba"}
           </button>
         </div>
       </div>
@@ -221,7 +203,7 @@ export default function ReductionDecoder({
                 class="btn btn-secondary btn-sm"
               >
                 <Volume2 class="h-3.5 w-3.5 text-accent" />
-                Escuchar natural (1.0x)
+                Escuchar
               </button>
               <button
                 type="button"
@@ -294,32 +276,32 @@ export default function ReductionDecoder({
       ) : (
         <>
           {!compact && (
-            <div
-              class="flex flex-wrap gap-1.5"
-              role="group"
-              aria-label="Filtrar categoría de reducciones"
+            <select
+              aria-label="Tipo de reducción"
+              value={category}
+              onChange={(e) =>
+                setCategory((e.target as HTMLSelectElement).value)
+              }
+              class="field block sm:max-w-xs"
             >
               {[
-                { key: "ALL", label: `Todas (${items.length})` },
-                { key: "casual-short", label: "Acortadas (gonna/wanna)" },
+                { key: "ALL", label: "Todas" },
+                { key: "casual-short", label: "Acortadas (gonna, wanna)" },
                 {
                   key: "connected-speech",
-                  label: "Connected Speech (didja/lemme)"
+                  label: "Unidas al hablar (didja, lemme)"
                 },
-                { key: "modal-past", label: "Modales Pasados (shoulda)" },
-                { key: "contraction", label: "Contracciones ('cause/y'all)" }
+                { key: "modal-past", label: "Modales en pasado (shoulda)" },
+                { key: "contraction", label: "Contracciones ('cause, y'all)" }
               ].map((c) => (
-                <button
+                <option
                   key={c.key}
-                  type="button"
-                  aria-pressed={category === c.key}
-                  onClick={() => setCategory(c.key)}
-                  class={`chip ${category === c.key ? "chip-active" : ""}`}
+                  value={c.key}
                 >
                   {c.label}
-                </button>
+                </option>
               ))}
-            </div>
+            </select>
           )}
 
           {/* Lista visual de transformación Estándar → Hablado */}
@@ -366,10 +348,10 @@ export default function ReductionDecoder({
                       <p class="text-[0.92rem] font-medium text-strong">
                         {streetMode ? item.spokenSentence : item.formalSentence}
                       </p>
-                      <p class="mt-0.5 text-xs text-muted">{item.sentenceEs}</p>
+                      <p class="mt-0.5 text-sm text-muted">{item.sentenceEs}</p>
                     </div>
 
-                    <p class="text-xs text-faint">
+                    <p class="text-sm text-faint">
                       <strong class="font-semibold text-muted">
                         Escritura:{" "}
                       </strong>

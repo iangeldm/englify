@@ -831,18 +831,9 @@ export default function NativeTranslator({ entries }: Props) {
   )
 
   return (
-    <div class="mx-auto max-w-[58rem] space-y-8">
-      <header class="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-end">
-        <div>
-          <h1 class="font-display text-[1.85rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2.15rem]">
-            Traductor EN ↔ ES
-          </h1>
-          <p class="mt-1.5 text-sm text-muted">
-            Traduce frases con precisión natural, escucha en inglés real (
-            {accent === "en-US" ? "US" : "UK"}) y detecta modismos de tu
-            diccionario.
-          </p>
-        </div>
+    <div class="space-y-8">
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="page-title">Traductor</h1>
 
         <div
           role="tablist"
@@ -882,7 +873,7 @@ export default function NativeTranslator({ entries }: Props) {
         >
           <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-              <span class="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-brand-ink">
+              <span class="rounded-full bg-active px-3 py-1 text-sm font-semibold text-accent-strong">
                 {direction === "es-en" ? "Español" : "Inglés"}
               </span>
               <button
@@ -894,7 +885,7 @@ export default function NativeTranslator({ entries }: Props) {
               >
                 <ArrowLeftRight class="h-3.5 w-3.5 text-accent" />
               </button>
-              <span class="rounded-full border border-line bg-panel px-3 py-1 text-xs font-semibold text-strong">
+              <span class="rounded-full border border-line bg-panel px-3 py-1 text-sm font-semibold text-strong">
                 {direction === "es-en" ? "Inglés" : "Español"}
               </span>
             </div>
@@ -902,7 +893,7 @@ export default function NativeTranslator({ entries }: Props) {
             <div
               role="status"
               aria-live="polite"
-              class="flex items-center gap-2 font-mono text-xs text-faint"
+              class="flex items-center gap-2 text-sm text-muted"
             >
               {status === "loading" && (
                 <span class="inline-flex items-center gap-1.5 text-accent">
@@ -929,7 +920,7 @@ export default function NativeTranslator({ entries }: Props) {
                 <div class="mb-2 flex items-center justify-between">
                   <label
                     for="translator-input"
-                    class="font-mono text-xs text-faint"
+                    class="text-sm text-muted"
                   >
                     {direction === "es-en"
                       ? "Escribe en español"
@@ -972,7 +963,7 @@ export default function NativeTranslator({ entries }: Props) {
 
               <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line-soft pt-3">
                 <span
-                  class={`font-mono text-[11px] ${
+                  class={`font-mono text-xs ${
                     sourceText.length >= MAX_CHARS - 30
                       ? "text-warn"
                       : "text-faint"
@@ -1007,7 +998,7 @@ export default function NativeTranslator({ entries }: Props) {
             <div class="flex flex-col justify-between bg-panel p-5">
               <div>
                 <div class="mb-2 flex items-center justify-between">
-                  <span class="font-mono text-xs text-faint">
+                  <span class="text-sm text-muted">
                     {direction === "es-en"
                       ? "Traducción en inglés"
                       : "Traducción al español"}
@@ -1022,7 +1013,7 @@ export default function NativeTranslator({ entries }: Props) {
                         class="btn btn-secondary btn-sm"
                       >
                         <Volume2 class="h-3.5 w-3.5 text-accent" />
-                        1.0x
+                        Escuchar
                       </button>
                       <button
                         type="button"
@@ -1031,7 +1022,7 @@ export default function NativeTranslator({ entries }: Props) {
                         }
                         class="btn btn-outline btn-sm font-mono"
                       >
-                        0.75x
+                        Lento
                       </button>
                     </div>
                   )}
@@ -1061,7 +1052,7 @@ export default function NativeTranslator({ entries }: Props) {
 
                       {alternatives.length > 0 && (
                         <div class="space-y-1.5 border-t border-line-soft pt-3">
-                          <span class="block text-[11px] font-medium text-faint">
+                          <span class="block text-xs font-medium text-faint">
                             También puedes decirlo así:
                           </span>
                           <div class="flex flex-wrap gap-1.5">
@@ -1131,12 +1122,12 @@ export default function NativeTranslator({ entries }: Props) {
                   {savedCurrent ? (
                     <>
                       <BookmarkCheck class="h-3.5 w-3.5 text-ok" />
-                      Guardada en SRS
+                      Guardada
                     </>
                   ) : (
                     <>
                       <Bookmark class="h-3.5 w-3.5" />
-                      Guardar en SRS
+                      Guardar tarjeta
                     </>
                   )}
                 </button>
@@ -1281,7 +1272,7 @@ export default function NativeTranslator({ entries }: Props) {
                       <span class="font-semibold text-strong">{p.native}</span>
                     </p>
                     <p class="text-xs text-muted">
-                      <span class="mr-1.5 font-mono text-[11px] text-accent">
+                      <span class="mr-1.5 font-mono text-xs text-accent">
                         Casual
                       </span>
                       {p.casual}

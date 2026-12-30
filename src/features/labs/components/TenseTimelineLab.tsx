@@ -161,7 +161,7 @@ export default function TenseTimelineLab({ preset }: Props) {
               }}
             />
           </div>
-          <div class="mt-2 flex justify-between font-mono text-[11px] font-medium text-faint">
+          <div class="mt-2 flex justify-between font-mono text-xs font-medium text-faint">
             <span>PASADO</span>
             <span class="text-strong">AHORA</span>
             <span>FUTURO</span>
@@ -181,8 +181,8 @@ export default function TenseTimelineLab({ preset }: Props) {
             <p class="mt-2 text-[0.95rem] font-medium text-strong">
               {active.example}
             </p>
-            <p class="mt-0.5 text-xs text-muted">{active.es}</p>
-            <p class="mt-2.5 text-xs leading-relaxed text-muted">
+            <p class="mt-0.5 text-sm text-muted">{active.es}</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted">
               <strong class="font-semibold text-strong">Cuándo usarlo: </strong>
               {active.when}
             </p>
