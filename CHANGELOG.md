@@ -7,9 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **11 New Lessons (61 → 72 total):** likes and preferences (A1); `another/both/either`, uses of `get`, `still/yet/already`, difficult sounds (A2); prefixes and suffixes, renting a home (B1); `had better / would rather`, presentations (B2); formal writing (C1); US vs. UK English (C2).
+- **24 Lessons from University Syllabi (72 → 96 total):** topics found in university English programs that were missing between levels, such as past of `be` and plural nouns (A1), verb patterns and `be able to` (A2), passive voice, modals of deduction and indirect questions (B1), reporting verbs and essay writing (B2), inverted conditionals (C1), and paraphrasing sources (C2).
+- **269 New Dictionary Words (420 → 689 terms):** everyday vocabulary in 15 topics, with a new topic filter in the dictionary.
+- **Translator Mistake Check:** English typed in the translator is checked for typical Spanish-speaker mistakes, with a corrected version. The full list has its own tab.
+- **Recent Translations:** the last eight are kept in the browser and can be reopened or cleared.
+- **More Practice:** 48 phrases in 6 situations, 4 short stories (up to C2) and 2 exams.
+
 ### Changed
 
 - **Landing Page (`/`):** the live phrase now opens the page in a full-width purple stage, with the headline and actions below it; word size and weight follow spoken stress and move with the audio. Study method shown as large rows with real examples, and CEFR levels as a rising staircase.
+- **Deeper Lessons:** 245 new sections across 71 short lessons, with step-by-step rules, special cases, translated examples and dialogues. Real-life use cases added to 22 lessons that had none.
+- **Lesson Titles and Descriptions:** every lesson is now named after its topic, and its description says what it covers. Lesson URLs and saved progress are unchanged.
+- **Translator:** more curated expressions and literal-vs-native pairs, answers from the phrasebook, and every main meaning of a word. The dictionary is now fetched instead of embedded in the page.
+- **Dictionary Search:** ignores accents and shows exact matches first.
+
+### Fixed
+
+- English examples inside lesson text now stand out from the Spanish explanation; the font has no italics, so they looked the same.
+- A slow online translation could overwrite the result of newer text.
 
 ## [2.2.0] — 2026-12-29
 
