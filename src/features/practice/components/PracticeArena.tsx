@@ -4,13 +4,14 @@ import {
   ArrowRight,
   Bookmark,
   CheckCircle2,
-  GraduationCap,
+  ChevronRight,
   RotateCcw,
   Volume2,
   XCircle
 } from "lucide-preact"
 import { useEffect, useMemo, useRef, useState } from "preact/hooks"
-import { CEFR_COLOR_VAR, type CefrLevel } from "@/libs/cefr"
+import type { CefrLevel } from "@/libs/cefr"
+import { stableShuffle } from "@/libs/shuffle"
 import { type SpeechAccent, speakEnglish } from "@/libs/speech"
 import {
   type ExamResult,
@@ -112,7 +113,14 @@ export default function PracticeArena({ exams }: Props) {
   const startExam = (exam: ExamSet, subset?: ExamQuestion[]) => {
     clearPairTimer()
     setActiveExam(exam)
-    setQuestions(subset ?? exam.questions)
+    // En los datos la respuesta suele ir primero y las fichas ya ordenadas.
+    setQuestions(
+      (subset ?? exam.questions).map((q) => ({
+        ...q,
+        options: q.options && stableShuffle(q.options, q.id),
+        tokens: q.tokens && stableShuffle(q.tokens, q.id)
+      }))
+    )
     setIndex(0)
     setSelected(null)
     setBuiltTokens([])
@@ -319,96 +327,61 @@ export default function PracticeArena({ exams }: Props) {
   if (!activeExam) {
     return (
       <div class="space-y-8">
-        <header class="border-b border-line pb-6">
-          <h1 class="text-[1.7rem] leading-tight font-semibold tracking-[-0.03em] text-strong sm:text-[2rem]">
-            Exámenes y Práctica Activa
-          </h1>
-          <p class="mt-2 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">
-            Sesiones interactivas enfocadas en producir inglés real:
-            construcción de frases, escucha con reducciones, detección de
-            errores, emparejamiento y elección nativa.
+        <header>
+          <h1 class="page-title">Exámenes</h1>
+          <p class="page-lead">
+            Cortos y con la respuesta explicada al momento.
           </p>
         </header>
 
-        <div class="grid gap-3.5 md:grid-cols-2">
+        <ul class="row-list">
           {exams.map((exam) => {
             const best = history
               .filter((h) => h.examId === exam.id)
               .reduce((max, h) => Math.max(max, h.percent), -1)
-            const badgeColor =
-              exam.level === "ALL"
-                ? "var(--accent)"
-                : CEFR_COLOR_VAR[exam.level]
             return (
-              <div
-                key={exam.id}
-                class="panel flex flex-col justify-between p-5 transition-colors hover:border-accent-line"
-              >
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      <span
-                        class="cefr-badge"
-                        style={`--level-color: ${badgeColor}`}
-                      >
-                        {exam.level === "ALL" ? "A1–C2" : exam.level}
-                      </span>
-                      <span class="text-xs text-muted">{exam.topic}</span>
-                    </div>
-                    {best >= 0 && (
-                      <span class="font-mono text-xs font-semibold text-ok">
-                        Mejor: {best}%
-                      </span>
-                    )}
-                  </div>
-                  <h2 class="mt-3 text-[1.08rem] font-semibold text-strong">
-                    {exam.title}
-                  </h2>
-                  <p class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">
-                    {exam.description}
-                  </p>
-                </div>
-
-                <div class="mt-5 flex items-center justify-between border-t border-line-soft pt-3.5">
-                  <span class="font-mono text-xs text-faint">
-                    {exam.questions.length} retos
+              <li key={exam.id}>
+                <button
+                  type="button"
+                  onClick={() => startExam(exam)}
+                  class="row-link"
+                >
+                  <span class="min-w-0 flex-1">
+                    <span class="row-link-title">{exam.title}</span>
+                    <span class="row-link-line">
+                      {exam.level === "ALL" ? "A1–C2" : exam.level} ·{" "}
+                      {exam.questions.length} preguntas
+                    </span>
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => startExam(exam)}
-                    class="btn btn-primary btn-sm"
-                  >
-                    <GraduationCap class="h-3.5 w-3.5" />
-                    Empezar
-                  </button>
-                </div>
-              </div>
+                  {best >= 0 && (
+                    <span class="shrink-0 text-sm font-semibold text-ok">
+                      Mejor: {best}%
+                    </span>
+                  )}
+                  <ChevronRight class="h-5 w-5 shrink-0 text-faint" />
+                </button>
+              </li>
             )
           })}
-        </div>
+        </ul>
 
         {history.length > 0 && (
-          <section class="panel-xl overflow-hidden">
-            <div class="panel-chrome">
-              <span class="panel-chrome-title">Historial reciente</span>
-              <span class="font-mono text-xs text-faint">
-                {history.length} intentos
-              </span>
-            </div>
-            <ul class="divide-y divide-line-soft px-5 text-sm">
+          <details class="fold">
+            <summary>Tus últimos intentos</summary>
+            <ul class="fold-body divide-y divide-line-soft">
               {history.slice(0, 6).map((item, i) => (
                 <li
                   key={`${item.examId}-${i}`}
-                  class="flex items-center justify-between py-3"
+                  class="flex items-center justify-between gap-4 py-3"
                 >
-                  <span class="font-medium text-strong">{item.title}</span>
-                  <span class="font-mono text-xs text-muted">
-                    {item.score}/{item.total} ({item.percent}%)
+                  <span class="text-strong">{item.title}</span>
+                  <span class="shrink-0 text-sm text-muted">
+                    {item.score} de {item.total}
                   </span>
                 </li>
               ))}
             </ul>
-          </section>
+          </details>
         )}
       </div>
     )
@@ -421,10 +394,10 @@ export default function PracticeArena({ exams }: Props) {
         <div class="panel-xl p-7 text-center">
           <CheckCircle2 class="mx-auto h-10 w-10 text-accent" />
           <h1 class="mt-3 text-2xl font-semibold text-strong">
-            Sesión completada
+            Examen terminado
           </h1>
           <p class="mt-1 text-sm text-muted">{activeExam.title}</p>
-          <p class="mt-5 font-mono text-4xl font-semibold text-strong">
+          <p class="mt-5 font-display text-5xl font-semibold text-strong">
             {correctCount}/{questions.length}{" "}
             <span class="text-xl text-accent">({pct}%)</span>
           </p>
@@ -455,8 +428,8 @@ export default function PracticeArena({ exams }: Props) {
                 >
                   <Bookmark class="h-3.5 w-3.5 text-accent" />
                   {savedNotice
-                    ? "Fallos guardados en SRS"
-                    : "Enviar fallos a SRS"}
+                    ? "Guardados en tus tarjetas"
+                    : "Guardar fallos en tarjetas"}
                 </button>
               </>
             )}
@@ -524,14 +497,13 @@ export default function PracticeArena({ exams }: Props) {
         <button
           type="button"
           onClick={requestExit}
-          class="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-strong"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-strong"
         >
           <ArrowLeft class="h-3.5 w-3.5" />
-          Salir de la sesión
+          Salir
         </button>
-        <span class="font-mono text-xs text-faint">
-          Reto {String(index + 1).padStart(2, "0")} /{" "}
-          {String(questions.length).padStart(2, "0")}
+        <span class="text-sm text-muted">
+          {index + 1} de {questions.length}
         </span>
       </div>
 
@@ -578,7 +550,7 @@ export default function PracticeArena({ exams }: Props) {
         ref={cardRef}
         class="panel-xl p-6 sm:p-7"
       >
-        <p class="text-[1.0625rem] leading-snug font-semibold text-strong">
+        <p class="text-[1.3rem] leading-snug font-semibold text-strong">
           {current.prompt}
         </p>
 
@@ -598,7 +570,7 @@ export default function PracticeArena({ exams }: Props) {
               class="btn btn-primary btn-sm"
             >
               <Volume2 class="h-4 w-4" />
-              Escuchar normal (1.0x)
+              Escuchar
             </button>
             <button
               type="button"
@@ -607,7 +579,7 @@ export default function PracticeArena({ exams }: Props) {
               }
               class="btn btn-outline btn-sm"
             >
-              Escuchar lento (0.75x)
+              Lento
             </button>
             <span class="hidden text-xs text-faint sm:inline">
               Atajo: <kbd class="kbd">R</kbd>
@@ -619,8 +591,8 @@ export default function PracticeArena({ exams }: Props) {
           <div class="mt-5 space-y-4">
             <div class="flex min-h-14 flex-wrap items-center gap-2 rounded-lg border border-dashed border-line-strong bg-bg p-3">
               {builtTokens.length === 0 ? (
-                <span class="text-xs text-faint">
-                  Toca las fichas abajo en el orden exacto...
+                <span class="text-sm text-muted">
+                  Toca las palabras en orden
                 </span>
               ) : (
                 builtTokens.map((tok, ti) => (
@@ -631,7 +603,7 @@ export default function PracticeArena({ exams }: Props) {
                     onClick={() =>
                       setBuiltTokens((prev) => prev.filter((_, i) => i !== ti))
                     }
-                    class="chip chip-active text-sm"
+                    class="chip chip-active text-base"
                   >
                     {tok}
                   </button>
@@ -650,7 +622,7 @@ export default function PracticeArena({ exams }: Props) {
                     type="button"
                     disabled={disabled}
                     onClick={() => setBuiltTokens((prev) => [...prev, tok])}
-                    class="chip text-sm disabled:opacity-30"
+                    class="chip text-base disabled:opacity-30"
                   >
                     {tok}
                   </button>
@@ -740,7 +712,7 @@ export default function PracticeArena({ exams }: Props) {
                     disabled={checked}
                     aria-pressed={isSelected}
                     onClick={() => setSelected(opt)}
-                    class={`flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-left text-[0.92rem] font-medium transition-colors ${cls}`}
+                    class={`flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-left font-medium transition-colors ${cls}`}
                   >
                     <span>{opt}</span>
                     <kbd class="kbd hidden sm:inline-flex">{optIdx + 1}</kbd>
@@ -754,7 +726,7 @@ export default function PracticeArena({ exams }: Props) {
           <div
             role="status"
             aria-live="polite"
-            class={`mt-5 flex items-start gap-2.5 p-4 text-[0.875rem] ${
+            class={`mt-5 flex items-start gap-2.5 p-4 text-sm ${
               isCorrect ? "callout-ok" : "callout-err"
             }`}
           >
@@ -811,7 +783,7 @@ export default function PracticeArena({ exams }: Props) {
                 <span>
                   {index + 1 >= questions.length
                     ? "Ver resultado"
-                    : "Siguiente reto"}
+                    : "Siguiente"}
                 </span>
                 <ArrowRight class="h-4 w-4" />
               </button>

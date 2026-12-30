@@ -1,0 +1,74 @@
+---
+import {
+  BookOpenText,
+  Box,
+  ChevronRight,
+  ClipboardCheck,
+  Ear,
+  GitBranch,
+  Layers,
+  MessageCircle,
+  MessagesSquare,
+  Shapes,
+  Timer,
+  Zap
+} from "@lucide/astro"
+import PageHeader from "@/components/ui/PageHeader.astro"
+import { PRACTICE_GROUPS } from "@/config/navigation"
+
+const icons: Record<string, typeof Ear> = {
+  "/dashboard/dictation": Ear,
+  "/dashboard/stories": BookOpenText,
+  "/dashboard/phrases": MessagesSquare,
+  "/dashboard/flashcards": Layers,
+  "/dashboard/exams": ClipboardCheck,
+  "/dashboard/games": Timer,
+  "/dashboard/prepositions": Box,
+  "/dashboard/phrasal-verbs": GitBranch,
+  "/dashboard/verbs": Shapes,
+  "/dashboard/reductions": Zap,
+  "/dashboard/colloquial": MessageCircle
+}
+---
+
+<PageHeader title="¿Qué quieres practicar?" />
+
+<div class="space-y-10">
+  {PRACTICE_GROUPS.map((group) => (
+    <section>
+      <h2 class="section-title mb-3">{group.title}</h2>
+      <ul class="row-list">
+        {group.tools.map((tool) => {
+          const Icon = icons[tool.href]
+          return (
+            <li>
+              <a
+                href={tool.href}
+                class="row-link"
+              >
+                <Icon class="h-5.5 w-5.5 shrink-0 text-accent" />
+                <span class="min-w-0 flex-1">
+                  <span class="row-link-title">{tool.label}</span>
+                  <span class="row-link-line">{tool.line}</span>
+                </span>
+                <ChevronRight class="h-5 w-5 shrink-0 text-faint" />
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  ))}
+</div>
+
+{/* Los enlaces antiguos a un examen concreto siguen funcionando. */}
+<script is:inline>
+  ;(() => {
+    const exam = new URLSearchParams(window.location.search).get("exam")
+    if (exam) {
+      window.location.replace(
+        `/dashboard/exams?exam=${encodeURIComponent(exam)}`
+      )
+    }
+  })()
+</script>
