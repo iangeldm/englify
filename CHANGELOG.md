@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] — 2026-12-30
+
 ### Added
 
 - **11 New Lessons (61 → 72 total):** likes and preferences (A1); `another/both/either`, uses of `get`, `still/yet/already`, difficult sounds (A2); prefixes and suffixes, renting a home (B1); `had better / would rather`, presentations (B2); formal writing (C1); US vs. UK English (C2).
