@@ -1,7 +1,7 @@
 {
   "name": "englify",
   "type": "module",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "Personal web app to learn English natively with A1-C2 modules, EN-ES translator, dictionary, US/UK audio, SRS flashcards, exams, and 3D spatial labs.",
   "license": "MIT",

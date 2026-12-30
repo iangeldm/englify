@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] — 2026-12-29
+
 ### Added
 
 - **12 New Everyday Lessons (49 → 61 total):** numbers, dates & prices, family & describing people, directions (A1); `too/enough/so/such`, restaurants & shopping, health (A2); opinions, job interviews (B1); `wish / if only`, small talk (B2); ellipsis (C1); stress and meaning (C2).
