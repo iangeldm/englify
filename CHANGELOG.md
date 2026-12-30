@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Landing Page (`/`):** the live phrase now opens the page in a full-width purple stage, with the headline and actions below it; word size and weight follow spoken stress and move with the audio. Study method shown as large rows with real examples, and CEFR levels as a rising staircase.
+
 ## [2.2.0] — 2026-12-29
 
 ### Added

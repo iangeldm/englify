@@ -1,13 +1,21 @@
-import { Volume2 } from "lucide-preact"
+import { Square, Volume2 } from "lucide-preact"
 import { useEffect, useState } from "preact/hooks"
-import { type SpeechAccent, speakEnglish } from "@/libs/speech"
+import {
+  type SpeechAccent,
+  type SpeechState,
+  speakEnglish,
+  subscribeSpeechState
+} from "@/libs/speech"
 import { loadProgress, subscribeProgress } from "@/libs/storage"
+
+/** 0 = palabra débil, 1 = media, 2 = la que lleva el acento de la frase. */
+type Stress = 0 | 1 | 2
 
 interface DemoItem {
   id: string
   label: string
   avoid: string
-  natural: string
+  words: Array<[word: string, stress: Stress]>
   ipa: string
   es: string
   why: string
@@ -15,10 +23,33 @@ interface DemoItem {
 
 const DEMO_ITEMS: DemoItem[] = [
   {
+    id: "day",
+    label: "Día a día",
+    avoid: "I'm going to leave it for today",
+    words: [
+      ["I'm", 0],
+      ["gonna", 0],
+      ["call", 1],
+      ["it", 0],
+      ["a", 0],
+      ["day", 2]
+    ],
+    ipa: "/aɪm ˈɡʌnə kɔːl ɪt ə deɪ/",
+    es: "Voy a dejarlo por hoy",
+    why: "«Call it a day» es la expresión nativa estándar para cerrar la jornada."
+  },
+  {
     id: "work",
     label: "Trabajo",
     avoid: "I want to put myself up to date",
-    natural: "I just want to catch up",
+    words: [
+      ["I", 0],
+      ["just", 0],
+      ["want", 1],
+      ["to", 0],
+      ["catch", 1],
+      ["up", 2]
+    ],
     ipa: "/aɪ dʒʌst ˈwɒnə kætʃ ʌp/",
     es: "Solo quiero ponerme al día",
     why: "«Catch up» reemplaza al calco literal del español en reuniones y chats."
@@ -27,25 +58,29 @@ const DEMO_ITEMS: DemoItem[] = [
     id: "sense",
     label: "Reacción",
     avoid: "It has a lot of sense",
-    natural: "That makes total sense",
+    words: [
+      ["That", 0],
+      ["makes", 0],
+      ["total", 1],
+      ["sense", 2]
+    ],
     ipa: "/ðæt meɪks ˈtoʊtəl sens/",
     es: "Eso tiene todo el sentido",
     why: "En inglés el sentido se «hace» (make sense), nunca se «tiene» (have)."
   },
   {
-    id: "day",
-    label: "Día a día",
-    avoid: "I'm going to leave it for today",
-    natural: "I'm gonna call it a day",
-    ipa: "/aɪm ˈɡʌnə kɔːl ɪt ə deɪ/",
-    es: "Voy a dejarlo por hoy",
-    why: "«Call it a day» es la expresión nativa estándar para cerrar la jornada."
-  },
-  {
     id: "coffee",
     label: "Viajes",
     avoid: "Give me a coffee to take",
-    natural: "Could I get a coffee to go?",
+    words: [
+      ["Could", 0],
+      ["I", 0],
+      ["get", 0],
+      ["a", 0],
+      ["coffee", 1],
+      ["to", 0],
+      ["go?", 2]
+    ],
     ipa: "/kʊd aɪ ɡet ə ˈkɒfi tə ɡoʊ/",
     es: "¿Me das un café para llevar?",
     why: "«Could I get… to go?» suena amable y natural en cualquier cafetería."
@@ -55,90 +90,114 @@ const DEMO_ITEMS: DemoItem[] = [
 export default function LandingPhraseDemo() {
   const [activeId, setActiveId] = useState(DEMO_ITEMS[0].id)
   const [accent, setAccent] = useState<SpeechAccent>("en-US")
+  const [speech, setSpeech] = useState<SpeechState | null>(null)
 
   useEffect(() => {
     setAccent(loadProgress().preferences.accent)
-    return subscribeProgress((p) => setAccent(p.preferences.accent))
+    const offProgress = subscribeProgress((p) =>
+      setAccent(p.preferences.accent)
+    )
+    const offSpeech = subscribeSpeechState(setSpeech)
+    return () => {
+      offProgress()
+      offSpeech()
+    }
   }, [])
 
   const current =
     DEMO_ITEMS.find((item) => item.id === activeId) ?? DEMO_ITEMS[0]
+  const natural = current.words.map(([word]) => word).join(" ")
+  const sounding = speech?.status === "playing" && speech.text === natural
+  const slow = sounding && speech?.rate !== 1
 
   return (
-    <div class="study-sheet p-6 sm:p-7">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-5">
+    <div class="voice-stage">
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <div
-          role="tablist"
+          role="group"
           aria-label="Ejemplos de inglés natural"
-          class="flex flex-wrap items-center gap-1.5"
+          class="flex flex-wrap gap-1 md:gap-1.5"
         >
-          {DEMO_ITEMS.map((item) => {
-            const active = item.id === current.id
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveId(item.id)}
-                class={`rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${
-                  active
-                    ? "bg-active text-accent-strong"
-                    : "bg-raised text-muted hover:text-strong"
-                }`}
-              >
-                {item.label}
-              </button>
-            )
-          })}
+          {DEMO_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={item.id === current.id}
+              onClick={() => setActiveId(item.id)}
+              class="voice-tab"
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
+        <p class="text-[0.97rem]">Lo más grande suena más fuerte.</p>
       </div>
 
-      <div class="space-y-4">
-        <div class="rounded-xl bg-err-soft/75 px-4 py-3">
-          <p class="text-sm font-semibold text-err">No digas</p>
-          <p class="mt-1 text-[0.95rem] text-muted line-through decoration-err/55">
-            {current.avoid}
-          </p>
+      <div
+        class="voice-body"
+        aria-live="polite"
+      >
+        <p class="voice-avoid">
+          <span class="font-semibold">No digas</span> <s>{current.avoid}</s>
+        </p>
+
+        <p
+          key={current.id}
+          lang="en"
+          class="voice-phrase"
+          data-sounding={sounding ? (slow ? "slow" : "normal") : undefined}
+        >
+          <span class="sr-only">{natural}</span>
+          <span
+            aria-hidden="true"
+            class="voice-words"
+          >
+            {current.words.map(([word, stress], idx) => (
+              <span
+                key={`${word}-${idx}`}
+                class="voice-word"
+                data-stress={stress}
+                style={`--i: ${idx}`}
+              >
+                {word}
+              </span>
+            ))}
+          </span>
+        </p>
+      </div>
+
+      <div class="voice-foot">
+        <div class="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => speakEnglish(natural, { accent, rate: 1 })}
+            aria-label={
+              sounding && !slow ? "Detener" : `Escuchar la frase: ${natural}`
+            }
+            class="voice-play"
+          >
+            {sounding && !slow ? (
+              <Square class="h-6 w-6 fill-current" />
+            ) : (
+              <Volume2 class="h-7 w-7" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => speakEnglish(natural, { accent, rate: 0.75 })}
+            aria-label={`Escuchar lento: ${natural}`}
+            class="voice-tab"
+          >
+            Lento
+          </button>
         </div>
 
-        <div class="rounded-2xl border border-accent-line bg-brand-wash px-4 py-4">
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-accent-strong">Di</p>
-              <p class="mt-1 font-display text-[1.35rem] leading-snug font-semibold tracking-[-0.02em] text-strong sm:text-[1.5rem]">
-                {current.natural}
-              </p>
-              <p class="mt-1 font-mono text-xs text-accent">{current.ipa}</p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => speakEnglish(current.natural, { accent, rate: 1 })}
-              aria-label={`Escuchar: ${current.natural}`}
-              title="Escuchar pronunciación real (1.0x)"
-              class="audio-disc mt-0.5"
-            >
-              <Volume2 class="h-4 w-4" />
-            </button>
-          </div>
-
-          <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-line-soft pt-3">
-            <p class="text-sm font-medium text-body">{current.es}</p>
-            <button
-              type="button"
-              onClick={() =>
-                speakEnglish(current.natural, { accent, rate: 0.75 })
-              }
-              aria-label={`Escuchar lento: ${current.natural}`}
-              class="rounded-full bg-panel px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
-            >
-              Lento
-            </button>
-          </div>
+        <div class="min-w-0">
+          <p class="text-[1.1rem] leading-snug font-semibold">{current.es}</p>
+          <p class="mt-1 font-mono text-sm">{current.ipa}</p>
         </div>
 
-        <p class="text-sm leading-relaxed text-muted">{current.why}</p>
+        <p class="voice-why">{current.why}</p>
       </div>
     </div>
   )

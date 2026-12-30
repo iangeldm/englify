@@ -9,12 +9,10 @@ const highlights = [
 ]
 ---
 
-<section class="border-t border-line py-14 lg:py-20">
-  <div class="mx-auto grid w-full max-w-[68rem] gap-8 px-4 sm:px-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14">
-    <div>
-      <h2 class="font-display text-[clamp(1.65rem,3vw,2.15rem)] leading-tight font-semibold tracking-[-0.028em] text-strong">
-        Practica en cinco minutos
-      </h2>
+<section class="border-t border-line py-16 lg:py-28">
+  <div class="mx-auto grid w-full max-w-[76rem] gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <h2 class="landing-title">Practica en cinco minutos</h2>
       <a
         href="/dashboard"
         class="btn btn-primary btn-lg mt-6"
@@ -24,18 +22,18 @@ const highlights = [
       </a>
     </div>
 
-    <ul class="row-list">
+    <ul class="border-t border-line">
       {highlights.map((tool) => (
-        <li>
+        <li class="border-b border-line">
           <a
             href={tool.href}
-            class="row-link"
+            class="track-link"
           >
             <span class="min-w-0 flex-1">
-              <span class="row-link-title">{tool.label}</span>
-              <span class="row-link-line">{tool.line}</span>
+              <span class="track-name">{tool.label}</span>
+              <span class="mt-1 block text-muted">{tool.line}</span>
             </span>
-            <ArrowRight class="h-5 w-5 shrink-0 text-accent" />
+            <ArrowRight class="track-arrow" />
           </a>
         </li>
       ))}

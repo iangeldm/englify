@@ -44,7 +44,7 @@ Cada nivel usa un rol semántico sutil en su insignia (`.cefr-badge`): `A1` cian
 ## Architecture & Patterns
 
 - **Navegación de cuatro destinos:** `Hoy`, `Lecciones`, `Practicar` y `Diccionario`, definidos en `src/config/navigation.ts`. Barra superior en escritorio y `.tab-bar` inferior en móvil. Acento, tema y copia de seguridad viven en el menú Ajustes. Las herramientas de práctica se listan en `/dashboard/practice` y vuelven a él con `.back-link`.
-- **Portada (`/`):** comparador con audio (`LandingPhraseDemo.tsx`), método en 3 pasos, niveles A1–C2 y cinco prácticas cortas.
+- **Portada (`/`):** la frase se escribe como suena: el peso y el tamaño de cada palabra siguen su acento (`LandingPhraseDemo.tsx`, `src/styles/landing.css`). Escenario `.voice-stage` en `--brand` con tinta fija `#171326`, única superficie grande en morado sólido. Abre la página, sin texto encima; el titular y los botones van debajo. Después, el método con un ejemplo real por paso, los niveles A1–C2 en escalera y cinco prácticas cortas.
 - **Hoy (`/dashboard`):** un bloque con la siguiente lección y un solo botón; debajo, la frase del día, dos prácticas de cinco minutos y el avance por nivel.
 - **Lección (`/dashboard/modules/[slug]`):** columna de `46rem` y tres pasos (`Entender`, `Practicar`, `Recordar`). Primero los ejemplos con audio; la explicación, los errores comunes y los casos reales van en plegables `.fold`.
 - **Filas antes que tarjetas:** las listas usan `.row-list` y `.row-link` (título y una línea). Con más de cinco opciones, un selector en lugar de píldoras.

@@ -1,5 +1,5 @@
 ---
-import { ArrowRight } from "@lucide/astro"
+import { ArrowRight, Check } from "@lucide/astro"
 import LandingPhraseDemo from "@/features/landing/components/LandingPhraseDemo"
 import { STUDY_MODULES } from "@/features/modules/data"
 import { getUnifiedDictionary } from "@/libs/catalog"
@@ -9,61 +9,92 @@ const studyModulesCount = STUDY_MODULES.filter(
   (m) => m.slug !== "how-to-never-forget"
 ).length
 
-const methodSteps = [
-  { title: "Entiende", body: "Ejemplos con audio y una explicación corta." },
-  { title: "Practica", body: "Un reto a la vez, con respuesta al instante." },
-  { title: "Recuerda", body: "Guarda frases y repásalas a tiempo." }
-]
+/* Intervalos reales del repaso al responder «bien» (src/libs/srs.ts). */
+const reviewDays = ["1 día", "6 días", "15 días"]
 ---
 
-<section class="mx-auto w-full max-w-[68rem] px-4 pt-12 pb-16 sm:px-6 lg:pt-20 lg:pb-24">
-  <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
-    <div class="flex flex-col items-start">
-      <h1 class="font-display text-[clamp(2.45rem,5vw,3.95rem)] leading-[1.06] font-semibold tracking-[-0.03em] text-strong">
+<section class="mx-auto w-full max-w-[76rem] px-4 pt-4 sm:px-6 lg:pt-6">
+  <LandingPhraseDemo client:load />
+
+  <div class="mt-8 flex flex-col gap-x-12 gap-y-6 lg:mt-10 lg:flex-row lg:items-center lg:justify-between">
+    <div>
+      <h1 class="font-display text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-balance text-strong">
         Inglés que se <span class="brand-mark">escucha</span>, no que se
         memoriza.
       </h1>
-
-      <p class="mt-5 max-w-[42ch] text-[1.1rem] leading-[1.65] text-muted">
+      <p class="mt-2.5 text-[1.05rem] leading-[1.6] text-muted">
         {studyModulesCount} lecciones cortas de A1 a C2 y {dictionary.length}{" "}
         expresiones con audio. Sin cuentas ni distracciones.
       </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a
-          href="/dashboard"
-          class="btn btn-primary btn-lg"
-        >
-          <span>Empezar a estudiar</span>
-          <ArrowRight class="h-4 w-4" />
-        </a>
-        <a
-          href="/dashboard/modules"
-          class="btn btn-outline btn-lg"
-        >
-          Ver las lecciones
-        </a>
-      </div>
     </div>
 
-    <div>
-      <LandingPhraseDemo client:load />
+    <div class="flex shrink-0 flex-wrap items-center gap-3">
+      <a
+        href="/dashboard"
+        class="btn btn-primary btn-lg"
+      >
+        <span>Empezar a estudiar</span>
+        <ArrowRight class="h-4 w-4" />
+      </a>
+      <a
+        href="/dashboard/modules"
+        class="btn btn-outline btn-lg"
+      >
+        Ver las lecciones
+      </a>
     </div>
   </div>
+</section>
 
-  <div class="mt-16 border-t border-line pt-10">
-    <div class="grid gap-8 md:grid-cols-3 md:gap-10">
-      {methodSteps.map((step, idx) => (
-        <div>
-          <h2 class="flex items-center gap-2.5 font-display text-[1.3rem] font-semibold tracking-[-0.02em] text-strong">
-            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-active text-base font-semibold text-accent-strong">
-              {idx + 1}
-            </span>
-            <span>{step.title}</span>
-          </h2>
-          <p class="mt-2 text-muted">{step.body}</p>
-        </div>
-      ))}
-    </div>
-  </div>
+<section
+  aria-label="Cómo se estudia"
+  class="mx-auto w-full max-w-[76rem] px-4 py-16 sm:px-6 lg:py-28"
+>
+  <ol>
+    <li class="method-row">
+      <h2 class="method-word">Entiende</h2>
+      <p class="method-line">Ejemplos con audio y una explicación corta.</p>
+      <p
+        lang="en"
+        class="method-sample"
+      >
+        <span>
+          It depends <s class="font-normal text-err">of</s>{" "}
+          <span class="text-ok">on</span> the weather.
+        </span>
+      </p>
+    </li>
+    <li class="method-row">
+      <h2 class="method-word">Practica</h2>
+      <p class="method-line">Un reto a la vez, con respuesta al instante.</p>
+      <p
+        lang="en"
+        class="method-sample"
+      >
+        <span>I'm good</span>
+        <span class="method-pick">
+          <Check class="h-4 w-4" />
+          at
+        </span>
+        <span>math.</span>
+      </p>
+    </li>
+    <li class="method-row">
+      <h2 class="method-word">Recuerda</h2>
+      <p class="method-line">Guarda frases y repásalas a tiempo.</p>
+      <p class="method-sample gap-x-3">
+        {reviewDays.map((day, idx) => (
+          <>
+            {idx > 0 && (
+              <span
+                aria-hidden="true"
+                class="h-px flex-1 bg-[var(--accent-line)]"
+              />
+            )}
+            <span class="whitespace-nowrap">{day}</span>
+          </>
+        ))}
+      </p>
+    </li>
+  </ol>
 </section>
