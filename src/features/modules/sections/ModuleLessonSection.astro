@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, ArrowRight, Clock, FlaskConical } from "@lucide/astro"
+import { ArrowLeft, ArrowRight } from "@lucide/astro"
 import type { ModuleEntry } from "@/features/modules/types"
 import ColloquialExplorer from "@/features/labs/components/ColloquialExplorer"
 import ReductionDecoder from "@/features/labs/components/ReductionDecoder"
@@ -8,7 +8,6 @@ import TenseTimelineLab from "@/features/labs/components/TenseTimelineLab"
 import { COLLOQUIALISMS, REDUCTIONS } from "@/features/labs/data"
 import ModuleInteractive from "@/features/modules/components/ModuleInteractive"
 import { LESSON_COMPONENTS } from "@/features/modules/components/lessons"
-import { CATEGORY_LABELS, CEFR_COLOR_VAR } from "@/libs/cefr"
 
 interface Props {
   entry: ModuleEntry
@@ -19,112 +18,50 @@ interface Props {
 const { entry, prevModule, nextModule } = Astro.props
 const LessonContent = LESSON_COMPONENTS[entry.slug]
 const hasLab = entry.labType !== "none"
+
+const steps = [
+  { phase: "understand", label: "Entender" },
+  { phase: "practice", label: "Practicar" },
+  { phase: "retain", label: "Recordar" }
+]
 ---
 
 <article
   id="lesson-top"
   data-module-slug={entry.slug}
-  class="mx-auto max-w-[44rem] space-y-10"
+  class="scroll-mt-20"
 >
-  <header class="space-y-5">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <a
-        href={`/dashboard/modules?level=${entry.level}`}
-        class="inline-flex items-center gap-1.5 text-xs font-semibold text-muted transition-colors hover:text-accent"
-      >
-        <ArrowLeft class="h-3.5 w-3.5" />
-        <span>Lecciones {entry.level}</span>
-      </a>
+  <header>
+    <a
+      href={`/dashboard/modules?level=${entry.level}`}
+      class="back-link"
+    >
+      <ArrowLeft class="h-4 w-4" />
+      Lecciones {entry.level}
+    </a>
 
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <span
-          class="cefr-badge"
-          style={`--level-color: ${CEFR_COLOR_VAR[entry.level]}`}
-        >
-          {entry.level}
-        </span>
-        <span class="text-muted">{CATEGORY_LABELS[entry.category]}</span>
-        <span class="text-line-strong">·</span>
-        <span class="inline-flex items-center gap-1 font-mono text-faint">
-          <Clock class="h-3.5 w-3.5" />
-          {entry.estimatedMinutes} min
-        </span>
-        {hasLab && (
-          <>
-            <span class="text-line-strong">·</span>
-            <span class="inline-flex items-center gap-1 font-mono text-info">
-              <FlaskConical class="h-3.5 w-3.5" />
-              Lab incluido
-            </span>
-          </>
-        )}
-      </div>
-    </div>
+    <h1 class="page-title mt-3 sm:text-[2.4rem]">{entry.shortTitle}</h1>
+    <p class="page-lead">{entry.summary}</p>
 
-    <div>
-      <h1 class="font-display text-[1.95rem] leading-[1.12] font-semibold tracking-[-0.03em] text-strong sm:text-[2.4rem]">
-        {entry.title}
-      </h1>
-      <p class="mt-3 max-w-[58ch] text-[1.02rem] leading-[1.7] text-muted">
-        {entry.summary}
-      </p>
-    </div>
-
-    <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-panel p-2">
-      <div
-        role="tablist"
-        aria-label="Fases de la lección"
-        class="flex flex-wrap items-center gap-1"
-      >
+    <div
+      role="tablist"
+      aria-label="Pasos de la lección"
+      class="lesson-steps mt-7"
+    >
+      {steps.map((step, idx) => (
         <button
           type="button"
           role="tab"
-          id="tab-understand"
-          aria-controls="panel-understand"
-          data-phase-btn="understand"
-          aria-selected="true"
-          tabindex="0"
-          class="chip chip-active"
+          id={`tab-${step.phase}`}
+          aria-controls={`panel-${step.phase}`}
+          data-phase-btn={step.phase}
+          aria-selected={idx === 0 ? "true" : "false"}
+          tabindex={idx === 0 ? 0 : -1}
+          class="lesson-step"
         >
-          <span class="font-mono text-xs">1</span>
-          <span>Entender</span>
+          {idx + 1}. {step.label}
         </button>
-        <button
-          type="button"
-          role="tab"
-          id="tab-practice"
-          aria-controls="panel-practice"
-          data-phase-btn="practice"
-          aria-selected="false"
-          tabindex="-1"
-          class="chip"
-        >
-          <span class="font-mono text-xs">2</span>
-          <span>Practicar ({entry.quickDrills.length})</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="tab-retain"
-          aria-controls="panel-retain"
-          data-phase-btn="retain"
-          aria-selected="false"
-          tabindex="-1"
-          class="chip"
-        >
-          <span class="font-mono text-xs">3</span>
-          <span>Retener</span>
-        </button>
-      </div>
-
-      <button
-        type="button"
-        id="toggle-show-all"
-        aria-pressed="false"
-        class="btn btn-ghost btn-sm text-xs"
-      >
-        Ver todo
-      </button>
+      ))}
     </div>
   </header>
 
@@ -133,18 +70,11 @@ const hasLab = entry.labType !== "none"
     role="tabpanel"
     aria-labelledby="tab-understand"
     data-lesson-phase="understand"
-    class="space-y-12"
+    class="mt-9 grid grid-cols-1 gap-9"
   >
-    <section
-      aria-label="La regla esencial"
-      class="study-sheet p-6 sm:p-9"
-    >
-      <div class="englify-prose">{LessonContent && <LessonContent />}</div>
-    </section>
-
     <ModuleInteractive
       client:load
-      section="understand"
+      section="examples"
       slug={entry.slug}
       level={entry.level}
       shortTitle={entry.shortTitle}
@@ -155,6 +85,29 @@ const hasLab = entry.labType !== "none"
       neverForget={entry.neverForget}
       dailyPractice={entry.dailyPractice}
     />
+
+    <div>
+      <div
+        id="lesson-prose"
+        class="englify-prose border-t border-line"
+      >
+        {LessonContent && <LessonContent />}
+      </div>
+
+      <ModuleInteractive
+        client:load
+        section="details"
+        slug={entry.slug}
+        level={entry.level}
+        shortTitle={entry.shortTitle}
+        realHooks={entry.realHooks}
+        spanishTraps={entry.spanishTraps}
+        useCases={entry.useCases}
+        quickDrills={entry.quickDrills}
+        neverForget={entry.neverForget}
+        dailyPractice={entry.dailyPractice}
+      />
+    </div>
   </div>
 
   <div
@@ -162,52 +115,8 @@ const hasLab = entry.labType !== "none"
     role="tabpanel"
     aria-labelledby="tab-practice"
     data-lesson-phase="practice"
-    class="hidden space-y-10"
+    class="mt-9 hidden grid-cols-1 gap-9 [&:not(.hidden)]:grid"
   >
-    {hasLab && (
-      <section aria-label="Laboratorio interactivo">
-        {entry.labType === "prepositions-3d" && (
-          <SpatialSandbox3D
-            client:visible
-            initialMode="preposition"
-            compact={true}
-          />
-        )}
-
-        {entry.labType === "particles-3d" && (
-          <SpatialSandbox3D
-            client:visible
-            initialMode="particle"
-            compact={true}
-          />
-        )}
-
-        {entry.labType === "tense-timeline" && (
-          <TenseTimelineLab
-            client:visible
-            preset={entry.labPreset}
-          />
-        )}
-
-        {entry.labType === "reduction-morph" && (
-          <ReductionDecoder
-            client:visible
-            items={REDUCTIONS}
-            compact={true}
-          />
-        )}
-
-        {entry.labType === "register-compare" && (
-          <ColloquialExplorer
-            client:visible
-            items={COLLOQUIALISMS}
-            compact={true}
-            initialSituation={entry.labPreset ?? "daily"}
-          />
-        )}
-      </section>
-    )}
-
     <ModuleInteractive
       client:load
       section="practice"
@@ -221,6 +130,53 @@ const hasLab = entry.labType !== "none"
       neverForget={entry.neverForget}
       dailyPractice={entry.dailyPractice}
     />
+
+    {hasLab && (
+      <details class="fold border-t border-line">
+        <summary>Laboratorio interactivo</summary>
+        <div class="fold-body">
+          {entry.labType === "prepositions-3d" && (
+            <SpatialSandbox3D
+              client:visible
+              initialMode="preposition"
+              compact={true}
+            />
+          )}
+
+          {entry.labType === "particles-3d" && (
+            <SpatialSandbox3D
+              client:visible
+              initialMode="particle"
+              compact={true}
+            />
+          )}
+
+          {entry.labType === "tense-timeline" && (
+            <TenseTimelineLab
+              client:visible
+              preset={entry.labPreset}
+            />
+          )}
+
+          {entry.labType === "reduction-morph" && (
+            <ReductionDecoder
+              client:visible
+              items={REDUCTIONS}
+              compact={true}
+            />
+          )}
+
+          {entry.labType === "register-compare" && (
+            <ColloquialExplorer
+              client:visible
+              items={COLLOQUIALISMS}
+              compact={true}
+              initialSituation={entry.labPreset ?? "daily"}
+            />
+          )}
+        </div>
+      </details>
+    )}
   </div>
 
   <div
@@ -228,11 +184,14 @@ const hasLab = entry.labType !== "none"
     role="tabpanel"
     aria-labelledby="tab-retain"
     data-lesson-phase="retain"
-    class="hidden space-y-10"
+    class="mt-9 hidden"
   >
     <ModuleInteractive
       client:load
       section="retain"
+      nextHref={
+        nextModule ? `/dashboard/modules/${nextModule.slug}` : undefined
+      }
       slug={entry.slug}
       level={entry.level}
       shortTitle={entry.shortTitle}
@@ -246,51 +205,66 @@ const hasLab = entry.labType !== "none"
   </div>
 
   <nav
-    aria-label="Navegación entre módulos"
-    class="grid gap-3 border-t border-line pt-8 sm:grid-cols-2"
+    aria-label="Otras lecciones"
+    class="mt-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line pt-5"
   >
     {prevModule ? (
       <a
         href={`/dashboard/modules/${prevModule.slug}`}
-        class="group flex flex-col justify-between rounded-2xl border border-line bg-panel px-5 py-4 transition-colors hover:border-brand"
+        class="back-link"
       >
-        <span class="inline-flex items-center gap-1.5 font-mono text-xs text-faint">
-          <ArrowLeft class="h-3.5 w-3.5" />
-          Anterior
-        </span>
-        <span class="mt-1.5 text-sm font-semibold text-strong group-hover:text-accent">
-          <span
-            class="mr-1.5 font-mono text-xs"
-            style={`color: ${CEFR_COLOR_VAR[prevModule.level]}`}
-          >
-            {prevModule.level}
-          </span>
-          {prevModule.shortTitle}
-        </span>
+        <ArrowLeft class="h-4 w-4" />
+        {prevModule.shortTitle}
       </a>
     ) : (
-      <div />
+      <span />
     )}
+
+    <button
+      type="button"
+      id="toggle-show-all"
+      aria-pressed="false"
+      class="back-link order-last w-full justify-center sm:order-none sm:w-auto"
+    >
+      Ver todo junto
+    </button>
 
     {nextModule && (
       <a
         href={`/dashboard/modules/${nextModule.slug}`}
-        class="group flex flex-col justify-between rounded-2xl bg-brand px-5 py-4 text-right text-brand-ink transition-colors hover:bg-brand-hover"
+        class="back-link"
       >
-        <span class="inline-flex items-center justify-end gap-1.5 font-mono text-xs font-semibold text-brand-ink/90">
-          Siguiente lección
-          <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-        </span>
-        <span class="mt-1.5 text-sm font-semibold text-brand-ink">
-          <span class="mr-1.5 font-mono text-xs">{nextModule.level}</span>
-          {nextModule.shortTitle}
-        </span>
+        {nextModule.shortTitle}
+        <ArrowRight class="h-4 w-4" />
       </a>
     )}
   </nav>
 </article>
 
 <script is:inline>
+  // Cada apartado de la explicación se pliega; el primero queda abierto.
+  ;(() => {
+    const prose = document.getElementById("lesson-prose")
+    if (!prose) return
+    Array.from(prose.querySelectorAll(":scope > h2")).forEach((h2, idx) => {
+      const details = document.createElement("details")
+      details.className = "fold"
+      details.open = idx === 0
+      const summary = document.createElement("summary")
+      summary.id = h2.id
+      summary.append(...h2.childNodes)
+      const body = document.createElement("div")
+      body.className = "fold-body"
+      let node = h2.nextSibling
+      while (node && node.nodeName !== "H2") {
+        const following = node.nextSibling
+        body.append(node)
+        node = following
+      }
+      details.append(summary, body)
+      h2.replaceWith(details)
+    })
+  })()
   ;(() => {
     const article = document.getElementById("lesson-top")
     const slug = article?.getAttribute("data-module-slug") || "default"
@@ -316,13 +290,11 @@ const hasLab = entry.labType !== "none"
           "tabindex",
           active || (isAll && val === "understand") ? "0" : "-1"
         )
-        btn.classList.toggle("chip-active", active)
       })
 
       if (showAllBtn) {
         showAllBtn.setAttribute("aria-pressed", isAll ? "true" : "false")
-        showAllBtn.classList.toggle("text-accent", isAll)
-        showAllBtn.classList.toggle("font-semibold", isAll)
+        showAllBtn.textContent = isAll ? "Ver por pasos" : "Ver todo junto"
       }
 
       panels.forEach((panel) => {
@@ -341,6 +313,12 @@ const hasLab = entry.labType !== "none"
         } catch {
           // ignore
         }
+      }
+
+      if (isAll) {
+        article
+          ?.querySelectorAll("details.fold")
+          .forEach((el) => (el.open = true))
       }
 
       if (scrollTop) {

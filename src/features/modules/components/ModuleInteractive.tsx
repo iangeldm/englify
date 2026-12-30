@@ -1,12 +1,8 @@
 import gsap from "gsap"
 import {
-  AlertTriangle,
   ArrowRight,
   Bookmark,
   BookmarkCheck,
-  Brain,
-  Briefcase,
-  CalendarCheck,
   Check,
   CheckCircle2,
   Lightbulb,
@@ -14,8 +10,9 @@ import {
   Volume2,
   XCircle
 } from "lucide-preact"
-import { useEffect, useRef, useState } from "preact/hooks"
+import { useEffect, useMemo, useRef, useState } from "preact/hooks"
 import type { CefrLevel } from "@/libs/cefr"
+import { stableShuffle } from "@/libs/shuffle"
 import { type SpeechAccent, speakEnglish } from "@/libs/speech"
 import {
   getTodayCompletedHabits,
@@ -76,7 +73,9 @@ export interface ModuleInteractiveProps {
       frequency: string
     }>
   }
-  section: "understand" | "practice" | "retain"
+  /** Lección siguiente, para ofrecerla al terminar. */
+  nextHref?: string
+  section: "examples" | "details" | "practice" | "retain"
 }
 
 function goToPhase(phase: "understand" | "practice" | "retain") {
@@ -91,12 +90,17 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
   const [doneHabits, setDoneHabits] = useState<string[]>([])
   const [savedCards, setSavedCards] = useState<Record<string, boolean>>({})
 
-  const hasTraps = props.spanishTraps.length > 0
-  const hasUseCases = (props.useCases?.length ?? 0) > 0
-  const [detailTab, setDetailTab] = useState<"traps" | "cases">(
-    hasTraps ? "traps" : "cases"
-  )
+  const useCases = props.useCases ?? []
 
+  // En los datos la respuesta suele ir primero: se mezcla siempre igual por reto.
+  const drills = useMemo(
+    () =>
+      props.quickDrills.map((d) => ({
+        ...d,
+        options: d.options && stableShuffle(d.options, d.id)
+      })),
+    [props.quickDrills]
+  )
   const [drillIdx, setDrillIdx] = useState(0)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [orderSelected, setOrderSelected] = useState<Record<string, string[]>>(
@@ -169,7 +173,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
       const tag = (e.target as HTMLElement | null)?.tagName
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
 
-      const drill = props.quickDrills[drillIdx]
+      const drill = drills[drillIdx]
       if (!drill) return
       const chosen = answers[drill.id]
 
@@ -186,7 +190,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
         }
       } else if (chosen && e.key === "Enter" && tag !== "BUTTON") {
         e.preventDefault()
-        if (drillIdx + 1 < props.quickDrills.length) {
+        if (drillIdx + 1 < drills.length) {
           setDrillIdx((i) => i + 1)
         } else {
           goToPhase("retain")
@@ -195,7 +199,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [props.section, props.quickDrills, drillIdx, answers])
+  }, [props.section, drills, drillIdx, answers])
 
   const revealCard = (index: number) => {
     setRevealedRecall((prev) => ({ ...prev, [index]: !prev[index] }))
@@ -225,208 +229,149 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
   }
 
   /* --------------------------------------------------- FASE 1: ENTENDER */
-  if (props.section === "understand") {
+  if (props.section === "examples") {
     return (
-      <div class="space-y-12">
-        <section aria-label="Ejemplos reales con audio">
-          <div class="section-head">
-            <h2 class="section-head-title">Escúchalo en inglés real</h2>
-            <span class="section-head-rule" />
-            <span class="section-head-meta">
-              Audio {accent === "en-US" ? "US" : "UK"}
-            </span>
-          </div>
-
-          <div class="strip-list">
-            {props.realHooks.map((hook, idx) => (
-              <div
-                key={idx}
-                class="strip-row flex items-start gap-4"
+      <section aria-label="Ejemplos con audio">
+        <ul class="study-sheet divide-y divide-line-soft px-5 sm:px-7">
+          {props.realHooks.map((hook) => (
+            <li
+              key={hook.en}
+              class="flex items-start gap-4 py-5"
+            >
+              <button
+                type="button"
+                onClick={() => speakEnglish(hook.en, { accent, rate: 1 })}
+                aria-label={`Escuchar: ${hook.en}`}
+                class="audio-disc h-11 w-11"
               >
-                <button
-                  type="button"
-                  onClick={() => speakEnglish(hook.en, { accent, rate: 1 })}
-                  aria-label={`Escuchar: ${hook.en}`}
-                  title="Escuchar en inglés (1.0x)"
-                  class="audio-disc mt-0.5"
+                <Volume2 class="h-5 w-5" />
+              </button>
+              <div class="min-w-0 flex-1">
+                <p
+                  lang="en"
+                  class="text-[1.15rem] leading-snug font-semibold text-strong"
                 >
-                  <Volume2 class="h-4 w-4" />
-                </button>
+                  {hook.en}
+                </p>
+                <p class="mt-1 text-muted">{hook.es}</p>
+                {hook.note && (
+                  <p class="mt-1.5 text-sm text-accent">{hook.note}</p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => speakEnglish(hook.en, { accent, rate: 0.75 })}
+                aria-label={`Escuchar lento: ${hook.en}`}
+                class="btn btn-ghost btn-sm shrink-0"
+              >
+                Lento
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-baseline gap-2">
-                    <p class="text-[1.06rem] leading-snug font-semibold text-strong">
-                      {hook.en}
-                    </p>
-                    <span class="rounded-full bg-brand-wash px-2.5 py-0.5 font-mono text-xs font-medium text-accent-strong">
-                      {hook.highlight}
+  if (props.section === "details") {
+    return (
+      <div>
+        {props.spanishTraps.length > 0 && (
+          <details class="fold">
+            <summary>Errores comunes</summary>
+            <ul class="fold-body space-y-7">
+              {props.spanishTraps.map((trap) => (
+                <li key={trap.wrong}>
+                  <p class="flex items-start gap-2.5 text-muted">
+                    <XCircle
+                      aria-label="Evita"
+                      class="mt-1 h-5 w-5 shrink-0 text-err"
+                    />
+                    <span class="line-through decoration-err/60">
+                      {trap.wrong}
                     </span>
-                  </div>
-                  <p class="mt-1 text-[0.9rem] text-muted">{hook.es}</p>
-                  {hook.note && (
-                    <p class="mt-1.5 text-xs leading-relaxed text-faint">
-                      {hook.note}
-                    </p>
-                  )}
-                </div>
+                  </p>
+                  <p class="mt-1 flex items-start gap-2.5 text-[1.08rem] font-semibold text-strong">
+                    <CheckCircle2
+                      aria-label="Di"
+                      class="mt-1 h-5 w-5 shrink-0 text-ok"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => speakEnglish(trap.right, { accent })}
+                      aria-label={`Escuchar: ${trap.right}`}
+                      class="inline-flex items-start gap-2 text-left hover:text-accent"
+                    >
+                      {trap.right}
+                      <Volume2 class="mt-1 h-4.5 w-4.5 shrink-0 text-accent" />
+                    </button>
+                  </p>
+                  <p class="mt-1 max-w-[60ch] pl-[1.9rem] text-muted">
+                    {trap.why}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
 
-                <button
-                  type="button"
-                  onClick={() => speakEnglish(hook.en, { accent, rate: 0.75 })}
-                  aria-label={`Escuchar lento: ${hook.en}`}
-                  title="Escuchar lento (0.75x)"
-                  class="btn btn-ghost btn-sm shrink-0 font-mono text-xs"
+        {useCases.length > 0 && (
+          <details class="fold">
+            <summary>En la vida real</summary>
+            <ul class="fold-body space-y-7">
+              {useCases.map((uc) => (
+                <li
+                  key={uc.en}
+                  class="flex items-start gap-4"
                 >
-                  0.75x
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {(hasTraps || hasUseCases) && (
-          <section aria-label="Trampas y casos reales">
-            <div class="mb-5 flex flex-wrap items-center gap-2">
-              {hasTraps && (
-                <button
-                  type="button"
-                  aria-pressed={detailTab === "traps"}
-                  onClick={() => setDetailTab("traps")}
-                  class={`chip ${detailTab === "traps" ? "chip-active" : ""}`}
-                >
-                  <AlertTriangle
-                    class={`h-3.5 w-3.5 ${detailTab === "traps" ? "text-brand-ink" : "text-warn"}`}
-                  />
-                  <span>Trampas del español ({props.spanishTraps.length})</span>
-                </button>
-              )}
-              {hasUseCases && (
-                <button
-                  type="button"
-                  aria-pressed={detailTab === "cases"}
-                  onClick={() => setDetailTab("cases")}
-                  class={`chip ${detailTab === "cases" ? "chip-active" : ""}`}
-                >
-                  <Briefcase
-                    class={`h-3.5 w-3.5 ${detailTab === "cases" ? "text-brand-ink" : "text-info"}`}
-                  />
-                  <span>Casos de uso reales ({props.useCases!.length})</span>
-                </button>
-              )}
-            </div>
-
-            {detailTab === "traps" && hasTraps && (
-              <div class="strip-list">
-                {props.spanishTraps.map((trap, i) => (
-                  <div
-                    key={i}
-                    class="strip-row space-y-2.5"
+                  <button
+                    type="button"
+                    onClick={() => speakEnglish(uc.en, { accent })}
+                    aria-label={`Escuchar: ${uc.en}`}
+                    class="audio-disc"
                   >
-                    <div class="grid gap-2.5 sm:grid-cols-2">
-                      <div class="rounded-xl bg-err-soft/75 px-3.5 py-2.5">
-                        <span class="block font-mono text-[11px] font-semibold text-err">
-                          Evita
-                        </span>
-                        <span class="mt-0.5 block text-[0.94rem] text-muted line-through decoration-err/55">
-                          {trap.wrong}
-                        </span>
-                      </div>
-
-                      <div class="flex items-center justify-between gap-2 rounded-xl bg-ok-soft/80 px-3.5 py-2.5">
-                        <div class="min-w-0">
-                          <span class="block font-mono text-[11px] font-semibold text-ok">
-                            Di natural
-                          </span>
-                          <span class="mt-0.5 block text-[0.95rem] font-semibold text-strong">
-                            {trap.right}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => speakEnglish(trap.right, { accent })}
-                          aria-label={`Escuchar forma correcta: ${trap.right}`}
-                          class="audio-disc h-9 w-9"
-                        >
-                          <Volume2 class="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                    <p class="max-w-[62ch] text-[0.86rem] leading-relaxed text-muted">
-                      {trap.why}
+                    <Volume2 class="h-4.5 w-4.5" />
+                  </button>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-accent">
+                      {uc.situation}
                     </p>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {detailTab === "cases" && hasUseCases && (
-              <div class="strip-list">
-                {props.useCases!.map((uc, idx) => (
-                  <div
-                    key={idx}
-                    class="strip-row space-y-2.5"
-                  >
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="rounded-full bg-active px-2.5 py-0.5 text-xs font-semibold text-accent-strong">
-                        {uc.situation}
-                      </span>
-                      <span class="text-xs text-faint">{uc.context}</span>
-                    </div>
-
-                    <div class="voice-quote flex items-start justify-between gap-3">
-                      <div>
-                        <p class="font-semibold text-strong">
-                          &ldquo;{uc.en}&rdquo;
-                        </p>
-                        <p class="mt-1 text-[0.88rem] text-muted">{uc.es}</p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => speakEnglish(uc.en, { accent })}
-                        aria-label={`Escuchar caso de uso: ${uc.en}`}
-                        class="audio-disc h-9 w-9"
-                      >
-                        <Volume2 class="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-
-                    <p class="text-xs leading-relaxed text-muted">
-                      <strong class="font-semibold text-strong">Clave: </strong>
+                    <p
+                      lang="en"
+                      class="text-[1.08rem] leading-snug font-semibold text-strong"
+                    >
+                      {uc.en}
+                    </p>
+                    <p class="mt-1 text-muted">{uc.es}</p>
+                    <p class="mt-1.5 max-w-[60ch] text-sm text-body">
                       {uc.takeaway}
                     </p>
                   </div>
-                ))}
-              </div>
-            )}
-          </section>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
 
-        <div
+        <button
+          type="button"
           data-phase-jump
-          class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6"
+          onClick={() => goToPhase("practice")}
+          class="btn btn-primary btn-lg mt-8 w-full sm:w-auto"
         >
-          <p class="text-sm text-muted">
-            ¿Claro el patrón? Ponlo a prueba en un minuto.
-          </p>
-          <button
-            type="button"
-            onClick={() => goToPhase("practice")}
-            class="btn btn-primary"
-          >
-            <span>2 · Ir a practicar</span>
-            <ArrowRight class="h-4 w-4" />
-          </button>
-        </div>
+          Ir a practicar
+          <ArrowRight class="h-5 w-5" />
+        </button>
       </div>
     )
   }
 
   /* --------------------------------------------------- FASE 2: PRACTICAR */
   if (props.section === "practice") {
-    const totalDrills = props.quickDrills.length
-    const drill = props.quickDrills[drillIdx] ?? props.quickDrills[0]
+    const totalDrills = drills.length
+    const drill = drills[drillIdx] ?? drills[0]
     const answeredCount = Object.keys(answers).length
-    const correctDrills = props.quickDrills.filter(
+    const correctDrills = drills.filter(
       (d) => answers[d.id] === d.answer
     ).length
     const chosen = drill ? answers[drill.id] : undefined
@@ -440,62 +385,49 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
         class="space-y-5"
       >
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="font-display text-xl font-semibold text-strong">
-              Práctica inmediata
-            </h2>
-            <p class="text-xs text-muted">
-              Un reto a la vez · Atajos <kbd class="kbd">1–4</kbd> y{" "}
-              <kbd class="kbd">Enter</kbd>.
-            </p>
+          <div class="flex items-center gap-1.5">
+            {drills.map((d, idx) => {
+              const ans = answers[d.id]
+              const ok = ans === d.answer
+              const isCurrent = idx === drillIdx
+              let cls =
+                "border-line bg-panel text-muted hover:border-line-strong hover:text-strong"
+              if (ans) {
+                cls = ok
+                  ? "border-ok-line bg-ok-soft text-ok"
+                  : "border-err-line bg-err-soft text-err"
+              }
+              if (isCurrent) {
+                cls = "border-brand bg-active text-accent-strong"
+              }
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  aria-label={`Ir al reto ${idx + 1}`}
+                  aria-current={isCurrent ? "step" : undefined}
+                  onClick={() => setDrillIdx(idx)}
+                  class={`flex h-10 w-10 items-center justify-center rounded-full border text-sm font-semibold transition-colors ${cls}`}
+                >
+                  {idx + 1}
+                </button>
+              )
+            })}
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              aria-expanded={showRuleHint}
-              onClick={() => setShowRuleHint((v) => !v)}
-              class="btn btn-ghost btn-sm text-xs"
-            >
-              <Lightbulb class="h-3.5 w-3.5 text-warn" />
-              {showRuleHint ? "Ocultar regla" : "Ver regla clave"}
-            </button>
-
-            <div class="flex items-center gap-1.5">
-              {props.quickDrills.map((d, idx) => {
-                const ans = answers[d.id]
-                const ok = ans === d.answer
-                const isCurrent = idx === drillIdx
-                let cls =
-                  "border-line bg-panel text-muted hover:border-line-strong hover:text-strong"
-                if (ans) {
-                  cls = ok
-                    ? "border-ok-line bg-ok-soft text-ok"
-                    : "border-err-line bg-err-soft text-err"
-                }
-                if (isCurrent) {
-                  cls =
-                    "border-transparent bg-brand text-brand-ink font-semibold"
-                }
-                return (
-                  <button
-                    key={d.id}
-                    type="button"
-                    aria-label={`Ir al reto ${idx + 1}`}
-                    aria-current={isCurrent ? "step" : undefined}
-                    onClick={() => setDrillIdx(idx)}
-                    class={`flex h-9 w-9 items-center justify-center rounded-full border font-mono text-xs transition-colors ${cls}`}
-                  >
-                    {idx + 1}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
+          <button
+            type="button"
+            aria-expanded={showRuleHint}
+            onClick={() => setShowRuleHint((v) => !v)}
+            class="btn btn-ghost btn-sm"
+          >
+            <Lightbulb class="h-4.5 w-4.5" />
+            {showRuleHint ? "Ocultar pista" : "Pista"}
+          </button>
         </div>
 
         {showRuleHint && (
-          <div class="callout-note p-4 text-xs leading-relaxed text-body">
+          <div class="callout-note p-4 text-body">
             <strong class="font-semibold text-accent-strong">
               {props.neverForget.mnemonicTitle}:{" "}
             </strong>
@@ -503,31 +435,12 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
           </div>
         )}
 
-        <div class="h-2 w-full overflow-hidden rounded-full bg-raised">
-          <div
-            class="h-full rounded-full bg-brand transition-all duration-300"
-            style={{
-              width: `${Math.round((answeredCount / Math.max(totalDrills, 1)) * 100)}%`
-            }}
-          />
-        </div>
-
         {drill && (
           <div
             ref={drillCardRef}
             class="study-sheet space-y-5 p-6 sm:p-8"
           >
-            <div class="flex items-center justify-between font-mono text-xs text-faint">
-              <span>
-                Reto {String(drillIdx + 1).padStart(2, "0")} /{" "}
-                {String(totalDrills).padStart(2, "0")}
-              </span>
-              <span>
-                Aciertos: <strong class="text-strong">{correctDrills}</strong>
-              </span>
-            </div>
-
-            <p class="font-display text-[1.2rem] leading-snug font-semibold text-strong">
+            <p class="font-display text-[1.35rem] leading-snug font-semibold text-strong">
               {drill.prompt}
             </p>
 
@@ -645,7 +558,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                       onClick={() =>
                         setAnswers((prev) => ({ ...prev, [drill.id]: opt }))
                       }
-                      class={`flex items-center gap-2.5 rounded-xl border px-4 py-3.5 text-left text-[0.94rem] font-medium transition-colors ${cls}`}
+                      class={`flex min-h-13 items-center gap-2.5 rounded-xl border px-4 py-3 text-left font-medium transition-colors ${cls}`}
                     >
                       <kbd class="kbd hidden sm:inline-flex">{optIdx + 1}</kbd>
                       <span>{opt}</span>
@@ -691,16 +604,16 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                 onClick={() => setDrillIdx((i) => Math.max(0, i - 1))}
                 class="btn btn-ghost btn-sm"
               >
-                ← Anterior
+                Anterior
               </button>
 
               {drillIdx + 1 < totalDrills ? (
                 <button
                   type="button"
                   onClick={() => setDrillIdx((i) => i + 1)}
-                  class={`btn btn-sm ${chosen ? "btn-primary" : "btn-outline"}`}
+                  class={`btn ${chosen ? "btn-primary" : "btn-outline"}`}
                 >
-                  <span>Siguiente reto</span>
+                  <span>Siguiente</span>
                   <ArrowRight class="h-3.5 w-3.5" />
                 </button>
               ) : (
@@ -708,12 +621,12 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
                   type="button"
                   data-phase-jump
                   onClick={() => goToPhase("retain")}
-                  class="btn btn-primary btn-sm"
+                  class="btn btn-primary"
                 >
                   <span>
                     {allDone
-                      ? `3 · Fijar en memoria (${correctDrills}/${totalDrills})`
-                      : "3 · Ir a retener"}
+                      ? `Ir a recordar (${correctDrills} de ${totalDrills} bien)`
+                      : "Ir a recordar"}
                   </span>
                   <ArrowRight class="h-3.5 w-3.5" />
                 </button>
@@ -734,166 +647,149 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
   return (
     <div
       ref={recallRef}
-      class="space-y-12"
+      class="space-y-9"
     >
-      <section aria-label="Cómo nunca olvidarlo">
-        <div class="section-head">
-          <h2 class="section-head-title flex items-center gap-2">
-            <Brain class="h-4 w-4 text-accent" />
-            Cómo nunca olvidarlo
-          </h2>
-          <span class="section-head-rule" />
-          <button
-            type="button"
-            aria-pressed={allRecallSaved}
-            onClick={sendRecallToSrs}
-            class={`btn btn-sm ${
-              allRecallSaved ? "btn-secondary" : "btn-primary"
-            }`}
-          >
-            {allRecallSaved ? (
-              <BookmarkCheck class="h-3.5 w-3.5 text-ok" />
-            ) : (
-              <Bookmark class="h-3.5 w-3.5" />
-            )}
-            {allRecallSaved
-              ? "En tu mazo SRS"
-              : `Enviar ${recallCount} tarjetas a SRS`}
-          </button>
-        </div>
-
-        <div class="callout-note space-y-2.5 p-6">
-          <p class="font-display text-[1.12rem] font-semibold text-strong">
-            {props.neverForget.mnemonicTitle}
-          </p>
-          <p class="text-[0.95rem] leading-[1.74] text-body">
-            {props.neverForget.mnemonicRule}
-          </p>
-          <p class="pt-1 text-[0.9rem] text-muted">
-            <strong class="font-semibold text-accent-strong">
-              Ancla mental:{" "}
-            </strong>
-            {props.neverForget.visualAnchor}
-          </p>
-        </div>
-
-        <div class="mt-7">
-          <p class="mb-2 text-xs font-medium text-muted">
-            Responde en voz alta antes de tocar para revelar:
-          </p>
-          <div class="strip-list">
-            {props.neverForget.recallCards.map((card, i) => {
-              const open = Boolean(revealedRecall[i])
-              return (
-                <div
-                  key={i}
-                  data-recall={i}
-                  class="strip-row"
-                >
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    onClick={() => revealCard(i)}
-                    class="flex w-full items-start justify-between gap-4 rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-panel"
-                  >
-                    <div class="min-w-0 flex-1">
-                      <p class="text-[0.96rem] font-semibold text-strong">
-                        {card.front}
-                      </p>
-                      {open && (
-                        <p class="mt-2 text-[0.92rem] leading-relaxed font-medium text-ok">
-                          {card.back}
-                        </p>
-                      )}
-                    </div>
-                    <span class="shrink-0 font-mono text-xs font-medium text-accent">
-                      {open ? "Ocultar" : "Revelar →"}
-                    </span>
-                  </button>
-                </div>
-              )
-            })}
-          </div>
-        </div>
+      <section
+        aria-label="El truco"
+        class="rounded-[var(--radius-xl)] bg-active p-6 sm:p-8"
+      >
+        <h2 class="font-display text-[1.6rem] leading-tight font-semibold tracking-[-0.025em] text-strong">
+          {props.neverForget.mnemonicTitle}
+        </h2>
+        <p class="mt-3 max-w-[60ch] text-body">
+          {props.neverForget.mnemonicRule}
+        </p>
+        <p class="mt-3 max-w-[60ch] text-sm text-accent-strong">
+          <strong class="font-semibold">Imagínalo: </strong>
+          {props.neverForget.visualAnchor}
+        </p>
       </section>
 
-      <section aria-label="Rutina diaria">
-        <div class="section-head">
-          <h2 class="section-head-title flex items-center gap-2">
-            <CalendarCheck class="h-4 w-4 text-ok" />
-            Rutina diaria
-          </h2>
-          <span class="section-head-rule" />
-          <span class="section-head-meta">{props.dailyPractice.duration}</span>
-        </div>
-
-        <ul class="strip-list">
-          {props.dailyPractice.habits.map((habit) => {
-            const checked = doneHabits.includes(habit.id)
+      <section aria-label="Tarjetas de repaso">
+        <h2 class="section-title mb-3">Responde en voz alta</h2>
+        <ul class="row-list">
+          {props.neverForget.recallCards.map((card, i) => {
+            const open = Boolean(revealedRecall[i])
             return (
               <li
-                key={habit.id}
-                class="strip-row"
+                key={card.front}
+                data-recall={i}
               >
                 <button
                   type="button"
-                  aria-pressed={checked}
-                  onClick={() => toggleDailyHabit(habit.id)}
-                  class="flex w-full items-start gap-3.5 rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-panel"
+                  aria-expanded={open}
+                  onClick={() => revealCard(i)}
+                  class="row-link"
                 >
-                  <span
-                    class={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                      checked
-                        ? "border-transparent bg-brand text-brand-ink"
-                        : "border-control-border bg-panel"
-                    }`}
-                  >
-                    {checked && <Check class="h-3.5 w-3.5" />}
+                  <span class="min-w-0 flex-1">
+                    <span class="row-link-title">{card.front}</span>
+                    {open && (
+                      <span class="mt-1 block font-semibold text-ok">
+                        {card.back}
+                      </span>
+                    )}
                   </span>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        class={`text-[0.95rem] font-semibold ${
-                          checked ? "text-accent-strong" : "text-strong"
-                        }`}
-                      >
-                        {habit.title}
-                      </span>
-                      <span class="font-mono text-xs text-faint">
-                        {habit.frequency}
-                      </span>
-                    </div>
-                    <p class="mt-0.5 text-[0.88rem] leading-relaxed text-muted">
-                      {habit.action}
-                    </p>
-                  </div>
+                  <span class="shrink-0 text-sm font-semibold text-accent">
+                    {open ? "Ocultar" : "Ver"}
+                  </span>
                 </button>
               </li>
             )
           })}
         </ul>
-
-        <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-          <p class="text-sm text-muted">
-            Marca esta lección al completar los retos y el patrón.
-          </p>
-          <button
-            type="button"
-            aria-pressed={completedModule}
-            onClick={() => toggleModuleCompleted(props.slug)}
-            class={`btn ${
-              completedModule
-                ? "callout-ok font-semibold text-ok"
-                : "btn-primary"
-            }`}
-          >
-            <CheckCircle2 class="h-4 w-4" />
-            {completedModule
-              ? "Lección completada"
-              : "Marcar lección como completada"}
-          </button>
-        </div>
+        <button
+          type="button"
+          disabled={allRecallSaved}
+          onClick={sendRecallToSrs}
+          class="btn btn-outline mt-4"
+        >
+          {allRecallSaved ? (
+            <BookmarkCheck class="h-4.5 w-4.5" />
+          ) : (
+            <Bookmark class="h-4.5 w-4.5" />
+          )}
+          {allRecallSaved
+            ? "Guardadas en tus tarjetas"
+            : `Guardar estas ${recallCount} tarjetas`}
+        </button>
       </section>
+
+      <details class="fold border-t border-line">
+        <summary>Rutina para esta semana</summary>
+        <ul class="fold-body space-y-1">
+          {props.dailyPractice.habits.map((habit) => {
+            const checked = doneHabits.includes(habit.id)
+            return (
+              <li key={habit.id}>
+                <button
+                  type="button"
+                  aria-pressed={checked}
+                  onClick={() => toggleDailyHabit(habit.id)}
+                  class="flex w-full items-start gap-3.5 rounded-xl p-3 text-left transition-colors hover:bg-raised"
+                >
+                  <span
+                    class={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                      checked
+                        ? "bg-ok-soft text-ok"
+                        : "border-2 border-control-border"
+                    }`}
+                  >
+                    {checked && (
+                      <Check
+                        class="h-4 w-4"
+                        strokeWidth={3}
+                      />
+                    )}
+                  </span>
+                  <span class="min-w-0">
+                    <span class="row-link-title">{habit.title}</span>
+                    <span class="row-link-line">{habit.action}</span>
+                    <span class="mt-0.5 block text-sm text-accent">
+                      {habit.frequency}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </details>
+
+      {completedModule ? (
+        <div class="callout-ok flex flex-wrap items-center justify-between gap-4 p-5">
+          <p class="flex items-center gap-2 text-lg font-semibold text-strong">
+            <CheckCircle2 class="h-6 w-6 text-ok" />
+            Lección completada
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => toggleModuleCompleted(props.slug)}
+              class="btn btn-ghost"
+            >
+              Deshacer
+            </button>
+            {props.nextHref && (
+              <a
+                href={props.nextHref}
+                class="btn btn-primary"
+              >
+                Siguiente lección
+                <ArrowRight class="h-5 w-5" />
+              </a>
+            )}
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => toggleModuleCompleted(props.slug)}
+          class="btn btn-primary btn-lg w-full sm:w-auto"
+        >
+          <Check class="h-5 w-5" />
+          Terminar lección
+        </button>
+      )}
     </div>
   )
 }
