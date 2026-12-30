@@ -189,6 +189,98 @@ export const PHRASE_GROUPS: PhraseGroup[] = [
     ["It's up to you.", "Tú decides.", "B1"],
     ["I'd rather stay home.", "Prefiero quedarme en casa.", "B1"],
     ["Let me sleep on it.", "Déjame pensarlo hasta mañana.", "B2"]
+  ]),
+  group("housing", "Casa y arriendo", [
+    [
+      "Is the apartment still available?",
+      "¿El apartamento sigue disponible?",
+      "A2"
+    ],
+    ["How much is the deposit?", "¿De cuánto es el depósito?", "A2"],
+    ["Are pets allowed?", "¿Se permiten mascotas?", "A2"],
+    ["When can I move in?", "¿Cuándo me puedo mudar?", "A2"],
+    ["The sink is leaking.", "El lavamanos tiene una fuga.", "B1"],
+    ["The Wi-Fi isn't working.", "El wifi no funciona.", "A2"],
+    [
+      "Could you send someone to fix it?",
+      "¿Puede enviar a alguien a arreglarlo?",
+      "B1"
+    ],
+    ["The neighbors are really loud.", "Los vecinos hacen mucho ruido.", "A2"]
+  ]),
+  group("money", "Banco y dinero", [
+    ["I'd like to open an account.", "Quiero abrir una cuenta.", "A2"],
+    ["Is there an ATM near here?", "¿Hay un cajero cerca?", "A2"],
+    ["My card was declined.", "Me rechazaron la tarjeta.", "B1"],
+    ["Is there a fee?", "¿Cobran alguna comisión?", "A2"],
+    ["Can you break a twenty?", "¿Me cambia un billete de veinte?", "B1"],
+    ["I was charged twice.", "Me cobraron dos veces.", "B1"],
+    ["I'd like to dispute a charge.", "Quiero reclamar un cobro.", "B2"],
+    ["Keep the change.", "Quédese con el cambio.", "A2"]
+  ]),
+  group("health", "Médico y farmacia", [
+    ["I'd like to make an appointment.", "Quiero pedir una cita.", "A2"],
+    ["It hurts here.", "Me duele aquí.", "A1"],
+    ["I have a sore throat.", "Me duele la garganta.", "A2"],
+    ["How often should I take this?", "¿Cada cuánto debo tomar esto?", "A2"],
+    ["Do I need a prescription?", "¿Necesito receta?", "B1"],
+    ["I've been feeling dizzy.", "He estado con mareo.", "B1"],
+    [
+      "Do you have anything for a headache?",
+      "¿Tiene algo para el dolor de cabeza?",
+      "A2"
+    ],
+    ["Is it serious?", "¿Es grave?", "A2"]
+  ]),
+  group("tech", "Tecnología y videollamadas", [
+    ["What's the Wi-Fi password?", "¿Cuál es la clave del wifi?", "A1"],
+    [
+      "My phone is about to die.",
+      "Mi teléfono está a punto de apagarse.",
+      "B1"
+    ],
+    ["You're on mute.", "Tienes el micrófono apagado.", "A2"],
+    ["Can everyone see my screen?", "¿Todos ven mi pantalla?", "A2"],
+    ["The page won't load.", "La página no carga.", "B1"],
+    ["Have you tried restarting it?", "¿Ya probaste reiniciarlo?", "B1"],
+    ["I can't log in.", "No puedo iniciar sesión.", "A2"],
+    [
+      "Let me share the link in the chat.",
+      "Comparto el enlace en el chat.",
+      "A2"
+    ]
+  ]),
+  group("disagree", "Quejarse y poner límites", [
+    ["I'm afraid there's been a mistake.", "Me temo que hay un error.", "B1"],
+    ["Could I speak to the manager?", "¿Puedo hablar con el encargado?", "B1"],
+    ["I'd rather not talk about it.", "Prefiero no hablar de eso.", "B1"],
+    ["I see it differently.", "Yo lo veo de otra forma.", "B1"],
+    ["That doesn't work for me.", "Eso no me sirve.", "B1"],
+    [
+      "Please don't take it personally.",
+      "Por favor, no te lo tomes personal.",
+      "B2"
+    ],
+    [
+      "Let's agree to disagree.",
+      "Dejémoslo así: cada uno con su opinión.",
+      "B2"
+    ],
+    ["I need some time to think.", "Necesito tiempo para pensar.", "A2"]
+  ]),
+  group("dating", "Citas y amistad", [
+    ["Do you come here often?", "¿Vienes mucho por aquí?", "A2"],
+    [
+      "Would you like to go out sometime?",
+      "¿Te gustaría salir algún día?",
+      "A2"
+    ],
+    ["I had a great time tonight.", "La pasé muy bien esta noche.", "A2"],
+    ["Can I get your number?", "¿Me das tu número?", "A2"],
+    ["We have a lot in common.", "Tenemos mucho en común.", "B1"],
+    ["I'm seeing someone.", "Estoy saliendo con alguien.", "B1"],
+    ["Let's just be friends.", "Mejor seamos solo amigos.", "A2"],
+    ["Text me when you get home.", "Escríbeme cuando llegues a casa.", "A2"]
   ])
 ]
 

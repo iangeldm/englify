@@ -453,5 +453,272 @@ export const STORIES: Story[] = [
         answer: "The brothers had connected."
       }
     ]
+  },
+  {
+    id: "the-new-neighbor",
+    title: "The New Neighbor",
+    teaser: "Un ruido raro al otro lado de la pared.",
+    level: "A1",
+    lines: [
+      {
+        en: "Nina lives alone in a small apartment.",
+        es: "Nina vive sola en un apartamento pequeño."
+      },
+      {
+        en: "Every night at nine, she hears a noise next door.",
+        es: "Todas las noches a las nueve oye un ruido en la casa de al lado."
+      },
+      {
+        en: "Tap, tap, tap. It is not music and it is not a TV.",
+        es: "Tap, tap, tap. No es música y no es un televisor."
+      },
+      {
+        en: "On Friday, she knocks on her neighbor's door.",
+        es: "El viernes toca la puerta de su vecino."
+      },
+      {
+        en: "An old man opens it. He is wearing shiny black shoes.",
+        es: "Abre un señor mayor. Lleva unos zapatos negros brillantes."
+      },
+      {
+        en: '"I\'m sorry about the noise," he says. "I\'m learning to tap dance."',
+        es: "«Perdón por el ruido», dice. «Estoy aprendiendo claqué»."
+      },
+      {
+        en: 'Nina smiles. "Can I learn too?"',
+        es: "Nina sonríe. «¿Puedo aprender yo también?»"
+      }
+    ],
+    questions: [
+      {
+        question: "What is the noise?",
+        options: ["The man is dancing.", "The TV is on.", "A dog is hungry."],
+        answer: "The man is dancing."
+      },
+      {
+        question: "When does Nina hear it?",
+        options: ["At nine every night.", "Every morning.", "Only on Fridays."],
+        answer: "At nine every night."
+      }
+    ]
+  },
+  {
+    id: "lost-in-the-airport",
+    title: "Forty Minutes",
+    teaser: "Cuarenta minutos, dos terminales y un desconocido.",
+    level: "A2",
+    lines: [
+      {
+        en: "Marcos had forty minutes to catch his second flight.",
+        es: "Marcos tenía cuarenta minutos para tomar su segundo vuelo."
+      },
+      {
+        en: "He looked at the screen, but his gate wasn't there.",
+        es: "Miró la pantalla, pero su puerta no aparecía."
+      },
+      {
+        en: '"Excuse me, where is gate C12?" he asked a woman in uniform.',
+        es: "«Disculpe, ¿dónde está la puerta C12?», le preguntó a una mujer de uniforme."
+      },
+      {
+        en: '"That\'s in the other terminal. You need to take the train."',
+        es: "«Eso queda en la otra terminal. Tiene que tomar el tren»."
+      },
+      {
+        en: "He ran, but his suitcase was heavy and he dropped his passport.",
+        es: "Corrió, pero la maleta pesaba mucho y se le cayó el pasaporte."
+      },
+      {
+        en: "A boy picked it up and ran after him.",
+        es: "Un muchacho lo recogió y corrió tras él."
+      },
+      {
+        en: '"You dropped this!" the boy shouted.',
+        es: "«¡Se le cayó esto!», gritó el muchacho."
+      },
+      {
+        en: "Marcos arrived at the gate at the last minute. The flight was delayed two hours.",
+        es: "Marcos llegó a la puerta en el último minuto. El vuelo tenía dos horas de retraso."
+      },
+      {
+        en: "He laughed, bought two sandwiches, and went to look for the boy.",
+        es: "Se rio, compró dos sándwiches y fue a buscar al muchacho."
+      }
+    ],
+    questions: [
+      {
+        question: "Why did Marcos take the train?",
+        options: [
+          "His gate was in another terminal.",
+          "His flight was canceled.",
+          "He wanted to leave the airport."
+        ],
+        answer: "His gate was in another terminal."
+      },
+      {
+        question: "What did the boy do?",
+        options: [
+          "He returned the passport.",
+          "He took the suitcase.",
+          "He bought a sandwich."
+        ],
+        answer: "He returned the passport."
+      },
+      {
+        question: "What happened at the gate?",
+        options: [
+          "The flight was delayed.",
+          "The plane was gone.",
+          "The gate was closed."
+        ],
+        answer: "The flight was delayed."
+      }
+    ]
+  },
+  {
+    id: "the-apartment-viewing",
+    title: "Too Good to Be True",
+    teaser: "Un apartamento perfecto a mitad de precio.",
+    level: "B1",
+    lines: [
+      {
+        en: "The photos were perfect: big windows, wooden floors, and a price that made no sense.",
+        es: "Las fotos eran perfectas: ventanas grandes, pisos de madera y un precio que no tenía sentido."
+      },
+      {
+        en: "Camila had been looking for an apartment for three months, so she wrote right away.",
+        es: "Camila llevaba tres meses buscando apartamento, así que escribió de inmediato."
+      },
+      {
+        en: '"I\'m abroad at the moment," the owner replied, "but if you send the deposit today, I\'ll mail you the keys."',
+        es: "«Ahora mismo estoy en el extranjero», respondió el dueño, «pero si envías el depósito hoy, te mando las llaves por correo»."
+      },
+      {
+        en: "She was about to pay when something stopped her.",
+        es: "Estaba a punto de pagar cuando algo la detuvo."
+      },
+      {
+        en: "In one photo, she could see palm trees through the window. She lived in Chicago.",
+        es: "En una foto se veían palmeras por la ventana. Ella vivía en Chicago."
+      },
+      {
+        en: '"Could we do a video call from the apartment?" she asked.',
+        es: "«¿Podemos hacer una videollamada desde el apartamento?», preguntó."
+      },
+      {
+        en: "The owner never wrote back.",
+        es: "El dueño nunca volvió a escribir."
+      },
+      {
+        en: "A week later she found a smaller place with ugly curtains and a landlord who actually showed up.",
+        es: "Una semana después encontró un lugar más pequeño, con cortinas feas y un casero que sí apareció."
+      },
+      {
+        en: "She signed the lease that same afternoon.",
+        es: "Firmó el contrato esa misma tarde."
+      }
+    ],
+    questions: [
+      {
+        question: "What made Camila suspicious?",
+        options: [
+          "A detail in a photo.",
+          "The color of the walls.",
+          "A phone call."
+        ],
+        answer: "A detail in a photo."
+      },
+      {
+        question: "What did the owner ask for?",
+        options: [
+          "A deposit before a visit.",
+          "A video call.",
+          "A letter from her boss."
+        ],
+        answer: "A deposit before a visit."
+      },
+      {
+        question: "Why did she choose the second apartment?",
+        options: [
+          "The landlord was real.",
+          "It was bigger.",
+          "It had palm trees."
+        ],
+        answer: "The landlord was real."
+      }
+    ]
+  },
+  {
+    id: "the-last-word",
+    title: "The Last Word",
+    teaser: "Dos hermanos, una casa y todo lo que no se dice.",
+    level: "C2",
+    lines: [
+      {
+        en: "My brother and I had not spoken in six years, which is to say we had been perfectly polite.",
+        es: "Mi hermano y yo llevábamos seis años sin hablarnos, es decir, habíamos sido perfectamente educados."
+      },
+      {
+        en: "We met at our mother's house to divide what was left of it.",
+        es: "Nos vimos en casa de nuestra madre para repartir lo que quedaba de ella."
+      },
+      {
+        en: '"You take the clock," he said. "You were always the punctual one."',
+        es: "«Llévate el reloj», dijo. «Tú siempre fuiste la puntual»."
+      },
+      {
+        en: "I had arrived late to the funeral, and we both knew it.",
+        es: "Yo había llegado tarde al funeral, y los dos lo sabíamos."
+      },
+      {
+        en: "Had he shouted, I would have known what to do.",
+        es: "Si hubiera gritado, yo habría sabido qué hacer."
+      },
+      {
+        en: "Instead, I handed him her recipe book, the one with his name misspelled on the first page.",
+        es: "En cambio, le entregué el libro de recetas de ella, el que tenía su nombre mal escrito en la primera página."
+      },
+      {
+        en: "He ran his thumb over the mistake for longer than the word deserved.",
+        es: "Pasó el pulgar sobre el error más tiempo del que la palabra merecía."
+      },
+      {
+        en: '"She never did learn to spell it," he said, and it was the closest either of us came to an apology.',
+        es: "«Nunca aprendió a escribirlo», dijo, y fue lo más cerca que cualquiera de los dos estuvo de una disculpa."
+      },
+      {
+        en: "I left the clock on the wall. It had stopped years ago, and neither of us mentioned it.",
+        es: "Dejé el reloj en la pared. Se había parado hacía años, y ninguno de los dos lo mencionó."
+      }
+    ],
+    questions: [
+      {
+        question: "What does the brother's comment about the clock really do?",
+        options: [
+          "It criticizes her for being late.",
+          "It praises her honestly.",
+          "It offers a valuable gift."
+        ],
+        answer: "It criticizes her for being late."
+      },
+      {
+        question: 'What does "we had been perfectly polite" suggest?',
+        options: [
+          "Distance disguised as good manners.",
+          "A warm relationship.",
+          "A legal agreement."
+        ],
+        answer: "Distance disguised as good manners."
+      },
+      {
+        question: "What is the closest thing to an apology?",
+        options: [
+          "The remark about the misspelled name.",
+          "The gift of the clock.",
+          "A letter from their mother."
+        ],
+        answer: "The remark about the misspelled name."
+      }
+    ]
   }
 ]
