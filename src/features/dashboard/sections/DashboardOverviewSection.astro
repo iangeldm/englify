@@ -1,37 +1,19 @@
 ---
 import DashboardOverview from "@/features/dashboard/components/DashboardOverview"
-import {
-  COLLOQUIALISMS,
-  PHRASAL_VERBS,
-  REDUCTIONS,
-  VERBS
-} from "@/features/labs/data"
-import { MODULES } from "@/features/modules/data"
-import { EXAMS } from "@/features/practice/data"
-import { getUnifiedDictionary } from "@/libs/catalog"
+import { STUDY_MODULES } from "@/features/modules/data"
+import { PHRASES } from "@/features/phrases/data"
 
-const dictionary = getUnifiedDictionary()
-
-const sortedModules = MODULES.map((m) => ({
+const modules = STUDY_MODULES.map((m) => ({
   slug: m.slug,
-  title: m.title,
   shortTitle: m.shortTitle,
+  summary: m.summary,
   level: m.level,
-  category: m.category,
-  estimatedMinutes: m.estimatedMinutes,
-  featured: m.featured
+  estimatedMinutes: m.estimatedMinutes
 }))
 ---
 
 <DashboardOverview
   client:load
-  modules={sortedModules}
-  stats={{
-    dictionaryCount: dictionary.length,
-    phrasalCount: PHRASAL_VERBS.length,
-    verbCount: VERBS.length,
-    reductionCount: REDUCTIONS.length,
-    colloquialCount: COLLOQUIALISMS.length,
-    examCount: EXAMS.length
-  }}
+  modules={modules}
+  phrases={PHRASES}
 />
