@@ -14,7 +14,7 @@ import { CEFR_LEVELS, type CefrLevel } from "@/libs/cefr"
 import { speakEnglish } from "@/libs/speech"
 import { isCardDue } from "@/libs/srs"
 import {
-  type EnglifyProgress,
+  type NativlyProgress,
   getDefaultProgress,
   loadProgress,
   removeCardFromDeck,
@@ -48,7 +48,7 @@ function getDailyPhrase(phrases: Phrase[]): Phrase {
 
 export default function DashboardOverview({ modules, phrases }: Props) {
   const [progress, setProgress] =
-    useState<EnglifyProgress>(getDefaultProgress())
+    useState<NativlyProgress>(getDefaultProgress())
   const [phrase, setPhrase] = useState<Phrase | null>(null)
 
   useEffect(() => {

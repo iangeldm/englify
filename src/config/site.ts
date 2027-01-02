@@ -27,13 +27,13 @@ const DESCRIPTION =
  * que la estructura pueda crecer sin inventar información.
  */
 export const SITE = {
-  name: "Englify",
+  name: "Nativly",
   description: DESCRIPTION,
   locale: "es",
 
   info: {
-    name: "Englify",
-    legalName: "Englify",
+    name: "Nativly",
+    legalName: "Nativly",
     description: DESCRIPTION,
     slogan: "Aprende inglés de manera nativa, rápida y efectiva.",
     founded: 2026 as number | null,
@@ -59,10 +59,10 @@ export const SITE = {
   },
 
   repository: {
-    url: "https://github.com/iangeldm/englify",
-    issues: "https://github.com/iangeldm/englify/issues",
-    security: "https://github.com/iangeldm/englify/security",
-    license: "https://github.com/iangeldm/englify/blob/main/LICENSE"
+    url: "https://github.com/iangeldm/nativly",
+    issues: "https://github.com/iangeldm/nativly/issues",
+    security: "https://github.com/iangeldm/nativly/security",
+    license: "https://github.com/iangeldm/nativly/blob/main/LICENSE"
   },
 
   support: {
@@ -107,7 +107,7 @@ export const SITE = {
     instagram: null as string | null,
     linkedin: "https://www.linkedin.com/in/iangeldm",
     x: "https://x.com/iangeldm",
-    github: "https://github.com/iangeldm/englify",
+    github: "https://github.com/iangeldm/nativly",
     tiktok: null as string | null,
     youtube: null as string | null
   },
@@ -136,7 +136,7 @@ export const SITE = {
   }> | null,
 
   seo: {
-    title: "Englify — aprende inglés de manera nativa",
+    title: "Nativly — aprende inglés de manera nativa",
     description: DESCRIPTION,
     keywords: [
       "inglés",
@@ -167,7 +167,7 @@ export const SITE = {
     },
 
     image: "/opengraph-image.png",
-    imageAlt: "Englify, app personal para aprender inglés de manera nativa",
+    imageAlt: "Nativly, app personal para aprender inglés de manera nativa",
     imageWidth: 1200,
     imageHeight: 630,
     logo: "/brand/logo.webp",

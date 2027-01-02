@@ -6,12 +6,19 @@ export interface RecentTranslation {
   direction: TranslateDirection
 }
 
-const STORAGE_KEY = "englify:translations"
+const STORAGE_KEY = "nativly:translations"
+const LEGACY_STORAGE_KEY = "englify:translations"
 const MAX_RECENT = 8
 
 export function loadRecent(): RecentTranslation[] {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    let raw = window.localStorage.getItem(STORAGE_KEY)
+    if (!raw) {
+      raw = window.localStorage.getItem(LEGACY_STORAGE_KEY)
+      if (raw) {
+        window.localStorage.setItem(STORAGE_KEY, raw)
+      }
+    }
     const parsed: unknown = raw ? JSON.parse(raw) : []
     return Array.isArray(parsed) ? (parsed as RecentTranslation[]) : []
   } catch {

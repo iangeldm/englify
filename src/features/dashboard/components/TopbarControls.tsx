@@ -47,7 +47,7 @@ export default function TopbarControls() {
     root.setAttribute("data-theme", theme)
     root.classList.toggle("dark", nextDark)
     try {
-      window.localStorage.setItem("englify:theme", theme)
+      window.localStorage.setItem("nativly:theme", theme)
     } catch {
       // ignore storage errors
     }

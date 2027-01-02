@@ -1,5 +1,6 @@
 ---
 import { type NavKey, PRIMARY_NAV } from "@/config/navigation"
+import { SITE } from "@/config/site"
 import TopbarControls from "@/features/dashboard/components/TopbarControls"
 
 interface Props {
@@ -26,7 +27,7 @@ const { activeNav } = Astro.props
         class="rounded-lg"
       />
       <span class="font-display text-lg font-semibold tracking-[-0.02em]">
-        Englify
+        {SITE.info.name}
       </span>
     </a>
 

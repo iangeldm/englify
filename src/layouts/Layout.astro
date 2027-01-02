@@ -130,7 +130,11 @@ const fontFaceCss = `
     <script is:inline>
       ;(() => {
         try {
-          const saved = localStorage.getItem("englify:theme")
+          let saved = localStorage.getItem("nativly:theme")
+          if (!saved) {
+            saved = localStorage.getItem("englify:theme")
+            if (saved) localStorage.setItem("nativly:theme", saved)
+          }
           const isDark = saved === "dark"
           const root = document.documentElement
           if (isDark) {

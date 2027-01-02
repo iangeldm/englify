@@ -270,7 +270,7 @@
         "id": "prq-5",
         "type": "cloze",
         "prompt": "Propósito con verbo vs. propósito con sustantivo:",
-        "sentence": "I use Englify ___ practice natural expressions.",
+        "sentence": "I use Nativly ___ practice natural expressions.",
         "options": ["to", "for", "of", "at"],
         "answer": "to",
         "explanation": "Propósito + verbo en infinitivo = TO ('to practice'). Con sustantivo o -ing = FOR ('for practicing')."

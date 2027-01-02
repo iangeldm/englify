@@ -89,7 +89,7 @@ const steps = [
     <div>
       <div
         id="lesson-prose"
-        class="englify-prose border-t border-line"
+        class="nativly-prose border-t border-line"
       >
         {LessonContent && <LessonContent />}
       </div>
@@ -268,7 +268,7 @@ const steps = [
   ;(() => {
     const article = document.getElementById("lesson-top")
     const slug = article?.getAttribute("data-module-slug") || "default"
-    const storageKey = `englify:phase:${slug}`
+    const storageKey = `nativly:phase:${slug}`
     const tabButtons = Array.from(document.querySelectorAll("[data-phase-btn]"))
     const showAllBtn = document.getElementById("toggle-show-all")
     const panels = Array.from(document.querySelectorAll("[data-lesson-phase]"))
@@ -366,7 +366,7 @@ const steps = [
       applyPhase(currentPhase === "all" ? "understand" : "all", false)
     })
 
-    window.addEventListener("englify:set-phase", (e) => {
+    window.addEventListener("nativly:set-phase", (e) => {
       const phase = e.detail?.phase
       if (phase) applyPhase(phase, true)
     })

@@ -110,22 +110,22 @@
 }
 
 /* Prosa de cuaderno de estudio — ritmo calmado, contraste limpio, sin bloques técnicos. */
-.englify-prose {
+.nativly-prose {
   font-size: 1.035rem;
   line-height: 1.82;
   color: var(--text);
 }
 
-.englify-prose > * {
+.nativly-prose > * {
   max-width: var(--reading-measure);
 }
 
-.englify-prose > table,
-.englify-prose > pre {
+.nativly-prose > table,
+.nativly-prose > pre {
   max-width: 100%;
 }
 
-.englify-prose h2 {
+.nativly-prose h2 {
   font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 650;
@@ -136,11 +136,11 @@
   margin-bottom: 0.75rem;
 }
 
-.englify-prose h2:first-child {
+.nativly-prose h2:first-child {
   margin-top: 0;
 }
 
-.englify-prose h3 {
+.nativly-prose h3 {
   font-size: 1.08rem;
   font-weight: 640;
   letter-spacing: -0.012em;
@@ -149,55 +149,55 @@
   margin-bottom: 0.5rem;
 }
 
-.englify-prose p {
+.nativly-prose p {
   margin-bottom: 1.1rem;
 }
 
-.englify-prose p:last-child {
+.nativly-prose p:last-child {
   margin-bottom: 0;
 }
 
-.englify-prose ul,
-.englify-prose ol {
+.nativly-prose ul,
+.nativly-prose ol {
   margin-bottom: 1.35rem;
   padding-left: 1.35rem;
 }
 
-.englify-prose ul {
+.nativly-prose ul {
   list-style-type: disc;
 }
 
-.englify-prose ol {
+.nativly-prose ol {
   list-style-type: decimal;
 }
 
-.englify-prose li {
+.nativly-prose li {
   margin-bottom: 0.55rem;
 }
 
-.englify-prose li::marker {
+.nativly-prose li::marker {
   color: var(--accent);
 }
 
-.englify-prose strong {
+.nativly-prose strong {
   font-weight: 650;
   color: var(--text-strong);
 }
 
 /* La fuente no trae cursiva: el inglés se distingue por color. */
-.englify-prose em {
+.nativly-prose em {
   font-style: normal;
   font-weight: 550;
   color: var(--accent-strong);
 }
 
-.englify-prose em strong,
-.englify-prose strong em {
+.nativly-prose em strong,
+.nativly-prose strong em {
   font-weight: 750;
   color: inherit;
 }
 
-.englify-prose a {
+.nativly-prose a {
   color: var(--accent);
   text-decoration: underline;
   text-decoration-color: color-mix(in oklab, var(--brand) 70%, transparent);
@@ -206,11 +206,11 @@
   transition: text-decoration-color var(--dur-fast) var(--ease-out);
 }
 
-.englify-prose a:hover {
+.nativly-prose a:hover {
   text-decoration-color: var(--accent);
 }
 
-.englify-prose code {
+.nativly-prose code {
   font-family: var(--font-mono);
   font-size: 0.85em;
   padding: 0.14em 0.44em;
@@ -219,7 +219,7 @@
   color: var(--accent-strong);
 }
 
-.englify-prose pre {
+.nativly-prose pre {
   margin: 1.5rem 0;
   padding: 1.1rem 1.3rem;
   border-radius: var(--radius-lg);
@@ -230,14 +230,14 @@
   line-height: 1.72;
 }
 
-.englify-prose pre code {
+.nativly-prose pre code {
   padding: 0;
   background: transparent;
   color: var(--text-strong);
 }
 
 /* Tablas limpias de cuaderno con desplazamiento horizontal seguro. */
-.englify-prose table {
+.nativly-prose table {
   width: 100%;
   border-collapse: collapse;
   font-variant-numeric: normal;
@@ -248,12 +248,12 @@
   -webkit-overflow-scrolling: touch;
 }
 
-.englify-prose thead,
-.englify-prose tbody {
+.nativly-prose thead,
+.nativly-prose tbody {
   width: 100%;
 }
 
-.englify-prose thead th {
+.nativly-prose thead th {
   font-size: 0.85rem;
   font-weight: 640;
   letter-spacing: 0.015em;
@@ -264,22 +264,22 @@
   white-space: nowrap;
 }
 
-.englify-prose tbody td {
+.nativly-prose tbody td {
   padding: 0.9rem 1.25rem 0.9rem 0;
   border-bottom: 1px solid var(--line-soft);
   vertical-align: top;
 }
 
-.englify-prose tbody tr:last-child td {
+.nativly-prose tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.englify-prose tbody td:first-child {
+.nativly-prose tbody td:first-child {
   font-weight: 600;
   color: var(--text-strong);
 }
 
-.englify-prose blockquote {
+.nativly-prose blockquote {
   margin: 1.65rem 0;
   padding: 1.15rem 1.35rem;
   border-radius: var(--radius-lg);
@@ -289,25 +289,25 @@
   font-size: 0.96rem;
 }
 
-.englify-prose blockquote strong {
+.nativly-prose blockquote strong {
   color: var(--accent-strong);
 }
 
 /* Los apartados de la lección se pliegan: el título vive en el summary. */
-.englify-prose .fold-body > * {
+.nativly-prose .fold-body > * {
   max-width: var(--reading-measure);
 }
 
-.englify-prose .fold,
-.englify-prose .fold-body > table {
+.nativly-prose .fold,
+.nativly-prose .fold-body > table {
   max-width: 100%;
 }
 
-.englify-prose .fold-body > :first-child {
+.nativly-prose .fold-body > :first-child {
   margin-top: 0;
 }
 
-.englify-prose .fold-body > :last-child {
+.nativly-prose .fold-body > :last-child {
   margin-bottom: 0;
 }
 

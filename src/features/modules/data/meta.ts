@@ -115,7 +115,7 @@ export const META_MODULES: ModuleEntry[] = [
           "hint": "Stephen Krashen"
         },
         {
-          "front": "¿Qué haces si fallas una pregunta en Englify?",
+          "front": "¿Qué haces si fallas una pregunta en Nativly?",
           "back":
             "La guardas en tu mazo SRS y la dices en voz alta dentro de una frase personal tuya.",
           "hint": "Producción activa"

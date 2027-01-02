@@ -1660,7 +1660,7 @@ export const EXTRA_PRACTICAL_MODULES: ModuleEntry[] = [
           id: "c2usukvar-h2",
           title: "Cambia el acento",
           action:
-            "Alterna el acento de Englify en Ajustes y repite cinco frases en cada uno.",
+            "Alterna el acento de Nativly en Ajustes y repite cinco frases en cada uno.",
           frequency: "Cada semana"
         }
       ]

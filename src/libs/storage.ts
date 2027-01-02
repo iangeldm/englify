@@ -7,8 +7,9 @@ import {
   reviewSrsCard
 } from "@/libs/srs"
 
-const STORAGE_KEY = "englify:v1"
-export const STORE_EVENT = "englify:store-updated"
+const STORAGE_KEY = "nativly:v1"
+const LEGACY_STORAGE_KEY = "englify:v1"
+export const STORE_EVENT = "nativly:store-updated"
 
 export interface ExamResult {
   examId: string
@@ -19,7 +20,7 @@ export interface ExamResult {
   completedAt: number
 }
 
-export interface EnglifyProgress {
+export interface NativlyProgress {
   version: 1
   completedModules: string[]
   dailyHabits: Record<string, string[]>
@@ -38,7 +39,7 @@ function getTodayKey(): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 }
 
-export function getDefaultProgress(): EnglifyProgress {
+export function getDefaultProgress(): NativlyProgress {
   return {
     version: 1,
     completedModules: [],
@@ -54,12 +55,18 @@ export function getDefaultProgress(): EnglifyProgress {
   }
 }
 
-export function loadProgress(): EnglifyProgress {
+export function loadProgress(): NativlyProgress {
   if (typeof window === "undefined") return getDefaultProgress()
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    let raw = window.localStorage.getItem(STORAGE_KEY)
+    if (!raw) {
+      raw = window.localStorage.getItem(LEGACY_STORAGE_KEY)
+      if (raw) {
+        window.localStorage.setItem(STORAGE_KEY, raw)
+      }
+    }
     if (!raw) return getDefaultProgress()
-    const parsed = JSON.parse(raw) as Partial<EnglifyProgress>
+    const parsed = JSON.parse(raw) as Partial<NativlyProgress>
     const base = getDefaultProgress()
     return {
       ...base,
@@ -81,7 +88,7 @@ export function loadProgress(): EnglifyProgress {
   }
 }
 
-export function saveProgress(next: EnglifyProgress): void {
+export function saveProgress(next: NativlyProgress): void {
   if (typeof window === "undefined") return
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
@@ -92,7 +99,7 @@ export function saveProgress(next: EnglifyProgress): void {
 }
 
 export function subscribeProgress(
-  callback: (state: EnglifyProgress) => void
+  callback: (state: NativlyProgress) => void
 ): () => void {
   if (typeof window === "undefined") return () => {}
   const onUpdate = () => callback(loadProgress())
@@ -104,7 +111,7 @@ export function subscribeProgress(
   }
 }
 
-export function toggleModuleCompleted(slug: string): EnglifyProgress {
+export function toggleModuleCompleted(slug: string): NativlyProgress {
   const state = loadProgress()
   const exists = state.completedModules.includes(slug)
   const completedModules = exists
@@ -115,7 +122,7 @@ export function toggleModuleCompleted(slug: string): EnglifyProgress {
   return next
 }
 
-export function toggleDailyHabit(habitId: string): EnglifyProgress {
+export function toggleDailyHabit(habitId: string): NativlyProgress {
   const state = loadProgress()
   const today = getTodayKey()
   const current = state.dailyHabits[today] ?? []
@@ -123,7 +130,7 @@ export function toggleDailyHabit(habitId: string): EnglifyProgress {
   const updated = exists
     ? current.filter((h) => h !== habitId)
     : [...current, habitId]
-  const next: EnglifyProgress = {
+  const next: NativlyProgress = {
     ...state,
     dailyHabits: {
       ...state.dailyHabits,
@@ -134,7 +141,7 @@ export function toggleDailyHabit(habitId: string): EnglifyProgress {
   return next
 }
 
-export function getTodayCompletedHabits(state: EnglifyProgress): string[] {
+export function getTodayCompletedHabits(state: NativlyProgress): string[] {
   return state.dailyHabits[getTodayKey()] ?? []
 }
 
@@ -146,11 +153,11 @@ export function saveCardToDeck(input: {
   audioText?: string
   level: CefrLevel
   deck: string
-}): EnglifyProgress {
+}): NativlyProgress {
   const state = loadProgress()
   if (state.srsCards[input.id]) return state
   const card = createSrsCard(input)
-  const next: EnglifyProgress = {
+  const next: NativlyProgress = {
     ...state,
     srsCards: {
       ...state.srsCards,
@@ -161,19 +168,19 @@ export function saveCardToDeck(input: {
   return next
 }
 
-export function removeCardFromDeck(cardId: string): EnglifyProgress {
+export function removeCardFromDeck(cardId: string): NativlyProgress {
   const state = loadProgress()
   if (!state.srsCards[cardId]) return state
   const srsCards = { ...state.srsCards }
   delete srsCards[cardId]
-  const next: EnglifyProgress = { ...state, srsCards }
+  const next: NativlyProgress = { ...state, srsCards }
   saveProgress(next)
   return next
 }
 
-export function restoreSrsCard(card: SrsCard): EnglifyProgress {
+export function restoreSrsCard(card: SrsCard): NativlyProgress {
   const state = loadProgress()
-  const next: EnglifyProgress = {
+  const next: NativlyProgress = {
     ...state,
     srsCards: {
       ...state.srsCards,
@@ -184,11 +191,11 @@ export function restoreSrsCard(card: SrsCard): EnglifyProgress {
   return next
 }
 
-export function gradeSrsCard(cardId: string, grade: SrsGrade): EnglifyProgress {
+export function gradeSrsCard(cardId: string, grade: SrsGrade): NativlyProgress {
   const state = loadProgress()
   const card = state.srsCards[cardId]
   if (!card) return state
-  const next: EnglifyProgress = {
+  const next: NativlyProgress = {
     ...state,
     srsCards: {
       ...state.srsCards,
@@ -201,9 +208,9 @@ export function gradeSrsCard(cardId: string, grade: SrsGrade): EnglifyProgress {
 
 export function recordExamResult(
   result: Omit<ExamResult, "completedAt">
-): EnglifyProgress {
+): NativlyProgress {
   const state = loadProgress()
-  const next: EnglifyProgress = {
+  const next: NativlyProgress = {
     ...state,
     examHistory: [
       { ...result, completedAt: Date.now() },
@@ -217,11 +224,11 @@ export function recordExamResult(
 export function recordGameHighScore(
   gameId: string,
   score: number
-): EnglifyProgress {
+): NativlyProgress {
   const state = loadProgress()
   const best = state.gameHighScores[gameId] ?? 0
   if (score <= best) return state
-  const next: EnglifyProgress = {
+  const next: NativlyProgress = {
     ...state,
     gameHighScores: {
       ...state.gameHighScores,
@@ -233,10 +240,10 @@ export function recordGameHighScore(
 }
 
 export function updatePreferences(
-  patch: Partial<EnglifyProgress["preferences"]>
-): EnglifyProgress {
+  patch: Partial<NativlyProgress["preferences"]>
+): NativlyProgress {
   const state = loadProgress()
-  const next: EnglifyProgress = {
+  const next: NativlyProgress = {
     ...state,
     preferences: {
       ...state.preferences,
@@ -256,14 +263,14 @@ export function importProgressJson(raw: string): {
   error?: string
 } {
   try {
-    const parsed = JSON.parse(raw) as Partial<EnglifyProgress>
+    const parsed = JSON.parse(raw) as Partial<NativlyProgress>
     if (parsed.version !== 1 || typeof parsed !== "object") {
       return {
         ok: false,
-        error: "Formato de respaldo no válido (esperado Englify v1)."
+        error: "Formato de respaldo no válido (esperado Nativly v1)."
       }
     }
-    const merged: EnglifyProgress = {
+    const merged: NativlyProgress = {
       ...getDefaultProgress(),
       ...parsed,
       preferences: {

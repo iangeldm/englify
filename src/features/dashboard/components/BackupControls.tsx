@@ -1,7 +1,7 @@
 import { AlertCircle, CheckCircle2, Download, Upload } from "lucide-preact"
 import { useRef, useState } from "preact/hooks"
 import {
-  type EnglifyProgress,
+  type NativlyProgress,
   exportProgressJson,
   importProgressJson
 } from "@/libs/storage"
@@ -26,7 +26,7 @@ export default function BackupControls() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
     a.href = url
-    a.download = `englify-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `nativly-backup-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -39,12 +39,12 @@ export default function BackupControls() {
 
     try {
       const text = await file.text()
-      const parsed = JSON.parse(text) as Partial<EnglifyProgress>
+      const parsed = JSON.parse(text) as Partial<NativlyProgress>
       if (parsed.version !== 1) {
         setPending(null)
         setFeedback({
           ok: false,
-          text: "Este archivo no es una copia de Englify. Elige el que descargaste con «Guardar copia»."
+          text: "Este archivo no es una copia de Nativly. Elige el que descargaste con «Guardar copia»."
         })
         return
       }

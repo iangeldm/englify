@@ -80,7 +80,7 @@ export interface ModuleInteractiveProps {
 
 function goToPhase(phase: "understand" | "practice" | "retain") {
   window.dispatchEvent(
-    new CustomEvent("englify:set-phase", { detail: { phase } })
+    new CustomEvent("nativly:set-phase", { detail: { phase } })
   )
 }
 
@@ -116,7 +116,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
 
   useEffect(() => {
     try {
-      const saved = sessionStorage.getItem(`englify:drills:${props.slug}`)
+      const saved = sessionStorage.getItem(`nativly:drills:${props.slug}`)
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, string>
         if (parsed && typeof parsed === "object") setAnswers(parsed)
@@ -130,7 +130,7 @@ export default function ModuleInteractive(props: ModuleInteractiveProps) {
     if (Object.keys(answers).length === 0) return
     try {
       sessionStorage.setItem(
-        `englify:drills:${props.slug}`,
+        `nativly:drills:${props.slug}`,
         JSON.stringify(answers)
       )
     } catch {
