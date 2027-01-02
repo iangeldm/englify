@@ -3,7 +3,7 @@ import preact from "@astrojs/preact"
 import tailwindcss from "@tailwindcss/vite"
 
 export default defineConfig({
-  site: "https://englify.vercel.app",
+  site: "https://nativly.vercel.app",
   output: "static",
   trailingSlash: "never",
   compressHTML: true,

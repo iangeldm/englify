@@ -235,10 +235,10 @@ const ogBackdrop = Buffer.from(
       <rect x="64" y="64" width="1072" height="6" fill="#B49CFF"/>
     </g>
     <rect x="64" y="64" width="1072" height="502" rx="28" fill="none" stroke="#27272A" stroke-width="2"/>
-    <text x="336" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="84" font-weight="700" fill="#FFFFFF" letter-spacing="-2">Englify</text>
+    <text x="336" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="84" font-weight="700" fill="#FFFFFF" letter-spacing="-2">Nativly</text>
     <text x="336" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#A1A1AA">Aprende inglés de manera nativa</text>
     <rect x="336" y="388" width="160" height="6" rx="3" fill="#B49CFF"/>
-    <text x="120" y="514" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#71717A">englify.vercel.app</text>
+    <text x="120" y="514" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#71717A">nativly.vercel.app</text>
   </svg>`
 )
 

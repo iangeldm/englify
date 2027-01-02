@@ -1,12 +1,12 @@
 {
-  "name": "englify",
+  "name": "nativly",
   "type": "module",
   "version": "2.3.0",
   "private": true,
   "description": "Personal web app to learn English natively with A1-C2 modules, EN-ES translator, dictionary, US/UK audio, SRS flashcards, exams, and 3D spatial labs.",
   "license": "MIT",
   "packageManager": "pnpm@12.18.0",
-  "homepage": "https://github.com/iangeldm/englify",
+  "homepage": "https://github.com/iangeldm/nativly",
   "keywords": [
     "astro",
     "preact",
@@ -26,10 +26,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/iangeldm/englify.git"
+    "url": "https://github.com/iangeldm/nativly.git"
   },
   "bugs": {
-    "url": "https://github.com/iangeldm/englify/issues"
+    "url": "https://github.com/iangeldm/nativly/issues"
   },
   "engines": {
     "node": ">=26.13.0",
