@@ -8,7 +8,7 @@ Only the latest version, on the `main` branch, receives security fixes.
 
 **Please do not open a public issue to report vulnerabilities.** Use GitHub's
 private channel:
-[Report a vulnerability](https://github.com/iangeldm/englify/security/advisories/new).
+[Report a vulnerability](https://github.com/iangeldm/nativly/security/advisories/new).
 
 Include the type of vulnerability, where it is, the steps to reproduce it and its
 estimated impact. You will get a first answer as soon as possible, and credit for

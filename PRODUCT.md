@@ -10,7 +10,7 @@ web
 
 ## Product Purpose
 
-Englify is a personal web app for learning English natively, bringing together study topics, pronunciation guides, word connectors, vocabulary, and grammar references in one fast, focused place. It succeeds when any study topic, pronunciation pattern, or natural expression can be found and practiced in seconds.
+Nativly is a personal web app for learning English natively, bringing together study topics, pronunciation guides, word connectors, vocabulary, and grammar references in one fast, focused place. It succeeds when any study topic, pronunciation pattern, or natural expression can be found and practiced in seconds.
 
 ## Positioning
 

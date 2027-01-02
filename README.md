@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="public/brand/logo.webp" width="112" height="112" alt="Englify logo">
+<img src="public/brand/logo.webp" width="112" height="112" alt="Nativly logo">
 
-# Englify
+# Nativly
 
 ### Personal web app for learning English natively, fast and effectively
 
-[![CI](https://github.com/iangeldm/englify/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/englify/actions/workflows/ci.yml)
+[![CI](https://github.com/iangeldm/nativly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/nativly/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-2.3.0-10B981)](CHANGELOG.md)
 [![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
 [![Preact](https://img.shields.io/badge/Preact-673AB8?logo=preact&logoColor=white)](https://preactjs.com/)
@@ -17,13 +17,13 @@
 [![License](https://img.shields.io/badge/license-MIT-000000)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-iangeldm-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
 
-[**Open the site**](https://englify.vercel.app) &nbsp;•&nbsp;
+[**Open the site**](https://nativly.vercel.app) &nbsp;•&nbsp;
 [**Changelog**](CHANGELOG.md) &nbsp;•&nbsp;
 [**Contributing**](CONTRIBUTING.md) &nbsp;•&nbsp;
 [**Support**](#support-the-project)
 
 <!-- Uncomment it when docs/img/preview.png exists.
-<img src="docs/img/preview.png" width="880" alt="Englify main interface preview">
+<img src="docs/img/preview.png" width="880" alt="Nativly main interface preview">
 -->
 
 </div>
@@ -32,7 +32,7 @@
 
 ## What it is
 
-Englify is a personal web application designed to learn English natively. It combines a structured A1–C2 curriculum, an EN ↔ ES translator with native expression detection, a unified dictionary with US/UK audio, spaced-repetition flashcards, exams, and interactive spatial/phonetic labs in one fast, distraction-free workspace.
+Nativly is a personal web application designed to learn English natively. It combines a structured A1–C2 curriculum, an EN ↔ ES translator with native expression detection, a unified dictionary with US/UK audio, spaced-repetition flashcards, exams, and interactive spatial/phonetic labs in one fast, distraction-free workspace.
 
 - **Structured A1 → C2 path:** 96 short CEFR lessons plus a cognitive retention guide, each organized in a guided 3-step flow (_Understand → Practice → Lock in_) with real-life use cases and Spanish trap comparisons.
 - **Built-in EN ↔ ES Translator:** translates full phrases, plays native US/UK audio, highlights phrasal verbs, reductions, and colloquialisms on the fly, flags 42 typical Spanish-speaker mistakes in your English, and works offline with curated local expressions.
@@ -56,8 +56,8 @@ Requirements:
 - **pnpm** (the version pinned in `packageManager`)
 
 ```bash
-git clone https://github.com/iangeldm/englify.git
-cd englify
+git clone https://github.com/iangeldm/nativly.git
+cd nativly
 pnpm install
 pnpm dev
 ```
@@ -94,9 +94,9 @@ The project runs at `http://localhost:4321`.
 
 ## Support the project
 
-If Englify helps you, you can buy me a coffee or give the repo a star ⭐.
+If Nativly helps you, you can buy me a coffee or give the repo a star ⭐.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20Englify-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20Nativly-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
 
 ## License
 

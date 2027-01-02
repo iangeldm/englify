@@ -1,11 +1,11 @@
-# Contributing to Englify
+# Contributing to Nativly
 
 Thanks for your interest in contributing to this project!
 
 ## Ways to contribute
 
 - **Report a bug:** use the
-  [Bug report](https://github.com/iangeldm/englify/issues/new/choose) template
+  [Bug report](https://github.com/iangeldm/nativly/issues/new/choose) template
   with the steps to reproduce it. Never include keys, passwords or personal data.
 - **Suggest an improvement:** use the Feature request template and explain what
   problem it solves.
