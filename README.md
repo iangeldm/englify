@@ -7,7 +7,7 @@
 ### Personal web app for learning English natively, fast and effectively
 
 [![CI](https://github.com/iangeldm/englify/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/englify/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.0.0-10B981)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.3.0-10B981)](CHANGELOG.md)
 [![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
 [![Preact](https://img.shields.io/badge/Preact-673AB8?logo=preact&logoColor=white)](https://preactjs.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
@@ -44,7 +44,8 @@ Englify is a personal web application designed to learn English natively. It com
 
 Built with [Astro](https://astro.build/), [Preact](https://preactjs.com/), and
 [TypeScript](https://www.typescriptlang.org/), styled with
-[Tailwind CSS](https://tailwindcss.com/) 4 (`Onest Variable` and `JetBrains Mono Variable`), with
+[Tailwind CSS](https://tailwindcss.com/) 4 (`Bricolage Grotesque Variable`,
+`Schibsted Grotesk Variable`, and `JetBrains Mono Variable`), with
 [GSAP](https://gsap.com/) and [Three.js](https://threejs.org/) for motion and interactive 3D visuals.
 
 ## Getting started
@@ -99,8 +100,9 @@ If Englify helps you, you can buy me a coffee or give the repo a star ⭐.
 
 ## License
 
-Code released under the [MIT](LICENSE) license. You can use, copy, modify and
-distribute it for anything you like, on one condition: keep the copyright notice.
+Code released under the [MIT](LICENSE) license, copyright of
+[Verlun](https://verlun.com). You can use, copy, modify and distribute it for
+anything you like, on one condition: keep the copyright notice.
 
 ## Author
 
@@ -118,5 +120,12 @@ distribute it for anything you like, on one condition: keep the copyright notice
 If anything in this repo helped you, leave a star ⭐
 
 A project by [Angel DM](https://angeldm.dev)
+
+<a href="https://verlun.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/verlun-signature-dark.svg">
+    <img src="docs/img/verlun-signature-light.svg" width="136" height="48" alt="Developed by Verlun">
+  </picture>
+</a>
 
 </div>

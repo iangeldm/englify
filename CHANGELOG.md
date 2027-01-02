@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Verlun Brand Signature & Expanded Landing Footer:** added the official "Developed by Verlun" SVG signature (`src/components/icons/VerlunSignature.astro` and `docs/img/verlun-signature-*.svg`), social brand icons, and a multi-column landing footer with product navigation, repository/support links, social profiles, contact info, version, and MIT license bar.
+
+### Changed
+
+- **Verlun Product Identity:** updated `src/config/site.ts`, `LICENSE`, and `README.md` with Verlun brand metadata, contact details, version badge (`2.3.0`), and the Verlun README signature.
+
 ## [2.3.0] — 2026-12-30
 
 ### Added

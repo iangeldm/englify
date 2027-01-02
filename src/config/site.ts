@@ -36,10 +36,37 @@ export const SITE = {
     legalName: "Englify",
     description: DESCRIPTION,
     slogan: "Aprende inglés de manera nativa, rápida y efectiva.",
-    founded: null as number | null,
-    founders: [{ name: "iangeldm", role: null as string | null }],
+    founded: 2026 as number | null,
+    founders: [{ name: "Angel De La Torre", role: null as string | null }],
     teams: null as Array<{ name: string; lead: string }> | null,
-    author: "iangeldm"
+    author: "Angel De La Torre",
+    version: "2.3.0",
+    license: "MIT"
+  },
+
+  company: {
+    name: "Verlun",
+    url: "https://verlun.com",
+    email: "info@verlun.com",
+    location: "Barranquilla, Colombia"
+  },
+
+  creator: {
+    name: "Angel De La Torre",
+    alias: "Angel DM",
+    url: "https://angeldm.dev",
+    github: "https://github.com/iangeldm"
+  },
+
+  repository: {
+    url: "https://github.com/iangeldm/englify",
+    issues: "https://github.com/iangeldm/englify/issues",
+    security: "https://github.com/iangeldm/englify/security",
+    license: "https://github.com/iangeldm/englify/blob/main/LICENSE"
+  },
+
+  support: {
+    buyMeACoffee: "https://buymeacoffee.com/iangeldm"
   },
 
   site: {
@@ -52,17 +79,17 @@ export const SITE = {
 
   location: {
     address: null as string | null,
-    city: null as string | null,
-    state: null as string | null,
-    country: null as string | null,
-    countryCode: null as string | null,
+    city: "Barranquilla" as string | null,
+    state: "Atlántico" as string | null,
+    country: "Colombia" as string | null,
+    countryCode: "CO" as string | null,
     postalCode: null as string | null,
     timezone: "America/Bogota",
-    display: null as string | null
+    display: "Barranquilla, Colombia" as string | null
   },
 
   contact: {
-    email: null as string | null,
+    email: "info@verlun.com" as string | null,
     countryCode: null as string | null,
     phone: null as string | null,
     phoneDisplay: () => null as string | null,
@@ -78,8 +105,8 @@ export const SITE = {
 
   social: {
     instagram: null as string | null,
-    linkedin: null as string | null,
-    x: null as string | null,
+    linkedin: "https://www.linkedin.com/in/iangeldm",
+    x: "https://x.com/iangeldm",
     github: "https://github.com/iangeldm/englify",
     tiktok: null as string | null,
     youtube: null as string | null
@@ -122,9 +149,9 @@ export const SITE = {
       "estudio de inglés"
     ],
 
-    author: "iangeldm",
-    creator: "iangeldm",
-    publisher: "Englify",
+    author: "Angel De La Torre",
+    creator: "Angel De La Torre",
+    publisher: "Verlun",
 
     url: SITE_URL,
     locale: "es-CO",
@@ -146,8 +173,8 @@ export const SITE = {
     logo: "/brand/logo.webp",
 
     ogType: "website" as "website" | "article",
-    twitterAuthor: null as string | null,
-    twitterHandle: null as string | null,
+    twitterAuthor: "@iangeldm" as string | null,
+    twitterHandle: "@iangeldm" as string | null,
     twitterCard: "summary_large_image" as
       "summary" | "summary_large_image" | "app" | "player",
     /** El fallback local no debe indexarse; el deploy define SITE explícitamente. */

@@ -1,45 +1,179 @@
 ---
+import { Globe } from "@lucide/astro"
+import GitHubIcon from "@/components/icons/GitHubIcon.astro"
+import LinkedInIcon from "@/components/icons/LinkedInIcon.astro"
+import VerlunSignature from "@/components/icons/VerlunSignature.astro"
+import XIcon from "@/components/icons/XIcon.astro"
+import { SITE } from "@/config/site"
+
+const STUDY_LINKS = [
+  { name: "Hoy", href: "/dashboard" },
+  { name: "Lecciones", href: "/dashboard/modules" },
+  { name: "Practicar", href: "/dashboard/practice" },
+  { name: "Diccionario", href: "/dashboard/dictionary" },
+  { name: "Traductor", href: "/dashboard/translator" }
+] as const
+
+const PROJECT_LINKS = [
+  { name: "Repositorio", href: SITE.repository.url },
+  { name: "Reportar un problema", href: SITE.repository.issues },
+  { name: "Seguridad", href: SITE.repository.security },
+  { name: `Licencia ${SITE.info.license}`, href: SITE.repository.license },
+  { name: "Invítame a un café", href: SITE.support.buyMeACoffee }
+] as const
+
+const SOCIAL_LINKS = [
+  { name: "GitHub", href: SITE.creator.github, icon: "github" },
+  { name: "LinkedIn", href: SITE.social.linkedin, icon: "linkedin" },
+  { name: "X", href: SITE.social.x, icon: "x" },
+  { name: "Sitio web", href: SITE.creator.url, icon: "globe" }
+] as const
+
+const LINK_CLASS =
+  "-mx-1 flex w-fit items-center gap-2 rounded-md px-1 text-sm text-muted transition-colors hover:text-strong max-md:min-h-11"
 ---
 
 <footer class="border-t border-line bg-panel">
-  <div class="mx-auto flex w-full max-w-[76rem] flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm sm:px-6">
-    <div>
-      <p class="font-display font-semibold text-strong">Englify</p>
-      <p class="mt-0.5 text-sm text-muted">
-        Tu progreso se guarda solo en este navegador.
+  <div class="mx-auto grid w-full max-w-[76rem] gap-10 px-4 py-12 sm:grid-cols-3 sm:px-6 md:grid-cols-[1.8fr_1fr_1fr_1fr]">
+    <div class="flex flex-col sm:col-span-3 md:col-span-1">
+      <a
+        href="/"
+        aria-label={`${SITE.info.name}, inicio`}
+        class="flex w-fit items-center gap-2.5 text-strong no-underline"
+      >
+        <img
+          src="/brand/logo-mark.webp"
+          alt=""
+          width="26"
+          height="26"
+          class="rounded-lg"
+        />
+        <span class="font-display text-[1.08rem] font-semibold tracking-[-0.02em]">
+          {SITE.info.name}
+        </span>
+      </a>
+
+      <p class="mt-3 max-w-xs text-sm leading-relaxed text-muted">
+        {SITE.info.slogan} Tu progreso se guarda solo en este navegador.
       </p>
+
+      {SITE.contact.email && (
+        <a
+          href={`mailto:${SITE.contact.email}`}
+          class="mt-4 inline-block w-fit text-sm font-medium text-strong underline-offset-4 hover:underline"
+        >
+          {SITE.contact.email}
+        </a>
+      )}
+
+      <VerlunSignature />
     </div>
-    <div class="flex flex-wrap items-center gap-5 text-sm text-muted">
-      <a
-        href="/dashboard"
-        class="hover:text-strong"
-      >
-        Hoy
-      </a>
-      <a
-        href="/dashboard/modules"
-        class="hover:text-strong"
-      >
-        Lecciones
-      </a>
-      <a
-        href="/dashboard/practice"
-        class="hover:text-strong"
-      >
-        Practicar
-      </a>
-      <a
-        href="/dashboard/dictionary"
-        class="hover:text-strong"
-      >
-        Diccionario
-      </a>
-      <a
-        href="/dashboard/translator"
-        class="hover:text-strong"
-      >
-        Traductor
-      </a>
+
+    <nav
+      aria-label="Estudiar"
+      class="flex flex-col gap-3"
+    >
+      <h2 class="font-display text-sm font-semibold text-strong">Estudiar</h2>
+      <ul class="flex flex-col gap-2 max-md:gap-0">
+        {STUDY_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class={LINK_CLASS}
+            >
+              {link.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav
+      aria-label="Proyecto"
+      class="flex flex-col gap-3"
+    >
+      <h2 class="font-display text-sm font-semibold text-strong">Proyecto</h2>
+      <ul class="flex flex-col gap-2 max-md:gap-0">
+        {PROJECT_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={LINK_CLASS}
+            >
+              {link.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav
+      aria-label="Redes"
+      class="flex flex-col gap-3"
+    >
+      <h2 class="font-display text-sm font-semibold text-strong">Redes</h2>
+      <ul class="flex flex-col gap-2 max-md:gap-0">
+        {SOCIAL_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={LINK_CLASS}
+            >
+              {link.icon === "github" && <GitHubIcon />}
+              {link.icon === "linkedin" && <LinkedInIcon />}
+              {link.icon === "x" && <XIcon />}
+              {link.icon === "globe" && (
+                <Globe
+                  aria-hidden="true"
+                  class="size-4 shrink-0"
+                />
+              )}
+              {link.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-line-soft">
+    <div class="mx-auto flex w-full max-w-[76rem] flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>
+        © {SITE.info.founded} {SITE.info.name} ·{" "}
+        <a
+          href={SITE.company.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline-offset-4 transition-colors hover:text-strong hover:underline"
+        >
+          {SITE.company.name}
+        </a>{" "}
+        · Licencia{" "}
+        <a
+          href={SITE.repository.license}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline-offset-4 transition-colors hover:text-strong hover:underline"
+        >
+          {SITE.info.license}
+        </a>{" "}
+        · v{SITE.info.version}
+      </p>
+      <p>
+        {SITE.location.display} · Un proyecto de{" "}
+        <a
+          href={SITE.creator.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline-offset-4 transition-colors hover:text-strong hover:underline"
+        >
+          {SITE.creator.alias}
+        </a>
+      </p>
     </div>
   </div>
 </footer>
